@@ -31,12 +31,12 @@ export function Brand({
 }) {
     return (
         <div className={className}>
-            <span className={cn('st-brand', size === 'sm' && 'st-brand--sm')}>
-                <StashMark className="st-brand__mark" />
-                <span className="st-brand__word">Stash</span>
+            <span className={cn('nb-brand', size === 'sm' && 'nb-brand--sm')}>
+                <StashMark className="nb-brand__mark" />
+                <span className="nb-brand__word">Stash</span>
             </span>
             {slogan && (
-                <p className="st-brand__slogan">
+                <p className="nb-brand__slogan">
                     Good finds,
                     <br />
                     <em>kept close.</em>

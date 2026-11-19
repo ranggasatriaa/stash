@@ -17,7 +17,7 @@
             <title>{{ config('app.name', 'Stash') }}</title>
         </x-inertia::head>
     </head>
-    <body class="st-body">
+    <body class="nb-body">
         <x-inertia::app />
     </body>
 </html>

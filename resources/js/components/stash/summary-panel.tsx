@@ -113,7 +113,7 @@ export function SummaryPanel({
                 {enabled && !active && (
                     <button
                         type="button"
-                        className="st-btn st-btn--secondary st-btn--sm"
+                        className="nb-btn nb-btn--secondary nb-btn--sm"
                         onClick={() => {
                             reset();
                             setSource(resource.url ? 'article' : 'pasted');
@@ -127,7 +127,7 @@ export function SummaryPanel({
             </div>
 
             {!enabled && (
-                <p className="st-meta">
+                <p className="nb-meta">
                     Optional AI summaries are off. An administrator can enable
                     them by configuring the DeepSeek variables on the server.
                 </p>
@@ -135,17 +135,17 @@ export function SummaryPanel({
 
             {active && (
                 <div
-                    className="st-alert st-alert--info"
+                    className="nb-alert nb-alert--info"
                     role="status"
                     aria-live="polite"
                 >
                     <span
-                        className="st-spinner st-alert__icon"
+                        className="nb-spinner nb-alert__icon"
                         aria-hidden="true"
                     />
-                    <div className="st-alert__content">
-                        <p className="st-alert__title">Summarizing…</p>
-                        <p className="st-alert__body">
+                    <div className="nb-alert__content">
+                        <p className="nb-alert__title">Summarizing…</p>
+                        <p className="nb-alert__body">
                             About {formatNumber(active.usage.reserved_tokens)}{' '}
                             tokens reserved from your monthly budget.
                         </p>
@@ -156,14 +156,14 @@ export function SummaryPanel({
             {failed &&
                 !active &&
                 (!summary || failed.created_at > summary.created_at) && (
-                    <div className="st-alert st-alert--error" role="alert">
+                    <div className="nb-alert nb-alert--error" role="alert">
                         <CircleAlert
-                            className="st-alert__icon"
+                            className="nb-alert__icon"
                             aria-hidden="true"
                         />
-                        <div className="st-alert__content">
-                            <p className="st-alert__title">Summary failed</p>
-                            <p className="st-alert__body">
+                        <div className="nb-alert__content">
+                            <p className="nb-alert__title">Summary failed</p>
+                            <p className="nb-alert__body">
                                 {failed.error?.message ??
                                     'The provider did not return a usable summary.'}{' '}
                                 Your resource is unchanged.
@@ -174,7 +174,7 @@ export function SummaryPanel({
 
             {summary?.result && (
                 <div className="rounded-[12px] border-2 border-ink bg-[#fffaf0] p-3">
-                    <p className="st-meta mb-2 flex flex-wrap items-center gap-1.5">
+                    <p className="nb-meta mb-2 flex flex-wrap items-center gap-1.5">
                         <Info className="size-3.5" aria-hidden="true" />
                         AI-generated{summary.cached ? ' (cached)' : ''} ·{' '}
                         {summary.model} · from{' '}
@@ -210,7 +210,7 @@ export function SummaryPanel({
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary"
+                            className="nb-btn nb-btn--secondary"
                             onClick={() => (preview ? reset() : setOpen(false))}
                             disabled={busy}
                         >
@@ -219,7 +219,7 @@ export function SummaryPanel({
                         {preview ? (
                             <button
                                 type="button"
-                                className="st-btn st-btn--primary"
+                                className="nb-btn nb-btn--primary"
                                 onClick={start}
                                 aria-busy={busy || undefined}
                                 disabled={
@@ -234,7 +234,7 @@ export function SummaryPanel({
                         ) : (
                             <button
                                 type="button"
-                                className="st-btn st-btn--primary"
+                                className="nb-btn nb-btn--primary"
                                 onClick={loadPreview}
                                 aria-busy={busy || undefined}
                                 disabled={
@@ -250,13 +250,13 @@ export function SummaryPanel({
                 }
             >
                 {error && (
-                    <div className="st-alert st-alert--error mb-4" role="alert">
+                    <div className="nb-alert nb-alert--error mb-4" role="alert">
                         <CircleAlert
-                            className="st-alert__icon"
+                            className="nb-alert__icon"
                             aria-hidden="true"
                         />
-                        <div className="st-alert__content">
-                            <p className="st-alert__body">{error}</p>
+                        <div className="nb-alert__content">
+                            <p className="nb-alert__body">{error}</p>
                         </div>
                     </div>
                 )}
@@ -264,13 +264,13 @@ export function SummaryPanel({
                 {!preview ? (
                     <div className="flex flex-col gap-4">
                         <fieldset className="flex flex-col gap-1">
-                            <legend className="st-field__label mb-1">
+                            <legend className="nb-field__label mb-1">
                                 Text source
                             </legend>
-                            <label className="st-check">
+                            <label className="nb-check">
                                 <input
                                     type="radio"
-                                    className="st-radio"
+                                    className="nb-radio"
                                     name="ai-source"
                                     checked={source === 'article'}
                                     disabled={!resource.url}
@@ -278,20 +278,20 @@ export function SummaryPanel({
                                 />
                                 Extract readable text from the article URL
                             </label>
-                            <label className="st-check">
+                            <label className="nb-check">
                                 <input
                                     type="radio"
-                                    className="st-radio"
+                                    className="nb-radio"
                                     name="ai-source"
                                     checked={source === 'pasted'}
                                     onChange={() => setSource('pasted')}
                                 />
                                 Paste the article text myself
                             </label>
-                            <label className="st-check">
+                            <label className="nb-check">
                                 <input
                                     type="radio"
-                                    className="st-radio"
+                                    className="nb-radio"
                                     name="ai-source"
                                     checked={source === 'metadata'}
                                     onChange={() => setSource('metadata')}
@@ -300,20 +300,20 @@ export function SummaryPanel({
                             </label>
                         </fieldset>
                         {source === 'pasted' && (
-                            <div className="st-field">
+                            <div className="nb-field">
                                 <label
                                     htmlFor="ai-pasted"
-                                    className="st-field__label"
+                                    className="nb-field__label"
                                 >
                                     Article text
                                 </label>
                                 <textarea
                                     id="ai-pasted"
-                                    className="st-textarea !min-h-[180px]"
+                                    className="nb-textarea !min-h-[180px]"
                                     value={pasted}
                                     onChange={(e) => setPasted(e.target.value)}
                                 />
-                                <p className="st-field__hint">
+                                <p className="nb-field__hint">
                                     {pasted.trim().length < 50
                                         ? 'Paste at least 50 characters.'
                                         : `${formatNumber(pasted.length)} characters`}
@@ -324,22 +324,22 @@ export function SummaryPanel({
                 ) : (
                     <div className="flex flex-col gap-3">
                         {preview.limitation && (
-                            <div className="st-alert st-alert--warning">
+                            <div className="nb-alert nb-alert--warning">
                                 <Info
-                                    className="st-alert__icon"
+                                    className="nb-alert__icon"
                                     aria-hidden="true"
                                 />
-                                <div className="st-alert__content">
-                                    <p className="st-alert__title">
+                                <div className="nb-alert__content">
+                                    <p className="nb-alert__title">
                                         Limited source
                                     </p>
-                                    <p className="st-alert__body">
+                                    <p className="nb-alert__body">
                                         {preview.limitation}
                                     </p>
-                                    <label className="st-check mt-1">
+                                    <label className="nb-check mt-1">
                                         <input
                                             type="checkbox"
-                                            className="st-checkbox"
+                                            className="nb-checkbox"
                                             checked={ack}
                                             onChange={(e) =>
                                                 setAck(e.target.checked)
@@ -360,13 +360,13 @@ export function SummaryPanel({
                             ):
                         </p>
                         <pre
-                            className="st-code max-h-64 overflow-y-auto"
+                            className="nb-code max-h-64 overflow-y-auto"
                             tabIndex={0}
                             aria-label="Text that will be sent"
                         >
                             {preview.text}
                         </pre>
-                        <p className="st-meta">
+                        <p className="nb-meta">
                             Estimated cost ≈{' '}
                             {formatNumber(preview.estimated_tokens)} tokens ·
                             budget left this month:{' '}
@@ -375,7 +375,7 @@ export function SummaryPanel({
                         </p>
                         {preview.estimated_tokens >
                             preview.budget.remaining && (
-                            <p className="st-field__error">
+                            <p className="nb-field__error">
                                 This request exceeds the remaining monthly token
                                 budget.
                             </p>

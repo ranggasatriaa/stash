@@ -4,23 +4,23 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-// shadcn/ui Button mapped onto the Stash master CSS (resources/css/stash.css).
+// shadcn/ui Button mapped onto the Stash master CSS (ranggasatria-ui/style.css (../ui)).
 const buttonVariants = cva("", {
   variants: {
     variant: {
-      default: "st-btn st-btn--primary",
-      destructive: "st-btn st-btn--danger",
-      outline: "st-btn st-btn--secondary",
-      secondary: "st-btn st-btn--secondary",
-      selected: "st-btn st-btn--selected",
-      ghost: "st-btn st-btn--ghost",
-      link: "st-link inline-flex items-center gap-1 bg-transparent p-0",
+      default: "nb-btn nb-btn--primary",
+      destructive: "nb-btn nb-btn--danger",
+      outline: "nb-btn nb-btn--secondary",
+      secondary: "nb-btn nb-btn--secondary",
+      selected: "nb-btn nb-btn--selected",
+      ghost: "nb-btn nb-btn--ghost",
+      link: "nb-link inline-flex items-center gap-1 bg-transparent p-0",
     },
     size: {
       default: "",
-      sm: "st-btn--sm",
-      lg: "st-btn--lg",
-      icon: "st-btn--icon",
+      sm: "nb-btn--sm",
+      lg: "nb-btn--lg",
+      icon: "nb-btn--icon",
     },
   },
   defaultVariants: {

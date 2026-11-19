@@ -78,29 +78,29 @@ export default function Tokens({
             <Head title="API tokens" />
 
             {newToken && (
-                <div className="st-alert st-alert--warning" role="alert">
+                <div className="nb-alert nb-alert--warning" role="alert">
                     <TriangleAlert
-                        className="st-alert__icon"
+                        className="nb-alert__icon"
                         aria-hidden="true"
                     />
-                    <div className="st-alert__content">
-                        <p className="st-alert__title">
+                    <div className="nb-alert__content">
+                        <p className="nb-alert__title">
                             Copy “{newToken.name}” now
                         </p>
-                        <p className="st-alert__body">
+                        <p className="nb-alert__body">
                             This is the only time the token is shown. Store it
                             in a secret manager.
                         </p>
                         <div className="mt-2 flex flex-wrap items-center gap-2">
                             <code
-                                className="st-code flex-1 !py-2 select-all"
+                                className="nb-code flex-1 !py-2 select-all"
                                 data-testid="new-token"
                             >
                                 {newToken.plain_text}
                             </code>
                             <button
                                 type="button"
-                                className="st-btn st-btn--secondary st-btn--sm"
+                                className="nb-btn nb-btn--secondary nb-btn--sm"
                                 onClick={() => {
                                     void navigator.clipboard?.writeText(
                                         newToken.plain_text,
@@ -118,7 +118,7 @@ export default function Tokens({
                         </div>
                         <button
                             type="button"
-                            className="st-alert__action mt-2"
+                            className="nb-alert__action mt-2"
                             onClick={() => setNewToken(null)}
                         >
                             I stored it — hide
@@ -129,26 +129,26 @@ export default function Tokens({
 
             <form
                 onSubmit={submit}
-                className="st-panel flex flex-col gap-5 p-5 sm:p-6"
+                className="nb-panel flex flex-col gap-5 p-5 sm:p-6"
             >
                 <div>
-                    <h2 className="st-h3">Create a scoped token</h2>
+                    <h2 className="nb-h3">Create a scoped token</h2>
                     <p className="mt-1 text-sm text-muted-text">
                         Tokens authenticate{' '}
-                        <code className="st-mono">/api/v1</code> (send{' '}
-                        <code className="st-mono">Authorization: Bearer …</code>
+                        <code className="nb-mono">/api/v1</code> (send{' '}
+                        <code className="nb-mono">Authorization: Bearer …</code>
                         ). Abilities limit what a token can do; tokens can never
                         access another owner’s data.
                     </p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
-                    <div className="st-field">
-                        <label htmlFor="token-name" className="st-field__label">
+                    <div className="nb-field">
+                        <label htmlFor="token-name" className="nb-field__label">
                             Name
                         </label>
                         <input
                             id="token-name"
-                            className="st-input"
+                            className="nb-input"
                             placeholder="e.g. Reading agent"
                             value={form.data.name}
                             maxLength={80}
@@ -158,21 +158,21 @@ export default function Tokens({
                             aria-invalid={form.errors.name ? true : undefined}
                         />
                         {form.errors.name && (
-                            <p className="st-field__error">
+                            <p className="nb-field__error">
                                 {form.errors.name}
                             </p>
                         )}
                     </div>
-                    <div className="st-field">
+                    <div className="nb-field">
                         <label
                             htmlFor="token-expiry"
-                            className="st-field__label"
+                            className="nb-field__label"
                         >
                             Expires
                         </label>
                         <select
                             id="token-expiry"
-                            className="st-select"
+                            className="nb-select"
                             value={form.data.expires_in_days}
                             onChange={(e) =>
                                 form.setData('expires_in_days', e.target.value)
@@ -187,21 +187,21 @@ export default function Tokens({
                     </div>
                 </div>
                 <fieldset>
-                    <legend className="st-field__label mb-2">Abilities</legend>
+                    <legend className="nb-field__label mb-2">Abilities</legend>
                     <div className="grid gap-1 sm:grid-cols-2">
                         {Object.entries(abilities).map(([key, label]) => (
                             <label
                                 key={key}
-                                className="st-check !min-h-0 items-start py-1.5"
+                                className="nb-check !min-h-0 items-start py-1.5"
                             >
                                 <input
                                     type="checkbox"
-                                    className="st-checkbox mt-0.5"
+                                    className="nb-checkbox mt-0.5"
                                     checked={form.data.abilities.includes(key)}
                                     onChange={() => toggle(key)}
                                 />
                                 <span>
-                                    <span className="st-mono font-bold">
+                                    <span className="nb-mono font-bold">
                                         {key}
                                     </span>
                                     <span className="block text-xs font-normal text-muted-text">
@@ -212,7 +212,7 @@ export default function Tokens({
                         ))}
                     </div>
                     {form.errors.abilities && (
-                        <p className="st-field__error mt-1">
+                        <p className="nb-field__error mt-1">
                             {form.errors.abilities}
                         </p>
                     )}
@@ -220,7 +220,7 @@ export default function Tokens({
                 <div>
                     <button
                         type="submit"
-                        className="st-btn st-btn--primary"
+                        className="nb-btn nb-btn--primary"
                         disabled={
                             form.processing || !form.data.abilities.length
                         }
@@ -233,20 +233,20 @@ export default function Tokens({
             </form>
 
             <div className="flex flex-col gap-3">
-                <h2 className="st-h3">Active tokens</h2>
+                <h2 className="nb-h3">Active tokens</h2>
                 {tokens.length === 0 && (
                     <p className="text-muted-text">No tokens yet.</p>
                 )}
                 {tokens.map((t) => (
                     <div
                         key={t.id}
-                        className="st-panel st-panel--flat flex flex-wrap items-start gap-3 p-4"
+                        className="nb-panel nb-panel--flat flex flex-wrap items-start gap-3 p-4"
                     >
                         <div className="min-w-0 flex-1">
                             <p className="font-extrabold break-words">
                                 {t.name}{' '}
                                 {t.expired && (
-                                    <span className="st-badge st-badge--trash ml-1">
+                                    <span className="nb-badge nb-badge--trash ml-1">
                                         Expired
                                     </span>
                                 )}
@@ -255,13 +255,13 @@ export default function Tokens({
                                 {t.abilities.map((a) => (
                                     <span
                                         key={a}
-                                        className="st-badge st-badge--type st-mono"
+                                        className="nb-badge nb-badge--type nb-mono"
                                     >
                                         {a}
                                     </span>
                                 ))}
                             </div>
-                            <p className="st-meta mt-2">
+                            <p className="nb-meta mt-2">
                                 {t.created_at && (
                                     <>
                                         Created <TimeAgo iso={t.created_at} />{' '}
@@ -286,7 +286,7 @@ export default function Tokens({
                         </div>
                         <button
                             type="button"
-                            className="st-btn st-btn--danger st-btn--sm"
+                            className="nb-btn nb-btn--danger nb-btn--sm"
                             onClick={() => setRevoke(t)}
                         >
                             Revoke

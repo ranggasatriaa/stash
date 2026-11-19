@@ -39,14 +39,14 @@ export function ResourcePreview({ resource }: { resource: StashResource }) {
             height={image.height ?? undefined}
         />
     ) : (
-        <div className="st-card__fallback">
+        <div className="nb-card__fallback">
             <TypeIcon type={resource.type} />
             {resource.host ? (
-                <span className="st-card__fallback-host">
+                <span className="nb-card__fallback-host">
                     {resource.host.replace(/^www\./, '')}
                 </span>
             ) : (
-                <span className="st-card__fallback-host">
+                <span className="nb-card__fallback-host">
                     {resource.processing.status === 'ready' ||
                     resource.processing.status === 'none'
                         ? 'No preview'
@@ -80,14 +80,14 @@ export function ResourceCard({
     return (
         <article
             className={cn(
-                'st-card st-card--interactive',
-                selected && 'st-card--selected',
+                'nb-card nb-card--interactive',
+                selected && 'nb-card--selected',
             )}
             aria-labelledby={`card-title-${resource.id}`}
             data-testid="resource-card"
             onContextMenu={onContextMenu}
         >
-            <div className="st-card__media">
+            <div className="nb-card__media">
                 <ResourcePreview resource={resource} />
                 {(resource.type === 'video' || isVideoUrl(resource.url)) &&
                     resource.thumbnail && (
@@ -100,18 +100,18 @@ export function ResourceCard({
                         </span>
                     </span>
                 )}
-                <div className="st-card__overlay st-card__overlay--tl">
+                <div className="nb-card__overlay nb-card__overlay--tl">
                     <TypeBadge type={resource.type} />
                 </div>
                 {selectable && (
-                    <div className="st-card__overlay st-card__overlay--tr">
+                    <div className="nb-card__overlay nb-card__overlay--tr">
                         <label
-                            className="st-card__select"
+                            className="nb-card__select"
                             onClick={(e) => e.stopPropagation()}
                         >
                             <input
                                 type="checkbox"
-                                className="st-checkbox"
+                                className="nb-checkbox"
                                 checked={selected}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={() => onToggleSelect(false)}
@@ -121,9 +121,9 @@ export function ResourceCard({
                     </div>
                 )}
             </div>
-            <div className="st-card__body">
+            <div className="nb-card__body">
                 <h3
-                    className="st-card__title st-clamp-2"
+                    className="nb-card__title nb-clamp-2"
                     id={`card-title-${resource.id}`}
                 >
                     <a href={href} onClick={onOpen}>
@@ -135,7 +135,7 @@ export function ResourceCard({
                         href={resource.url}
                         target="_blank"
                         rel="noopener noreferrer nofollow"
-                        className="st-card__host relative z-[3] w-fit"
+                        className="nb-card__host relative z-[3] w-fit"
                         aria-label={`Open ${resource.host ?? 'source'} in a new tab`}
                     >
                         <span>
@@ -146,31 +146,31 @@ export function ResourceCard({
                     </a>
                 )}
                 {resource.description && (
-                    <p className="st-card__desc st-clamp-2">
+                    <p className="nb-card__desc nb-clamp-2">
                         {resource.description}
                     </p>
                 )}
                 {(tags.length > 0 || resource.project) && (
-                    <div className="st-tags">
+                    <div className="nb-tags">
                         {tags.map((t, i) => (
                             <span
                                 key={t.id}
                                 className={cn(
-                                    'st-tag',
-                                    i % 2 === 1 && 'st-tag--orange',
+                                    'nb-tag',
+                                    i % 2 === 1 && 'nb-tag--orange',
                                 )}
                             >
                                 <span>{t.name}</span>
                             </span>
                         ))}
                         {extra > 0 && (
-                            <span className="st-tag st-tag--white">
+                            <span className="nb-tag nb-tag--white">
                                 +{extra}
                             </span>
                         )}
                     </div>
                 )}
-                <div className="st-card__meta">
+                <div className="nb-card__meta">
                     {resource.project && (
                         <span className="inline-flex max-w-full min-w-0 items-center gap-1 font-bold text-ink">
                             <span
@@ -188,7 +188,7 @@ export function ResourceCard({
                     )}
                     <ReadingBadge status={resource.reading_status} />
                     {resource.read_later && (
-                        <span className="st-badge st-badge--warning">
+                        <span className="nb-badge nb-badge--warning">
                             Read later
                         </span>
                     )}
@@ -208,12 +208,12 @@ export function ResourceCard({
 
 export function ResourceCardSkeleton() {
     return (
-        <div className="st-card st-card--loading" aria-hidden="true">
-            <div className="st-card__media st-skeleton !rounded-none" />
-            <div className="st-card__body">
-                <div className="st-skeleton h-5 w-4/5" />
-                <div className="st-skeleton h-4 w-2/5" />
-                <div className="st-skeleton h-4 w-3/5" />
+        <div className="nb-card nb-card--loading" aria-hidden="true">
+            <div className="nb-card__media nb-skeleton !rounded-none" />
+            <div className="nb-card__body">
+                <div className="nb-skeleton h-5 w-4/5" />
+                <div className="nb-skeleton h-4 w-2/5" />
+                <div className="nb-skeleton h-4 w-3/5" />
             </div>
         </div>
     );

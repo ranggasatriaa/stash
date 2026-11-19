@@ -36,15 +36,15 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
         <div className="mx-auto flex max-w-[1100px] flex-col gap-5">
             <Head title="Tags" />
             <header className="flex flex-wrap items-center gap-3">
-                <div className="st-section-title mr-auto">
-                    <h1 className="st-h2">Tags</h1>
-                    <span className="st-section-title__count">
+                <div className="nb-section-title mr-auto">
+                    <h1 className="nb-h2">Tags</h1>
+                    <span className="nb-section-title__count">
                         {tags.length}
                     </span>
                 </div>
                 <button
                     type="button"
-                    className="st-btn st-btn--primary"
+                    className="nb-btn nb-btn--primary"
                     onClick={() => openEditor('new')}
                 >
                     <Plus aria-hidden="true" />
@@ -53,15 +53,15 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
             </header>
 
             {tags.length > 0 && (
-                <div className="st-search max-w-md">
-                    <Search className="st-search__icon" aria-hidden="true" />
+                <div className="nb-search max-w-md">
+                    <Search className="nb-search__icon" aria-hidden="true" />
                     <label htmlFor="tag-search" className="sr-only">
                         Find a tag
                     </label>
                     <input
                         id="tag-search"
                         type="search"
-                        className="st-input"
+                        className="nb-input"
                         placeholder="Find a tag…"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
@@ -70,19 +70,19 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
             )}
 
             {tags.length === 0 ? (
-                <div className="st-panel st-panel--flat">
-                    <div className="st-empty">
-                        <Tag className="st-empty__icon" aria-hidden="true" />
-                        <h2 className="st-empty__title">No tags yet</h2>
-                        <p className="st-empty__body">
+                <div className="nb-panel nb-panel--flat">
+                    <div className="nb-empty">
+                        <Tag className="nb-empty__icon" aria-hidden="true" />
+                        <h2 className="nb-empty__title">No tags yet</h2>
+                        <p className="nb-empty__body">
                             Tags are created when you add them to a resource, or
                             here.
                         </p>
                     </div>
                 </div>
             ) : (
-                <div className="st-table-wrap">
-                    <table className="st-table">
+                <div className="nb-table-wrap">
+                    <table className="nb-table">
                         <caption className="sr-only">
                             Tags with usage counts
                         </caption>
@@ -107,7 +107,7 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
                                     <td>
                                         <Link
                                             href={`/tags/${t.id}`}
-                                            className={`st-tag ${i % 2 ? 'st-tag--orange' : ''}`}
+                                            className={`nb-tag ${i % 2 ? 'nb-tag--orange' : ''}`}
                                         >
                                             <span>{t.name}</span>
                                         </Link>
@@ -121,7 +121,7 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
                                     <td className="text-right whitespace-nowrap">
                                         <button
                                             type="button"
-                                            className="st-icon-btn"
+                                            className="nb-icon-btn"
                                             aria-label={`Rename ${t.name}`}
                                             onClick={() => openEditor(t)}
                                         >
@@ -129,7 +129,7 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
                                         </button>
                                         <button
                                             type="button"
-                                            className="st-icon-btn text-[#c42b1c]"
+                                            className="nb-icon-btn text-[#c42b1c]"
                                             aria-label={`Delete ${t.name}`}
                                             onClick={() => setDeleting(t)}
                                         >
@@ -152,7 +152,7 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary"
+                            className="nb-btn nb-btn--secondary"
                             onClick={() => setEditing(null)}
                         >
                             Cancel
@@ -160,7 +160,7 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
                         <button
                             type="submit"
                             form="tag-form"
-                            className="st-btn st-btn--primary"
+                            className="nb-btn nb-btn--primary"
                             disabled={form.processing}
                         >
                             Save
@@ -168,13 +168,13 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
                     </>
                 }
             >
-                <form id="tag-form" onSubmit={submit} className="st-field">
-                    <label htmlFor="tag-name" className="st-field__label">
+                <form id="tag-form" onSubmit={submit} className="nb-field">
+                    <label htmlFor="tag-name" className="nb-field__label">
                         Name
                     </label>
                     <input
                         id="tag-name"
-                        className="st-input"
+                        className="nb-input"
                         value={form.data.name}
                         maxLength={64}
                         required
@@ -182,9 +182,9 @@ export default function TagsIndex({ tags }: { tags: NavTag[] }) {
                         aria-invalid={form.errors.name ? true : undefined}
                     />
                     {form.errors.name && (
-                        <p className="st-field__error">{form.errors.name}</p>
+                        <p className="nb-field__error">{form.errors.name}</p>
                     )}
-                    <p className="st-field__hint">
+                    <p className="nb-field__hint">
                         Names are unique ignoring case and extra spaces. Unicode
                         is fine.
                     </p>

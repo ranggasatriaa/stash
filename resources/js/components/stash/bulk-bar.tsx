@@ -72,7 +72,7 @@ export function BulkBar({
                 role="region"
                 aria-label="Bulk actions"
             >
-                <div className="st-panel flex flex-wrap items-center gap-2 !bg-ink p-2 pl-4 text-white">
+                <div className="nb-panel flex flex-wrap items-center gap-2 !bg-ink p-2 pl-4 text-white">
                     <p
                         className="mr-auto text-sm font-extrabold"
                         aria-live="polite"
@@ -83,7 +83,7 @@ export function BulkBar({
                         <>
                             <button
                                 type="button"
-                                className="st-btn st-btn--secondary st-btn--sm"
+                                className="nb-btn nb-btn--secondary nb-btn--sm"
                                 onClick={() => run('restore')}
                                 disabled={busy}
                             >
@@ -92,7 +92,7 @@ export function BulkBar({
                             </button>
                             <button
                                 type="button"
-                                className="st-btn st-btn--danger-solid st-btn--sm"
+                                className="nb-btn nb-btn--danger-solid nb-btn--sm"
                                 onClick={() => setDialog('delete')}
                                 disabled={busy}
                             >
@@ -104,7 +104,7 @@ export function BulkBar({
                         <>
                             <button
                                 type="button"
-                                className="st-btn st-btn--secondary st-btn--sm"
+                                className="nb-btn nb-btn--secondary nb-btn--sm"
                                 onClick={() => {
                                     setTags([]);
                                     setDialog('add-tags');
@@ -120,7 +120,7 @@ export function BulkBar({
                             {removable.length > 0 && (
                                 <button
                                     type="button"
-                                    className="st-btn st-btn--secondary st-btn--sm"
+                                    className="nb-btn nb-btn--secondary nb-btn--sm"
                                     onClick={() => {
                                         setRemoveIds([]);
                                         setDialog('remove-tags');
@@ -136,7 +136,7 @@ export function BulkBar({
                             )}
                             <button
                                 type="button"
-                                className="st-btn st-btn--secondary st-btn--sm"
+                                className="nb-btn nb-btn--secondary nb-btn--sm"
                                 onClick={() => {
                                     setProjectId(null);
                                     setDialog('project');
@@ -148,7 +148,7 @@ export function BulkBar({
                             </button>
                             <button
                                 type="button"
-                                className="st-btn st-btn--secondary st-btn--sm"
+                                className="nb-btn nb-btn--secondary nb-btn--sm"
                                 onClick={() => run('mark_read')}
                                 disabled={busy}
                                 title="Applies to articles"
@@ -160,7 +160,7 @@ export function BulkBar({
                             </button>
                             <button
                                 type="button"
-                                className="st-btn st-btn--secondary st-btn--sm"
+                                className="nb-btn nb-btn--secondary nb-btn--sm"
                                 onClick={() => run('mark_unread')}
                                 disabled={busy}
                                 title="Applies to articles"
@@ -173,7 +173,7 @@ export function BulkBar({
                             {section === 'archive' ? (
                                 <button
                                     type="button"
-                                    className="st-btn st-btn--secondary st-btn--sm"
+                                    className="nb-btn nb-btn--secondary nb-btn--sm"
                                     onClick={() => run('unarchive')}
                                     disabled={busy}
                                 >
@@ -183,7 +183,7 @@ export function BulkBar({
                             ) : (
                                 <button
                                     type="button"
-                                    className="st-btn st-btn--secondary st-btn--sm"
+                                    className="nb-btn nb-btn--secondary nb-btn--sm"
                                     onClick={() => run('archive')}
                                     disabled={busy}
                                 >
@@ -193,7 +193,7 @@ export function BulkBar({
                             )}
                             <button
                                 type="button"
-                                className="st-btn st-btn--danger st-btn--sm"
+                                className="nb-btn nb-btn--danger nb-btn--sm"
                                 onClick={() => run('trash')}
                                 disabled={busy}
                             >
@@ -204,7 +204,7 @@ export function BulkBar({
                     )}
                     <button
                         type="button"
-                        className="st-icon-btn hover:!bg-ink-2 text-white"
+                        className="nb-icon-btn hover:!bg-ink-2 text-white"
                         onClick={onClear}
                         aria-label="Clear selection"
                     >
@@ -222,14 +222,14 @@ export function BulkBar({
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary"
+                            className="nb-btn nb-btn--secondary"
                             onClick={() => setDialog(null)}
                         >
                             Cancel
                         </button>
                         <button
                             type="button"
-                            className="st-btn st-btn--primary"
+                            className="nb-btn nb-btn--primary"
                             disabled={!tags.length || busy}
                             aria-busy={busy || undefined}
                             onClick={() => run('add_tags', { tags })}
@@ -254,14 +254,14 @@ export function BulkBar({
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary"
+                            className="nb-btn nb-btn--secondary"
                             onClick={() => setDialog(null)}
                         >
                             Cancel
                         </button>
                         <button
                             type="button"
-                            className="st-btn st-btn--primary"
+                            className="nb-btn nb-btn--primary"
                             disabled={!removeIds.length || busy}
                             onClick={() =>
                                 run('remove_tags', { tag_ids: removeIds })
@@ -272,7 +272,7 @@ export function BulkBar({
                     </>
                 }
             >
-                <p className="st-meta mb-3">
+                <p className="nb-meta mb-3">
                     Choose tags to remove from the selected items. Resources are
                     kept.
                 </p>
@@ -287,8 +287,8 @@ export function BulkBar({
                                 aria-pressed={on}
                                 className={
                                     on
-                                        ? 'st-tag st-tag--selected'
-                                        : 'st-tag st-tag--white'
+                                        ? 'nb-tag nb-tag--selected'
+                                        : 'nb-tag nb-tag--white'
                                 }
                                 onClick={() =>
                                     setRemoveIds((ids) =>
@@ -314,14 +314,14 @@ export function BulkBar({
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary"
+                            className="nb-btn nb-btn--secondary"
                             onClick={() => setDialog(null)}
                         >
                             Cancel
                         </button>
                         <button
                             type="button"
-                            className="st-btn st-btn--primary"
+                            className="nb-btn nb-btn--primary"
                             disabled={busy}
                             onClick={() =>
                                 run('set_project', { project_id: projectId })

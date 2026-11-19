@@ -60,15 +60,15 @@ export default function ProjectsIndex({
         <div className="mx-auto flex max-w-[1100px] flex-col gap-5">
             <Head title="Projects" />
             <header className="flex flex-wrap items-center gap-3">
-                <div className="st-section-title mr-auto">
-                    <h1 className="st-h2">Projects</h1>
-                    <span className="st-section-title__count">
+                <div className="nb-section-title mr-auto">
+                    <h1 className="nb-h2">Projects</h1>
+                    <span className="nb-section-title__count">
                         {projects.length}
                     </span>
                 </div>
                 <button
                     type="button"
-                    className="st-btn st-btn--primary"
+                    className="nb-btn nb-btn--primary"
                     onClick={() => openEditor('new')}
                 >
                     <Plus aria-hidden="true" />
@@ -77,17 +77,17 @@ export default function ProjectsIndex({
             </header>
 
             {projects.length === 0 ? (
-                <div className="st-panel st-panel--flat">
-                    <div className="st-empty">
-                        <Folder className="st-empty__icon" aria-hidden="true" />
-                        <h2 className="st-empty__title">No projects yet</h2>
-                        <p className="st-empty__body">
+                <div className="nb-panel nb-panel--flat">
+                    <div className="nb-empty">
+                        <Folder className="nb-empty__icon" aria-hidden="true" />
+                        <h2 className="nb-empty__title">No projects yet</h2>
+                        <p className="nb-empty__body">
                             Group resources for a piece of work. Each resource
                             can belong to one project.
                         </p>
                         <button
                             type="button"
-                            className="st-btn st-btn--primary"
+                            className="nb-btn nb-btn--primary"
                             onClick={() => openEditor('new')}
                         >
                             <Plus aria-hidden="true" />
@@ -96,16 +96,16 @@ export default function ProjectsIndex({
                     </div>
                 </div>
             ) : (
-                <ul className="st-grid">
+                <ul className="nb-grid">
                     {projects.map((p) => (
-                        <li key={p.id} className="st-card">
+                        <li key={p.id} className="nb-card">
                             <div
                                 className="h-3 border-b-2 border-ink"
                                 style={{ background: p.color ?? '#FFF4C2' }}
                                 aria-hidden="true"
                             />
-                            <div className="st-card__body">
-                                <h2 className="st-card__title">
+                            <div className="nb-card__body">
+                                <h2 className="nb-card__title">
                                     <Link
                                         href={`/projects/${p.id}`}
                                         className="hover:underline"
@@ -114,11 +114,11 @@ export default function ProjectsIndex({
                                     </Link>
                                 </h2>
                                 {p.description && (
-                                    <p className="st-card__desc st-clamp-3">
+                                    <p className="nb-card__desc nb-clamp-3">
                                         {p.description}
                                     </p>
                                 )}
-                                <p className="st-meta">
+                                <p className="nb-meta">
                                     {pluralize(p.count, 'active resource')}
                                     {p.total !== p.count
                                         ? ` · ${p.total} incl. archive/trash`
@@ -127,7 +127,7 @@ export default function ProjectsIndex({
                                 <div className="mt-auto flex gap-2 pt-2">
                                     <button
                                         type="button"
-                                        className="st-btn st-btn--secondary st-btn--sm"
+                                        className="nb-btn nb-btn--secondary nb-btn--sm"
                                         onClick={() => openEditor(p)}
                                     >
                                         <Pencil aria-hidden="true" />
@@ -135,7 +135,7 @@ export default function ProjectsIndex({
                                     </button>
                                     <button
                                         type="button"
-                                        className="st-btn st-btn--danger st-btn--sm"
+                                        className="nb-btn nb-btn--danger nb-btn--sm"
                                         onClick={() => setDeleting(p)}
                                     >
                                         <Trash2 aria-hidden="true" />
@@ -156,7 +156,7 @@ export default function ProjectsIndex({
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary"
+                            className="nb-btn nb-btn--secondary"
                             onClick={() => setEditing(null)}
                         >
                             Cancel
@@ -164,7 +164,7 @@ export default function ProjectsIndex({
                         <button
                             type="submit"
                             form="project-form"
-                            className="st-btn st-btn--primary"
+                            className="nb-btn nb-btn--primary"
                             disabled={form.processing}
                             aria-busy={form.processing || undefined}
                         >
@@ -178,16 +178,16 @@ export default function ProjectsIndex({
                     onSubmit={submit}
                     className="flex flex-col gap-4"
                 >
-                    <div className="st-field">
+                    <div className="nb-field">
                         <label
                             htmlFor="project-name"
-                            className="st-field__label"
+                            className="nb-field__label"
                         >
                             Name
                         </label>
                         <input
                             id="project-name"
-                            className="st-input"
+                            className="nb-input"
                             value={form.data.name}
                             maxLength={120}
                             required
@@ -197,21 +197,21 @@ export default function ProjectsIndex({
                             aria-invalid={form.errors.name ? true : undefined}
                         />
                         {form.errors.name && (
-                            <p className="st-field__error">
+                            <p className="nb-field__error">
                                 {form.errors.name}
                             </p>
                         )}
                     </div>
-                    <div className="st-field">
+                    <div className="nb-field">
                         <label
                             htmlFor="project-description"
-                            className="st-field__label"
+                            className="nb-field__label"
                         >
                             Description
                         </label>
                         <textarea
                             id="project-description"
-                            className="st-textarea !min-h-[80px]"
+                            className="nb-textarea !min-h-[80px]"
                             value={form.data.description}
                             maxLength={2000}
                             onChange={(e) =>
@@ -220,7 +220,7 @@ export default function ProjectsIndex({
                         />
                     </div>
                     <fieldset>
-                        <legend className="st-field__label mb-2">Color</legend>
+                        <legend className="nb-field__label mb-2">Color</legend>
                         <div className="flex flex-wrap gap-2">
                             {COLORS.map((c) => (
                                 <label key={c} className="cursor-pointer">

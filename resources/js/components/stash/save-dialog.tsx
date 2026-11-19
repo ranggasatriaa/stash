@@ -317,7 +317,7 @@ export function SaveDialog() {
                 className="flex flex-col gap-4"
             >
                 <div
-                    className="st-tabs st-tabs--fill"
+                    className="nb-tabs nb-tabs--fill"
                     role="tablist"
                     aria-label="What to save"
                 >
@@ -327,7 +327,7 @@ export function SaveDialog() {
                             type="button"
                             role="tab"
                             aria-selected={mode === key}
-                            className="st-tab"
+                            className="nb-tab"
                             onClick={() => {
                                 setMode(key);
                                 setErrors({});
@@ -341,20 +341,20 @@ export function SaveDialog() {
                 </div>
 
                 {generalError && (
-                    <div className="st-alert st-alert--error" role="alert">
+                    <div className="nb-alert nb-alert--error" role="alert">
                         <CircleAlert
-                            className="st-alert__icon"
+                            className="nb-alert__icon"
                             aria-hidden="true"
                         />
-                        <div className="st-alert__content">
-                            <p className="st-alert__body">{generalError}</p>
+                        <div className="nb-alert__content">
+                            <p className="nb-alert__body">{generalError}</p>
                         </div>
                     </div>
                 )}
 
                 {mode === 'upload' && (
-                    <div className="st-field">
-                        <span className="st-field__label" id="save-file-label">
+                    <div className="nb-field">
+                        <span className="nb-field__label" id="save-file-label">
                             Image or video
                         </span>
                         {file && preview ? (
@@ -378,13 +378,13 @@ export function SaveDialog() {
                                     <p className="truncate font-bold">
                                         {file.name}
                                     </p>
-                                    <p className="st-meta">
+                                    <p className="nb-meta">
                                         {formatBytes(file.size)}
                                     </p>
                                 </div>
                                 <button
                                     type="button"
-                                    className="st-icon-btn"
+                                    className="nb-icon-btn"
                                     aria-label="Remove selected file"
                                     onClick={() => {
                                         setFile(null);
@@ -402,10 +402,10 @@ export function SaveDialog() {
                                 aria-labelledby="save-file-label"
                                 aria-describedby="save-file-hint"
                                 className={cn(
-                                    'st-dropzone',
-                                    dragging && 'st-dropzone--active',
+                                    'nb-dropzone',
+                                    dragging && 'nb-dropzone--active',
                                     (fileError || errors.file) &&
-                                        'st-dropzone--invalid',
+                                        'nb-dropzone--invalid',
                                 )}
                                 onClick={() => fileInput.current?.click()}
                                 onKeyDown={(e) => {
@@ -426,7 +426,7 @@ export function SaveDialog() {
                                 ) : (
                                     <CloudUpload aria-hidden="true" />
                                 )}
-                                <span className="st-dropzone__title">
+                                <span className="nb-dropzone__title">
                                     {dragging
                                         ? 'Drop to upload'
                                         : fileError || errors.file
@@ -434,7 +434,7 @@ export function SaveDialog() {
                                           : 'Drop an image or video here'}
                                 </span>
                                 <span
-                                    className="st-dropzone__hint"
+                                    className="nb-dropzone__hint"
                                     id="save-file-hint"
                                 >
                                     or click to browse · JPG, PNG, WebP up to{' '}
@@ -457,15 +457,15 @@ export function SaveDialog() {
                             }}
                         />
                         {(fileError || errors.file) && (
-                            <p className="st-field__error" role="alert">
+                            <p className="nb-field__error" role="alert">
                                 {fileError ?? errors.file}
                             </p>
                         )}
                     </div>
                 )}
 
-                <div className="st-field">
-                    <label htmlFor="save-url" className="st-field__label">
+                <div className="nb-field">
+                    <label htmlFor="save-url" className="nb-field__label">
                         {mode === 'link'
                             ? 'URL'
                             : 'Source URL (optional attribution)'}
@@ -474,7 +474,7 @@ export function SaveDialog() {
                         id="save-url"
                         type="url"
                         inputMode="url"
-                        className="st-input"
+                        className="nb-input"
                         placeholder="https://"
                         value={url}
                         aria-invalid={errors.url ? true : undefined}
@@ -486,28 +486,28 @@ export function SaveDialog() {
                         autoComplete="off"
                     />
                     {errors.url && (
-                        <p id="save-url-error" className="st-field__error">
+                        <p id="save-url-error" className="nb-field__error">
                             {errors.url}
                         </p>
                     )}
                 </div>
 
                 {duplicates.length > 0 && (
-                    <div className="st-alert st-alert--warning" role="status">
+                    <div className="nb-alert nb-alert--warning" role="status">
                         <TriangleAlert
-                            className="st-alert__icon"
+                            className="nb-alert__icon"
                             aria-hidden="true"
                         />
-                        <div className="st-alert__content">
-                            <p className="st-alert__title">
+                        <div className="nb-alert__content">
+                            <p className="nb-alert__title">
                                 You already saved this
                             </p>
-                            <ul className="st-alert__body mt-1 space-y-1">
+                            <ul className="nb-alert__body mt-1 space-y-1">
                                 {duplicates.slice(0, 3).map((d) => (
                                     <li key={d.id} className="break-words">
                                         <Link
                                             href={`/library?resource=${d.id}`}
-                                            className="st-link"
+                                            className="nb-link"
                                             onClick={() => setOpen(false)}
                                         >
                                             {d.title}
@@ -518,7 +518,7 @@ export function SaveDialog() {
                                     </li>
                                 ))}
                             </ul>
-                            <p className="st-alert__body mt-1">
+                            <p className="nb-alert__body mt-1">
                                 Duplicates are allowed — use “Save anyway” to
                                 keep both.
                             </p>
@@ -527,10 +527,10 @@ export function SaveDialog() {
                 )}
 
                 {mode === 'link' && (
-                    <fieldset className="st-field">
-                        <legend className="st-field__label mb-1.5">Type</legend>
+                    <fieldset className="nb-field">
+                        <legend className="nb-field__label mb-1.5">Type</legend>
                         <div
-                            className="st-segmented"
+                            className="nb-segmented"
                             role="radiogroup"
                             aria-label="Resource type"
                         >
@@ -551,7 +551,7 @@ export function SaveDialog() {
                                     type="button"
                                     role="radio"
                                     aria-checked={type === key}
-                                    className="st-segmented__item"
+                                    className="nb-segmented__item"
                                     onClick={() => setType(key)}
                                 >
                                     <Icon aria-hidden="true" />
@@ -562,13 +562,13 @@ export function SaveDialog() {
                     </fieldset>
                 )}
 
-                <div className="st-field">
-                    <label htmlFor="save-title" className="st-field__label">
+                <div className="nb-field">
+                    <label htmlFor="save-title" className="nb-field__label">
                         Title
                     </label>
                     <input
                         id="save-title"
-                        className="st-input"
+                        className="nb-input"
                         placeholder={
                             mode === 'link'
                                 ? 'Optional — fetched from the page'
@@ -580,20 +580,20 @@ export function SaveDialog() {
                         onChange={(e) => setTitle(e.target.value)}
                     />
                     {errors.title && (
-                        <p className="st-field__error">{errors.title}</p>
+                        <p className="nb-field__error">{errors.title}</p>
                     )}
                 </div>
 
-                <div className="st-field">
+                <div className="nb-field">
                     <label
                         htmlFor="save-description"
-                        className="st-field__label"
+                        className="nb-field__label"
                     >
                         Description
                     </label>
                     <textarea
                         id="save-description"
-                        className="st-textarea !min-h-[76px]"
+                        className="nb-textarea !min-h-[76px]"
                         placeholder="A short note about this resource (optional)…"
                         value={description}
                         maxLength={5000}
@@ -616,20 +616,20 @@ export function SaveDialog() {
 
                 {mode === 'link' && type === 'article' && (
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[12px] border-2 border-dashed border-[#d9d0c2] p-3">
-                        <label className="st-check">
+                        <label className="nb-check">
                             <input
                                 type="checkbox"
                                 role="switch"
-                                className="st-switch"
+                                className="nb-switch"
                                 checked={readLater}
                                 onChange={(e) => setReadLater(e.target.checked)}
                             />
                             Add to Read later
                         </label>
-                        <label className="st-check">
+                        <label className="nb-check">
                             <input
                                 type="checkbox"
-                                className="st-checkbox"
+                                className="nb-checkbox"
                                 checked={readingStatus === 'read'}
                                 onChange={(e) =>
                                     setReadingStatus(
@@ -649,7 +649,7 @@ export function SaveDialog() {
                             <span>{progress}%</span>
                         </div>
                         <div
-                            className="st-progress"
+                            className="nb-progress"
                             role="progressbar"
                             aria-valuenow={progress}
                             aria-valuemin={0}
@@ -657,7 +657,7 @@ export function SaveDialog() {
                             aria-label="Upload progress"
                         >
                             <div
-                                className="st-progress__bar"
+                                className="nb-progress__bar"
                                 style={{ width: `${progress}%` }}
                             />
                         </div>
@@ -667,7 +667,7 @@ export function SaveDialog() {
                 <div className="flex flex-wrap gap-3 pt-1">
                     <button
                         type="button"
-                        className="st-btn st-btn--secondary flex-1"
+                        className="nb-btn nb-btn--secondary flex-1"
                         onClick={() => setOpen(false)}
                         disabled={busy}
                     >
@@ -675,7 +675,7 @@ export function SaveDialog() {
                     </button>
                     <button
                         type="submit"
-                        className="st-btn st-btn--primary flex-1"
+                        className="nb-btn nb-btn--primary flex-1"
                         aria-busy={busy || undefined}
                         disabled={busy}
                     >

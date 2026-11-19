@@ -30,14 +30,14 @@ export default function AiSettings({ status, budget, limits, runs }: Props) {
     return (
         <>
             <Head title="AI summaries" />
-            <div className="st-panel flex flex-col gap-4 p-5 sm:p-6">
+            <div className="nb-panel flex flex-col gap-4 p-5 sm:p-6">
                 <div className="flex items-start gap-3">
                     <Bot
                         className="mt-0.5 size-6 shrink-0"
                         aria-hidden="true"
                     />
                     <div>
-                        <h2 className="st-h3">AI summaries (optional)</h2>
+                        <h2 className="nb-h3">AI summaries (optional)</h2>
                         <p className="mt-1 text-sm text-muted-text">
                             Manually triggered article summaries via DeepSeek.
                             Stash works fully without AI. Keys live only in
@@ -46,36 +46,36 @@ export default function AiSettings({ status, budget, limits, runs }: Props) {
                     </div>
                 </div>
                 {status.enabled ? (
-                    <div className="st-alert">
+                    <div className="nb-alert">
                         <CircleCheck
-                            className="st-alert__icon"
+                            className="nb-alert__icon"
                             aria-hidden="true"
                         />
-                        <div className="st-alert__content">
-                            <p className="st-alert__title">Enabled</p>
-                            <p className="st-alert__body">
+                        <div className="nb-alert__content">
+                            <p className="nb-alert__title">Enabled</p>
+                            <p className="nb-alert__body">
                                 Provider: {status.provider} · model:{' '}
-                                <code className="st-mono">{status.model}</code>
+                                <code className="nb-mono">{status.model}</code>
                             </p>
                         </div>
                     </div>
                 ) : (
-                    <div className="st-alert st-alert--info">
-                        <Info className="st-alert__icon" aria-hidden="true" />
-                        <div className="st-alert__content">
-                            <p className="st-alert__title">Not enabled</p>
-                            <p className="st-alert__body">{status.reason}</p>
-                            <p className="st-alert__body mt-1">
+                    <div className="nb-alert nb-alert--info">
+                        <Info className="nb-alert__icon" aria-hidden="true" />
+                        <div className="nb-alert__content">
+                            <p className="nb-alert__title">Not enabled</p>
+                            <p className="nb-alert__body">{status.reason}</p>
+                            <p className="nb-alert__body mt-1">
                                 Set{' '}
-                                <code className="st-mono">AI_ENABLED=true</code>
+                                <code className="nb-mono">AI_ENABLED=true</code>
                                 ,{' '}
-                                <code className="st-mono">
+                                <code className="nb-mono">
                                     DEEPSEEK_API_KEY
                                 </code>{' '}
                                 and{' '}
-                                <code className="st-mono">DEEPSEEK_MODEL</code>,
+                                <code className="nb-mono">DEEPSEEK_MODEL</code>,
                                 then run{' '}
-                                <code className="st-mono">
+                                <code className="nb-mono">
                                     php artisan stash:ai-check
                                 </code>
                                 .
@@ -92,7 +92,7 @@ export default function AiSettings({ status, budget, limits, runs }: Props) {
                         </span>
                     </div>
                     <div
-                        className="st-progress"
+                        className="nb-progress"
                         role="progressbar"
                         aria-valuenow={pct}
                         aria-valuemin={0}
@@ -100,11 +100,11 @@ export default function AiSettings({ status, budget, limits, runs }: Props) {
                         aria-label="Monthly token budget used"
                     >
                         <div
-                            className="st-progress__bar"
+                            className="nb-progress__bar"
                             style={{ width: `${pct}%` }}
                         />
                     </div>
-                    <p className="st-meta mt-1">
+                    <p className="nb-meta mt-1">
                         Usage is shown in tokens (no currency estimates). Inputs
                         are capped at {formatNumber(limits.max_input_chars)}{' '}
                         characters and outputs at{' '}
@@ -114,13 +114,13 @@ export default function AiSettings({ status, budget, limits, runs }: Props) {
             </div>
 
             <div className="flex flex-col gap-3">
-                <h2 className="st-h3">Recent runs</h2>
+                <h2 className="nb-h3">Recent runs</h2>
                 {runs.length === 0 && (
                     <p className="text-muted-text">No summaries yet.</p>
                 )}
                 {runs.length > 0 && (
-                    <div className="st-table-wrap">
-                        <table className="st-table">
+                    <div className="nb-table-wrap">
+                        <table className="nb-table">
                             <thead>
                                 <tr>
                                     <th scope="col">Resource</th>
@@ -148,13 +148,13 @@ export default function AiSettings({ status, budget, limits, runs }: Props) {
                                         </td>
                                         <td>
                                             <span
-                                                className={`st-badge ${r.status === 'succeeded' ? 'st-badge--read' : r.status === 'failed' ? 'st-badge--trash' : 'st-badge--unread'}`}
+                                                className={`nb-badge ${r.status === 'succeeded' ? 'nb-badge--read' : r.status === 'failed' ? 'nb-badge--trash' : 'nb-badge--unread'}`}
                                             >
                                                 {r.status}
                                                 {r.cached ? ' (cached)' : ''}
                                             </span>
                                             {r.error && (
-                                                <span className="st-meta block">
+                                                <span className="nb-meta block">
                                                     {r.error.code}
                                                 </span>
                                             )}

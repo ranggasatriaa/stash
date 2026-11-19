@@ -14,9 +14,9 @@ export default function Login({ status }: Props) {
             <Head title="Log in" />
 
             {status && (
-                <div className="st-alert st-alert--info mb-4" role="status">
-                    <div className="st-alert__content">
-                        <p className="st-alert__body">{status}</p>
+                <div className="nb-alert nb-alert--info mb-4" role="status">
+                    <div className="nb-alert__content">
+                        <p className="nb-alert__body">{status}</p>
                     </div>
                 </div>
             )}
@@ -32,30 +32,30 @@ export default function Login({ status }: Props) {
                     <>
                         {(errors.email || errors.password) && (
                             <div
-                                className="st-alert st-alert--error"
+                                className="nb-alert nb-alert--error"
                                 role="alert"
                             >
                                 <CircleAlert
-                                    className="st-alert__icon"
+                                    className="nb-alert__icon"
                                     aria-hidden="true"
                                 />
-                                <div className="st-alert__content">
-                                    <p className="st-alert__body">
+                                <div className="nb-alert__content">
+                                    <p className="nb-alert__body">
                                         {errors.email ?? errors.password}
                                     </p>
                                 </div>
                             </div>
                         )}
 
-                        <div className="st-field">
-                            <label htmlFor="email" className="st-field__label">
+                        <div className="nb-field">
+                            <label htmlFor="email" className="nb-field__label">
                                 Email address
                             </label>
                             <input
                                 id="email"
                                 type="email"
                                 name="email"
-                                className="st-input"
+                                className="nb-input"
                                 required
                                 autoFocus
                                 autoComplete="username"
@@ -64,10 +64,10 @@ export default function Login({ status }: Props) {
                             />
                         </div>
 
-                        <div className="st-field">
+                        <div className="nb-field">
                             <label
                                 htmlFor="password"
-                                className="st-field__label"
+                                className="nb-field__label"
                             >
                                 Password
                             </label>
@@ -80,20 +80,20 @@ export default function Login({ status }: Props) {
                             />
                         </div>
 
-                        <label className="st-check">
+                        <label className="nb-check">
                             <input
                                 type="checkbox"
                                 id="remember"
                                 name="remember"
                                 value="1"
-                                className="st-checkbox"
+                                className="nb-checkbox"
                             />
                             Keep me signed in on this device
                         </label>
 
                         <button
                             type="submit"
-                            className="st-btn st-btn--primary st-btn--lg st-btn--block"
+                            className="nb-btn nb-btn--primary nb-btn--lg nb-btn--block"
                             aria-busy={processing || undefined}
                             disabled={processing}
                             data-test="login-button"
@@ -101,10 +101,10 @@ export default function Login({ status }: Props) {
                             Log in
                         </button>
 
-                        <p className="st-meta text-center">
+                        <p className="nb-meta text-center">
                             Private library — accounts are created by the owner
                             with{' '}
-                            <code className="st-mono">
+                            <code className="nb-mono">
                                 php artisan stash:create-owner
                             </code>
                             .

@@ -245,7 +245,7 @@ function DetailBody({
                         href={resource.url}
                         target="_blank"
                         rel="noopener noreferrer nofollow"
-                        className="st-btn st-btn--secondary st-btn--sm"
+                        className="nb-btn nb-btn--secondary nb-btn--sm"
                     >
                         <ExternalLink aria-hidden="true" />
                         {resource.type === 'image'
@@ -259,7 +259,7 @@ function DetailBody({
                             resource.original.download_url ??
                             resource.original.url
                         }
-                        className="st-btn st-btn--secondary st-btn--sm"
+                        className="nb-btn nb-btn--secondary nb-btn--sm"
                     >
                         <Download aria-hidden="true" />
                         Download ({formatBytes(resource.original.size_bytes)})
@@ -269,7 +269,7 @@ function DetailBody({
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary st-btn--sm"
+                            className="nb-btn nb-btn--secondary nb-btn--sm"
                             onClick={() =>
                                 quick('patch', `/resources/${resource.id}`, {
                                     reading_status:
@@ -288,11 +288,11 @@ function DetailBody({
                                 ? 'Mark unread'
                                 : 'Mark read'}
                         </button>
-                        <label className="st-check !min-h-[36px] px-1">
+                        <label className="nb-check !min-h-[36px] px-1">
                             <input
                                 type="checkbox"
                                 role="switch"
-                                className="st-switch"
+                                className="nb-switch"
                                 checked={resource.read_later}
                                 onChange={(e) =>
                                     quick(
@@ -310,21 +310,21 @@ function DetailBody({
 
             {pending && (
                 <div
-                    className="st-alert st-alert--info"
+                    className="nb-alert nb-alert--info"
                     role="status"
                     aria-live="polite"
                 >
                     <span
-                        className="st-spinner st-alert__icon"
+                        className="nb-spinner nb-alert__icon"
                         aria-hidden="true"
                     />
-                    <div className="st-alert__content">
-                        <p className="st-alert__title">
+                    <div className="nb-alert__content">
+                        <p className="nb-alert__title">
                             {resource.type === 'image'
                                 ? 'Generating previews…'
                                 : 'Fetching title, description and preview…'}
                         </p>
-                        <p className="st-alert__body">
+                        <p className="nb-alert__body">
                             You can keep editing; your changes always win over
                             fetched metadata.
                         </p>
@@ -333,24 +333,24 @@ function DetailBody({
             )}
 
             {resource.processing.status === 'failed' && (
-                <div className="st-alert st-alert--warning" role="alert">
+                <div className="nb-alert nb-alert--warning" role="alert">
                     <TriangleAlert
-                        className="st-alert__icon"
+                        className="nb-alert__icon"
                         aria-hidden="true"
                     />
-                    <div className="st-alert__content">
-                        <p className="st-alert__title">
+                    <div className="nb-alert__content">
+                        <p className="nb-alert__title">
                             {resource.type === 'image'
                                 ? 'Preview unavailable'
                                 : 'Metadata unavailable'}
                         </p>
-                        <p className="st-alert__body">
+                        <p className="nb-alert__body">
                             {resource.processing.error ??
                                 'Something went wrong while processing.'}
                         </p>
                         <button
                             type="button"
-                            className="st-alert__action mt-1 inline-flex items-center gap-1"
+                            className="nb-alert__action mt-1 inline-flex items-center gap-1"
                             onClick={() =>
                                 quick(
                                     'post',
@@ -366,14 +366,14 @@ function DetailBody({
             )}
 
             {Object.keys(resource.source_proposals).length > 0 && (
-                <div className="st-alert st-alert--info">
-                    <RefreshCw className="st-alert__icon" aria-hidden="true" />
-                    <div className="st-alert__content">
-                        <p className="st-alert__title">
+                <div className="nb-alert nb-alert--info">
+                    <RefreshCw className="nb-alert__icon" aria-hidden="true" />
+                    <div className="nb-alert__content">
+                        <p className="nb-alert__title">
                             The source has different details
                         </p>
                         {resource.source_proposals.title && (
-                            <p className="st-alert__body">
+                            <p className="nb-alert__body">
                                 Title:{' '}
                                 <q className="font-semibold">
                                     {resource.source_proposals.title}
@@ -381,14 +381,14 @@ function DetailBody({
                             </p>
                         )}
                         {resource.source_proposals.description && (
-                            <p className="st-alert__body st-clamp-3">
+                            <p className="nb-alert__body nb-clamp-3">
                                 Description:{' '}
                                 <q>{resource.source_proposals.description}</q>
                             </p>
                         )}
                         <button
                             type="button"
-                            className="st-alert__action mt-1"
+                            className="nb-alert__action mt-1"
                             onClick={() =>
                                 quick(
                                     'post',
@@ -409,20 +409,20 @@ function DetailBody({
             )}
 
             {conflict && (
-                <div className="st-alert st-alert--error" role="alert">
+                <div className="nb-alert nb-alert--error" role="alert">
                     <CircleAlert
-                        className="st-alert__icon"
+                        className="nb-alert__icon"
                         aria-hidden="true"
                     />
-                    <div className="st-alert__content">
-                        <p className="st-alert__title">Changed elsewhere</p>
-                        <p className="st-alert__body">
+                    <div className="nb-alert__content">
+                        <p className="nb-alert__title">Changed elsewhere</p>
+                        <p className="nb-alert__body">
                             {conflict} Your unsaved edits are still in the form.
                         </p>
                         <div className="mt-2 flex flex-wrap gap-2">
                             <button
                                 type="button"
-                                className="st-btn st-btn--secondary st-btn--sm"
+                                className="nb-btn nb-btn--secondary nb-btn--sm"
                                 onClick={() => {
                                     setForm(snapshot(resource));
                                     setBase(snapshot(resource));
@@ -434,7 +434,7 @@ function DetailBody({
                             </button>
                             <button
                                 type="button"
-                                className="st-btn st-btn--primary st-btn--sm"
+                                className="nb-btn nb-btn--primary nb-btn--sm"
                                 onClick={() => save(undefined, true)}
                             >
                                 Save mine over it
@@ -449,14 +449,14 @@ function DetailBody({
                 className="flex flex-col gap-4"
                 aria-label="Edit resource"
             >
-                <div className="st-field">
-                    <label htmlFor="detail-title" className="st-field__label">
+                <div className="nb-field">
+                    <label htmlFor="detail-title" className="nb-field__label">
                         Title
                     </label>
                     <textarea
                         id="detail-title"
                         rows={2}
-                        className="st-textarea !min-h-0 font-extrabold"
+                        className="nb-textarea !min-h-0 font-extrabold"
                         value={form.title}
                         maxLength={500}
                         required
@@ -466,19 +466,19 @@ function DetailBody({
                         }
                     />
                     {serverErrors.title && (
-                        <p className="st-field__error">{serverErrors.title}</p>
+                        <p className="nb-field__error">{serverErrors.title}</p>
                     )}
                     {resource.manual_fields.includes('title') && (
-                        <p className="st-field__hint">
+                        <p className="nb-field__hint">
                             Edited by you — automatic refreshes keep your title.
                         </p>
                     )}
                 </div>
 
-                <fieldset className="st-field">
-                    <legend className="st-field__label mb-1.5">Type</legend>
+                <fieldset className="nb-field">
+                    <legend className="nb-field__label mb-1.5">Type</legend>
                     <div
-                        className="st-segmented"
+                        className="nb-segmented"
                         role="radiogroup"
                         aria-label="Type"
                     >
@@ -495,7 +495,7 @@ function DetailBody({
                                 type="button"
                                 role="radio"
                                 aria-checked={form.type === key}
-                                className="st-segmented__item"
+                                className="nb-segmented__item"
                                 disabled={
                                     (key === 'image' && !resource.original) ||
                                     (resource.type === 'video'
@@ -517,17 +517,17 @@ function DetailBody({
                         ))}
                     </div>
                     {serverErrors.type && (
-                        <p className="st-field__error">{serverErrors.type}</p>
+                        <p className="nb-field__error">{serverErrors.type}</p>
                     )}
                     {form.type === 'article' && resource.type !== 'article' && (
-                        <p className="st-field__hint">
+                        <p className="nb-field__hint">
                             Becomes an unread article.
                         </p>
                     )}
                 </fieldset>
 
-                <div className="st-field">
-                    <label htmlFor="detail-url" className="st-field__label">
+                <div className="nb-field">
+                    <label htmlFor="detail-url" className="nb-field__label">
                         {form.type === 'image'
                             ? 'Attribution URL (optional)'
                             : 'Source URL'}
@@ -535,26 +535,26 @@ function DetailBody({
                     <input
                         id="detail-url"
                         type="url"
-                        className="st-input"
+                        className="nb-input"
                         value={form.url}
                         aria-invalid={serverErrors.url ? true : undefined}
                         onChange={(e) => set('url', e.target.value)}
                     />
                     {serverErrors.url && (
-                        <p className="st-field__error">{serverErrors.url}</p>
+                        <p className="nb-field__error">{serverErrors.url}</p>
                     )}
                 </div>
 
-                <div className="st-field">
+                <div className="nb-field">
                     <label
                         htmlFor="detail-description"
-                        className="st-field__label"
+                        className="nb-field__label"
                     >
                         Description
                     </label>
                     <textarea
                         id="detail-description"
-                        className="st-textarea !min-h-[88px]"
+                        className="nb-textarea !min-h-[88px]"
                         value={form.description}
                         maxLength={5000}
                         onChange={(e) => set('description', e.target.value)}
@@ -573,13 +573,13 @@ function DetailBody({
                     error={serverErrors.project_id}
                 />
 
-                <div className="st-field">
+                <div className="nb-field">
                     <div className="flex items-center justify-between gap-2">
-                        <span className="st-field__label" id="notes-label">
+                        <span className="nb-field__label" id="notes-label">
                             Personal notes
                         </span>
                         <div
-                            className="st-segmented"
+                            className="nb-segmented"
                             role="tablist"
                             aria-label="Notes mode"
                         >
@@ -589,7 +589,7 @@ function DetailBody({
                                     type="button"
                                     role="tab"
                                     aria-selected={notesTab === t}
-                                    className="st-segmented__item !min-h-[30px]"
+                                    className="nb-segmented__item !min-h-[30px]"
                                     onClick={() => setNotesTab(t)}
                                 >
                                     {t === 'write' ? 'Write' : 'Preview'}
@@ -600,7 +600,7 @@ function DetailBody({
                     {notesTab === 'write' ? (
                         <textarea
                             aria-labelledby="notes-label"
-                            className="st-textarea !min-h-[140px] font-[450]"
+                            className="nb-textarea !min-h-[140px] font-[450]"
                             placeholder="Markdown supported: **bold**, lists, links…"
                             value={form.personal_notes}
                             onChange={(e) =>
@@ -615,7 +615,7 @@ function DetailBody({
                             {form.personal_notes.trim() ? (
                                 <Markdown>{form.personal_notes}</Markdown>
                             ) : (
-                                <p className="st-meta">No notes yet.</p>
+                                <p className="nb-meta">No notes yet.</p>
                             )}
                         </div>
                     )}
@@ -633,7 +633,7 @@ function DetailBody({
                         <>
                             <button
                                 type="button"
-                                className="st-btn st-btn--secondary flex-1"
+                                className="nb-btn nb-btn--secondary flex-1"
                                 onClick={() => setForm(base)}
                                 disabled={saving}
                             >
@@ -641,7 +641,7 @@ function DetailBody({
                             </button>
                             <button
                                 type="submit"
-                                className="st-btn st-btn--primary flex-1"
+                                className="nb-btn nb-btn--primary flex-1"
                                 aria-busy={saving || undefined}
                                 disabled={saving}
                             >
@@ -649,7 +649,7 @@ function DetailBody({
                             </button>
                         </>
                     ) : (
-                        <p className="st-meta">
+                        <p className="nb-meta">
                             All changes saved · version {resource.version}
                         </p>
                     )}
@@ -667,7 +667,7 @@ function DetailBody({
                 {!trashed && (
                     <button
                         type="button"
-                        className="st-btn st-btn--secondary st-btn--sm"
+                        className="nb-btn nb-btn--secondary nb-btn--sm"
                         onClick={() =>
                             quick(
                                 'post',
@@ -689,7 +689,7 @@ function DetailBody({
                     resource.url && (
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary st-btn--sm"
+                            className="nb-btn nb-btn--secondary nb-btn--sm"
                             onClick={() =>
                                 quick(
                                     'post',
@@ -705,7 +705,7 @@ function DetailBody({
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary st-btn--sm"
+                            className="nb-btn nb-btn--secondary nb-btn--sm"
                             onClick={() =>
                                 quick(
                                     'post',
@@ -718,7 +718,7 @@ function DetailBody({
                         </button>
                         <button
                             type="button"
-                            className="st-btn st-btn--danger st-btn--sm"
+                            className="nb-btn nb-btn--danger nb-btn--sm"
                             onClick={() => setConfirmDelete(true)}
                         >
                             <Trash2 aria-hidden="true" />
@@ -728,7 +728,7 @@ function DetailBody({
                 ) : (
                     <button
                         type="button"
-                        className="st-btn st-btn--danger st-btn--sm"
+                        className="nb-btn nb-btn--danger nb-btn--sm"
                         onClick={() =>
                             quick('delete', `/resources/${resource.id}`)
                         }

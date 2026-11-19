@@ -135,14 +135,14 @@ function NavLink({
         <li>
             <Link
                 href={item.href}
-                className="st-nav__item"
+                className="nb-nav__item"
                 aria-current={active ? 'page' : undefined}
                 onClick={onNavigate}
             >
                 <item.Icon />
-                <span className="st-nav__label">{item.label}</span>
+                <span className="nb-nav__label">{item.label}</span>
                 {item.count !== undefined && (
-                    <span className="st-nav__count">{item.count}</span>
+                    <span className="nb-nav__count">{item.count}</span>
                 )}
             </Link>
         </li>
@@ -169,7 +169,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             </Link>
 
             <nav aria-label="Main">
-                <ul className="st-nav">
+                <ul className="nb-nav">
                     {main.map((item) => (
                         <NavLink
                             key={item.key}
@@ -179,8 +179,8 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                         />
                     ))}
                 </ul>
-                <hr className="st-nav__separator" />
-                <ul className="st-nav">
+                <hr className="nb-nav__separator" />
+                <ul className="nb-nav">
                     {secondary.map((item) => (
                         <NavLink
                             key={item.key}
@@ -193,8 +193,8 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             </nav>
 
             <nav aria-label="Saved views">
-                <p className="st-nav__heading">Saved views</p>
-                <ul className="st-nav">
+                <p className="nb-nav__heading">Saved views</p>
+                <ul className="nb-nav">
                     <NavLink
                         item={{
                             key: 'inbox',
@@ -224,14 +224,14 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                             <li key={view.id}>
                                 <Link
                                     href={href}
-                                    className="st-nav__item"
+                                    className="nb-nav__item"
                                     aria-current={
                                         url === href ? 'page' : undefined
                                     }
                                     onClick={onNavigate}
                                 >
                                     <Filter />
-                                    <span className="st-nav__label">
+                                    <span className="nb-nav__label">
                                         {view.name}
                                     </span>
                                 </Link>
@@ -243,8 +243,8 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
             {nav && nav.projects.length > 0 && (
                 <nav aria-label="Projects">
-                    <p className="st-nav__heading">Projects</p>
-                    <ul className="st-nav">
+                    <p className="nb-nav__heading">Projects</p>
+                    <ul className="nb-nav">
                         {nav.projects.map((p) => {
                             const href = `/projects/${p.id}`;
 
@@ -252,7 +252,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                                 <li key={p.id}>
                                     <Link
                                         href={href}
-                                        className="st-nav__item"
+                                        className="nb-nav__item"
                                         aria-current={
                                             pathOf(url) === href
                                                 ? 'page'
@@ -261,17 +261,17 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                                         onClick={onNavigate}
                                     >
                                         <span
-                                            className="st-nav__dot"
+                                            className="nb-nav__dot"
                                             style={{
                                                 background:
                                                     p.color ?? 'transparent',
                                             }}
                                             aria-hidden="true"
                                         />
-                                        <span className="st-nav__label">
+                                        <span className="nb-nav__label">
                                             {p.name}
                                         </span>
-                                        <span className="st-nav__count">
+                                        <span className="nb-nav__count">
                                             {p.count}
                                         </span>
                                     </Link>
@@ -284,7 +284,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
             {topTags.length > 0 && (
                 <nav aria-label="Tags">
-                    <p className="st-nav__heading">
+                    <p className="nb-nav__heading">
                         <span>Top tags</span>
                         <Link
                             href="/tags"
@@ -308,8 +308,8 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                                             active ? 'page' : undefined
                                         }
                                         className={cn(
-                                            'st-tag max-w-full',
-                                            active ? '' : 'st-tag--white',
+                                            'nb-tag max-w-full',
+                                            active ? '' : 'nb-tag--white',
                                         )}
                                     >
                                         <span>{t.name}</span>
@@ -353,7 +353,7 @@ function UserFooter() {
                 href="/logout"
                 method="post"
                 as="button"
-                className="st-btn st-btn--ghost st-btn--on-dark st-btn--icon st-btn--sm"
+                className="nb-btn nb-btn--ghost nb-btn--on-dark nb-btn--icon nb-btn--sm"
                 aria-label="Log out"
             >
                 <LogOut />

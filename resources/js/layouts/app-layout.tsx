@@ -118,12 +118,12 @@ function Shell({ children }: { children: ReactNode }) {
                 className="sticky top-0 hidden h-dvh lg:block"
                 aria-label="Sidebar"
             >
-                <div className="st-sidebar">
+                <div className="nb-sidebar">
                     <SidebarContent />
                 </div>
             </aside>
 
-            <header className="st-topbar lg:hidden">
+            <header className="nb-topbar lg:hidden">
                 <Link
                     href="/library"
                     className="text-white no-underline"
@@ -134,7 +134,7 @@ function Shell({ children }: { children: ReactNode }) {
                 <div className="ml-auto flex items-center gap-2">
                     <button
                         type="button"
-                        className="st-btn st-btn--secondary st-btn--icon st-btn--sm"
+                        className="nb-btn nb-btn--secondary nb-btn--icon nb-btn--sm"
                         onClick={focusSearch}
                         aria-label="Search"
                     >
@@ -142,7 +142,7 @@ function Shell({ children }: { children: ReactNode }) {
                     </button>
                     <button
                         type="button"
-                        className="st-btn st-btn--primary st-btn--sm"
+                        className="nb-btn nb-btn--primary nb-btn--sm"
                         onClick={() => openSave('link')}
                     >
                         <Plus />
@@ -159,12 +159,12 @@ function Shell({ children }: { children: ReactNode }) {
                 {children}
             </main>
 
-            <nav className="st-bottomnav lg:hidden" aria-label="Primary">
+            <nav className="nb-bottomnav lg:hidden" aria-label="Primary">
                 {bottom.map(({ href, label, Icon }) => (
                     <Link
                         key={href}
                         href={href}
-                        className="st-bottomnav__item"
+                        className="nb-bottomnav__item"
                         aria-current={isActive(url, href) ? 'page' : undefined}
                     >
                         <Icon aria-hidden="true" />
@@ -173,7 +173,7 @@ function Shell({ children }: { children: ReactNode }) {
                 ))}
                 <button
                     type="button"
-                    className="st-bottomnav__item"
+                    className="nb-bottomnav__item"
                     onClick={() => setDrawer(true)}
                     aria-haspopup="dialog"
                     aria-expanded={drawer}

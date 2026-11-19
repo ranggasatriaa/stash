@@ -87,12 +87,12 @@ export function FilterPanel({
     const body = (
         <div className="grid gap-5 sm:grid-cols-2">
             <fieldset className="flex flex-col gap-1">
-                <legend className="st-field__label mb-1">Resource type</legend>
+                <legend className="nb-field__label mb-1">Resource type</legend>
                 {TYPES.map((t) => (
-                    <label key={t.key} className="st-check !min-h-[36px]">
+                    <label key={t.key} className="nb-check !min-h-[36px]">
                         <input
                             type="checkbox"
-                            className="st-checkbox"
+                            className="nb-checkbox"
                             checked={draft.type.includes(t.key)}
                             disabled={
                                 typeLocked &&
@@ -107,8 +107,8 @@ export function FilterPanel({
             </fieldset>
 
             <fieldset className="flex flex-col gap-1">
-                <legend className="st-field__label mb-1">Reading status</legend>
-                <p className="st-meta -mt-1 mb-1">Applies to articles only.</p>
+                <legend className="nb-field__label mb-1">Reading status</legend>
+                <p className="nb-meta -mt-1 mb-1">Applies to articles only.</p>
                 {(
                     [
                         [null, 'Any'],
@@ -116,11 +116,11 @@ export function FilterPanel({
                         ['read', 'Read'],
                     ] as [ReadingStatus | null, string][]
                 ).map(([value, label]) => (
-                    <label key={label} className="st-check !min-h-[36px]">
+                    <label key={label} className="nb-check !min-h-[36px]">
                         <input
                             type="radio"
                             name="reading"
-                            className="st-radio"
+                            className="nb-radio"
                             checked={draft.reading === value}
                             onChange={() =>
                                 setDraft((d) => ({ ...d, reading: value }))
@@ -131,13 +131,13 @@ export function FilterPanel({
                 ))}
             </fieldset>
 
-            <div className="st-field sm:col-span-2">
+            <div className="nb-field sm:col-span-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="st-field__label" id="filter-tags-label">
+                    <span className="nb-field__label" id="filter-tags-label">
                         Tags
                     </span>
                     <div
-                        className="st-segmented"
+                        className="nb-segmented"
                         role="radiogroup"
                         aria-label="Tag match mode"
                     >
@@ -147,7 +147,7 @@ export function FilterPanel({
                                 type="button"
                                 role="radio"
                                 aria-checked={draft.tag_mode === m}
-                                className="st-segmented__item !min-h-[32px]"
+                                className="nb-segmented__item !min-h-[32px]"
                                 onClick={() =>
                                     setDraft((d) => ({ ...d, tag_mode: m }))
                                 }
@@ -158,14 +158,14 @@ export function FilterPanel({
                     </div>
                 </div>
                 {scopeType === 'tag' && (
-                    <p className="st-meta">
+                    <p className="nb-meta">
                         Already scoped to one tag; extra tags narrow further.
                     </p>
                 )}
                 {tags.length > 8 && (
                     <input
                         type="search"
-                        className="st-input st-input--sm"
+                        className="nb-input nb-input--sm"
                         placeholder="Find a tagâ€¦"
                         aria-label="Find a tag"
                         value={tagQuery}
@@ -178,7 +178,7 @@ export function FilterPanel({
                     aria-labelledby="filter-tags-label"
                 >
                     {visibleTags.length === 0 && (
-                        <p className="st-meta">No tags yet.</p>
+                        <p className="nb-meta">No tags yet.</p>
                     )}
                     {visibleTags.map((t) => {
                         const on = draft.tags.includes(t.id);
@@ -190,8 +190,8 @@ export function FilterPanel({
                                 aria-pressed={on}
                                 className={
                                     on
-                                        ? 'st-tag st-tag--selected'
-                                        : 'st-tag st-tag--white'
+                                        ? 'nb-tag nb-tag--selected'
+                                        : 'nb-tag nb-tag--white'
                                 }
                                 onClick={() => toggle('tags', t.id)}
                             >
@@ -203,13 +203,13 @@ export function FilterPanel({
                 </div>
             </div>
 
-            <div className="st-field">
-                <label htmlFor="filter-project" className="st-field__label">
+            <div className="nb-field">
+                <label htmlFor="filter-project" className="nb-field__label">
                     Project
                 </label>
                 <select
                     id="filter-project"
-                    className="st-select"
+                    className="nb-select"
                     value={draft.project ?? ''}
                     disabled={scopeType === 'project'}
                     onChange={(e) =>
@@ -229,8 +229,8 @@ export function FilterPanel({
                 </select>
             </div>
 
-            <fieldset className="st-field">
-                <legend className="st-field__label mb-1.5">
+            <fieldset className="nb-field">
+                <legend className="nb-field__label mb-1.5">
                     Saved between
                 </legend>
                 <div className="grid grid-cols-2 gap-2">
@@ -240,7 +240,7 @@ export function FilterPanel({
                     <input
                         id="filter-from"
                         type="date"
-                        className="st-input st-input--sm"
+                        className="nb-input nb-input--sm"
                         value={draft.from ?? ''}
                         onChange={(e) =>
                             setDraft((d) => ({
@@ -255,7 +255,7 @@ export function FilterPanel({
                     <input
                         id="filter-to"
                         type="date"
-                        className="st-input st-input--sm"
+                        className="nb-input nb-input--sm"
                         value={draft.to ?? ''}
                         onChange={(e) =>
                             setDraft((d) => ({
@@ -265,7 +265,7 @@ export function FilterPanel({
                         }
                     />
                 </div>
-                <p className="st-meta">
+                <p className="nb-meta">
                     Dates use your timezone; the end date is inclusive.
                 </p>
             </fieldset>
@@ -276,7 +276,7 @@ export function FilterPanel({
         <>
             <button
                 type="button"
-                className="st-btn st-btn--secondary flex-1"
+                className="nb-btn nb-btn--secondary flex-1"
                 onClick={() => {
                     onClear();
                     setOpen(false);
@@ -286,7 +286,7 @@ export function FilterPanel({
             </button>
             <button
                 type="button"
-                className="st-btn st-btn--primary flex-1"
+                className="nb-btn nb-btn--primary flex-1"
                 onClick={() => {
                     onApply(draft);
                     setOpen(false);
@@ -302,8 +302,8 @@ export function FilterPanel({
             type="button"
             className={
                 activeCount
-                    ? 'st-btn st-btn--selected'
-                    : 'st-btn st-btn--secondary'
+                    ? 'nb-btn nb-btn--selected'
+                    : 'nb-btn nb-btn--secondary'
             }
             aria-haspopup="dialog"
             aria-expanded={open}
@@ -346,10 +346,10 @@ export function FilterPanel({
                     align="end"
                     sideOffset={10}
                     collisionPadding={16}
-                    className="st-panel z-50 w-[min(560px,calc(100vw-32px))] data-[state=open]:animate-in data-[state=open]:fade-in-0"
+                    className="nb-panel z-50 w-[min(560px,calc(100vw-32px))] data-[state=open]:animate-in data-[state=open]:fade-in-0"
                     aria-label="Filters"
                 >
-                    <div className="st-panel__header">
+                    <div className="nb-panel__header">
                         <h2 className="flex items-center gap-2 text-lg font-extrabold">
                             <SlidersHorizontal
                                 className="size-5"

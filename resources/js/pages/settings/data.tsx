@@ -148,8 +148,8 @@ export default function DataSettings({
         <>
             <Head title="Data & export" />
 
-            <div className="st-panel p-5 sm:p-6">
-                <h2 className="st-h3">Storage</h2>
+            <div className="nb-panel p-5 sm:p-6">
+                <h2 className="nb-h3">Storage</h2>
                 <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {[
                         ['Resources', formatNumber(storage.resources)],
@@ -170,7 +170,7 @@ export default function DataSettings({
                             key={k}
                             className="rounded-[12px] border-2 border-ink bg-ivory p-3"
                         >
-                            <dt className="st-meta font-bold">{k}</dt>
+                            <dt className="nb-meta font-bold">{k}</dt>
                             <dd className="text-lg font-extrabold">{v}</dd>
                         </div>
                     ))}
@@ -179,10 +179,10 @@ export default function DataSettings({
 
             <form
                 onSubmit={submitExport}
-                className="st-panel flex flex-col gap-4 p-5 sm:p-6"
+                className="nb-panel flex flex-col gap-4 p-5 sm:p-6"
             >
                 <div>
-                    <h2 className="st-h3">Export</h2>
+                    <h2 className="nb-h3">Export</h2>
                     <p className="mt-1 text-sm text-muted-text">
                         Exports are private, need you to be signed in to
                         download, and expire automatically.
@@ -199,7 +199,7 @@ export default function DataSettings({
                                 <input
                                     type="radio"
                                     name="format"
-                                    className="st-radio"
+                                    className="nb-radio"
                                     checked={exportForm.data.format === key}
                                     onChange={() =>
                                         exportForm.setData('format', key)
@@ -214,10 +214,10 @@ export default function DataSettings({
                         </label>
                     ))}
                 </fieldset>
-                <label className="st-check">
+                <label className="nb-check">
                     <input
                         type="checkbox"
-                        className="st-checkbox"
+                        className="nb-checkbox"
                         checked={exportForm.data.include_trash}
                         onChange={(e) =>
                             exportForm.setData(
@@ -231,7 +231,7 @@ export default function DataSettings({
                 <div>
                     <button
                         type="submit"
-                        className="st-btn st-btn--primary"
+                        className="nb-btn nb-btn--primary"
                         disabled={exportForm.processing}
                         aria-busy={exportForm.processing || undefined}
                     >
@@ -255,7 +255,7 @@ export default function DataSettings({
                                         {x.filename ??
                                             `${x.format.toUpperCase()} export`}
                                     </p>
-                                    <p className="st-meta">
+                                    <p className="nb-meta">
                                         <TimeAgo iso={x.created_at} /> ·{' '}
                                         {x.status}
                                         {x.size_bytes
@@ -277,7 +277,7 @@ export default function DataSettings({
                                         ) : null}
                                     </p>
                                     {x.error && (
-                                        <p className="st-field__error">
+                                        <p className="nb-field__error">
                                             {x.error}
                                         </p>
                                     )}
@@ -285,14 +285,14 @@ export default function DataSettings({
                                 {x.status === 'queued' ||
                                 x.status === 'processing' ? (
                                     <span
-                                        className="st-spinner"
+                                        className="nb-spinner"
                                         role="status"
                                         aria-label="Preparing export"
                                     />
                                 ) : x.download_url ? (
                                     <a
                                         href={x.download_url}
-                                        className="st-btn st-btn--secondary st-btn--sm"
+                                        className="nb-btn nb-btn--secondary nb-btn--sm"
                                     >
                                         <Download aria-hidden="true" />
                                         Download
@@ -306,10 +306,10 @@ export default function DataSettings({
 
             <form
                 onSubmit={submitImport}
-                className="st-panel flex flex-col gap-4 p-5 sm:p-6"
+                className="nb-panel flex flex-col gap-4 p-5 sm:p-6"
             >
                 <div>
-                    <h2 className="st-h3">Import a Stash export</h2>
+                    <h2 className="nb-h3">Import a Stash export</h2>
                     <p className="mt-1 text-sm text-muted-text">
                         Upload a Stash <strong>.json</strong> or full-backup{' '}
                         <strong>.zip</strong> (up to{' '}
@@ -334,7 +334,7 @@ export default function DataSettings({
                     />
                     <label
                         htmlFor="import-file"
-                        className="st-btn st-btn--secondary"
+                        className="nb-btn nb-btn--secondary"
                     >
                         <CloudUpload aria-hidden="true" />
                         Choose file
@@ -346,7 +346,7 @@ export default function DataSettings({
                     </span>
                     <button
                         type="submit"
-                        className="st-btn st-btn--primary"
+                        className="nb-btn nb-btn--primary"
                         disabled={
                             !importForm.data.file || importForm.processing
                         }
@@ -357,7 +357,7 @@ export default function DataSettings({
                 </div>
                 {importForm.progress && (
                     <div
-                        className="st-progress"
+                        className="nb-progress"
                         role="progressbar"
                         aria-valuenow={importForm.progress.percentage}
                         aria-valuemin={0}
@@ -365,7 +365,7 @@ export default function DataSettings({
                         aria-label="Upload progress"
                     >
                         <div
-                            className="st-progress__bar"
+                            className="nb-progress__bar"
                             style={{
                                 width: `${importForm.progress.percentage}%`,
                             }}
@@ -373,7 +373,7 @@ export default function DataSettings({
                     </div>
                 )}
                 {importForm.errors.file && (
-                    <p className="st-field__error">{importForm.errors.file}</p>
+                    <p className="nb-field__error">{importForm.errors.file}</p>
                 )}
 
                 {imports.map((imp) => (
@@ -385,13 +385,13 @@ export default function DataSettings({
                             <p className="min-w-0 flex-1 font-extrabold break-words">
                                 {imp.original_filename}
                             </p>
-                            <span className="st-badge st-badge--type">
+                            <span className="nb-badge nb-badge--type">
                                 {imp.status}
                             </span>
                             {imp.status !== 'applying' && (
                                 <button
                                     type="button"
-                                    className="st-icon-btn"
+                                    className="nb-icon-btn"
                                     aria-label="Remove this import"
                                     onClick={() =>
                                         router.delete(`/imports/${imp.id}`, {
@@ -403,21 +403,21 @@ export default function DataSettings({
                                 </button>
                             )}
                         </div>
-                        <p className="st-meta">
+                        <p className="nb-meta">
                             <TimeAgo iso={imp.created_at} /> ·{' '}
                             {formatBytes(imp.size_bytes)}
                         </p>
                         {imp.error && (
                             <div
-                                className="st-alert st-alert--error mt-3"
+                                className="nb-alert nb-alert--error mt-3"
                                 role="alert"
                             >
                                 <CircleAlert
-                                    className="st-alert__icon"
+                                    className="nb-alert__icon"
                                     aria-hidden="true"
                                 />
-                                <div className="st-alert__content">
-                                    <p className="st-alert__body">
+                                <div className="nb-alert__content">
+                                    <p className="nb-alert__body">
                                         {imp.error}
                                     </p>
                                 </div>
@@ -487,7 +487,7 @@ export default function DataSettings({
                                     </details>
                                 )}
                                 <fieldset className="flex flex-col gap-1">
-                                    <legend className="st-field__label mb-1">
+                                    <legend className="nb-field__label mb-1">
                                         If an item’s id already exists
                                     </legend>
                                     {[
@@ -502,11 +502,11 @@ export default function DataSettings({
                                     ].map(([value, label]) => (
                                         <label
                                             key={value}
-                                            className="st-check !min-h-[36px]"
+                                            className="nb-check !min-h-[36px]"
                                         >
                                             <input
                                                 type="radio"
-                                                className="st-radio"
+                                                className="nb-radio"
                                                 name={`strategy-${imp.id}`}
                                                 checked={
                                                     (strategy[imp.id] ??
@@ -526,7 +526,7 @@ export default function DataSettings({
                                 <div>
                                     <button
                                         type="button"
-                                        className="st-btn st-btn--primary st-btn--sm"
+                                        className="nb-btn nb-btn--primary nb-btn--sm"
                                         onClick={() =>
                                             router.post(
                                                 `/imports/${imp.id}/apply`,

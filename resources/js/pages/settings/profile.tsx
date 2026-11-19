@@ -7,8 +7,8 @@ export default function Profile() {
     return (
         <>
             <Head title="Profile settings" />
-            <div className="st-panel p-5 sm:p-6">
-                <h2 className="st-h3 mb-1">Profile</h2>
+            <div className="nb-panel p-5 sm:p-6">
+                <h2 className="nb-h3 mb-1">Profile</h2>
                 <p className="mb-5 text-sm text-muted-text">
                     Your name and the e-mail you sign in with.
                 </p>
@@ -19,17 +19,17 @@ export default function Profile() {
                 >
                     {({ processing, errors }) => (
                         <>
-                            <div className="st-field">
+                            <div className="nb-field">
                                 <label
                                     htmlFor="name"
-                                    className="st-field__label"
+                                    className="nb-field__label"
                                 >
                                     Name
                                 </label>
                                 <input
                                     id="name"
                                     name="name"
-                                    className="st-input"
+                                    className="nb-input"
                                     defaultValue={user.name}
                                     required
                                     autoComplete="name"
@@ -38,15 +38,15 @@ export default function Profile() {
                                     }
                                 />
                                 {errors.name && (
-                                    <p className="st-field__error">
+                                    <p className="nb-field__error">
                                         {errors.name}
                                     </p>
                                 )}
                             </div>
-                            <div className="st-field">
+                            <div className="nb-field">
                                 <label
                                     htmlFor="email"
-                                    className="st-field__label"
+                                    className="nb-field__label"
                                 >
                                     Email address
                                 </label>
@@ -54,7 +54,7 @@ export default function Profile() {
                                     id="email"
                                     type="email"
                                     name="email"
-                                    className="st-input"
+                                    className="nb-input"
                                     defaultValue={user.email}
                                     required
                                     autoComplete="username"
@@ -63,7 +63,7 @@ export default function Profile() {
                                     }
                                 />
                                 {errors.email && (
-                                    <p className="st-field__error">
+                                    <p className="nb-field__error">
                                         {errors.email}
                                     </p>
                                 )}
@@ -71,7 +71,7 @@ export default function Profile() {
                             <div>
                                 <button
                                     type="submit"
-                                    className="st-btn st-btn--primary"
+                                    className="nb-btn nb-btn--primary"
                                     disabled={processing}
                                     aria-busy={processing || undefined}
                                     data-test="update-profile-button"

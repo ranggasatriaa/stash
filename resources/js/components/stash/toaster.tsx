@@ -19,15 +19,15 @@ export function showToast(payload: ToastPayload) {
     toast.custom(
         (id) => (
             <div
-                className={`st-toast st-toast--${payload.type}`}
+                className={`nb-toast nb-toast--${payload.type}`}
                 role={payload.type === 'error' ? 'alert' : 'status'}
             >
-                <Icon className="st-toast__icon" aria-hidden="true" />
-                <span className="st-toast__message">{payload.message}</span>
+                <Icon className="nb-toast__icon" aria-hidden="true" />
+                <span className="nb-toast__message">{payload.message}</span>
                 {undo && (
                     <button
                         type="button"
-                        className="st-toast__action"
+                        className="nb-toast__action"
                         onClick={() => {
                             toast.dismiss(id);
                             router.visit(undo.url, {
@@ -46,7 +46,7 @@ export function showToast(payload: ToastPayload) {
                 )}
                 <button
                     type="button"
-                    className="st-toast__close"
+                    className="nb-toast__close"
                     aria-label="Dismiss notification"
                     onClick={() => toast.dismiss(id)}
                 >

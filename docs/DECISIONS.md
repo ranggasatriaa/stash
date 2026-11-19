@@ -172,7 +172,7 @@ PostgreSQL only (no external engine):
   offset shadows, 12/20 px radii. Accessibility adjustments: orange is used as a
   fill with ink text (6.4:1); orange _text_ uses `#C2410C` (≥ 4.9:1); focus ring
   `#E35D00` (≥ 3:1 on ivory, white and ink).
-- **Master CSS** `resources/css/stash.css` is framework-agnostic and reusable on other
+- **Master CSS** `ranggasatria-ui/style.css (../ui)` is framework-agnostic and reusable on other
   sites (see `docs/MASTER_CSS.md`). shadcn/ui primitives were remapped onto it.
 - Light theme only (the starter's appearance/dark-mode switch was removed) to keep
   the reference look and contrast verified.

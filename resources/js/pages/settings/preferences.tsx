@@ -28,23 +28,23 @@ export default function Preferences({ timezones, preferences }: Props) {
             <Head title="Preferences" />
             <form
                 onSubmit={submit}
-                className="st-panel flex flex-col gap-5 p-5 sm:p-6"
+                className="nb-panel flex flex-col gap-5 p-5 sm:p-6"
             >
                 <div>
-                    <h2 className="st-h3">Preferences</h2>
+                    <h2 className="nb-h3">Preferences</h2>
                     <p className="mt-1 text-sm text-muted-text">
                         Dates are stored in UTC and shown in your display
                         timezone. Date filters use this timezone too.
                     </p>
                 </div>
 
-                <div className="st-field">
-                    <label htmlFor="timezone" className="st-field__label">
+                <div className="nb-field">
+                    <label htmlFor="timezone" className="nb-field__label">
                         Display timezone
                     </label>
                     <select
                         id="timezone"
-                        className="st-select"
+                        className="nb-select"
                         value={form.data.timezone}
                         onChange={(e) =>
                             form.setData('timezone', e.target.value)
@@ -59,30 +59,30 @@ export default function Preferences({ timezones, preferences }: Props) {
                     {browserTz && browserTz !== form.data.timezone && (
                         <button
                             type="button"
-                            className="st-link w-fit text-sm"
+                            className="nb-link w-fit text-sm"
                             onClick={() => form.setData('timezone', browserTz)}
                         >
                             Use this device’s timezone ({browserTz})
                         </button>
                     )}
                     {form.errors.timezone && (
-                        <p className="st-field__error">
+                        <p className="nb-field__error">
                             {form.errors.timezone}
                         </p>
                     )}
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-3">
-                    <div className="st-field">
+                    <div className="nb-field">
                         <label
                             htmlFor="default_sort"
-                            className="st-field__label"
+                            className="nb-field__label"
                         >
                             Default sort
                         </label>
                         <select
                             id="default_sort"
-                            className="st-select"
+                            className="nb-select"
                             value={form.data.default_sort}
                             onChange={(e) =>
                                 form.setData('default_sort', e.target.value)
@@ -93,13 +93,13 @@ export default function Preferences({ timezones, preferences }: Props) {
                             <option value="title">Title A → Z</option>
                         </select>
                     </div>
-                    <div className="st-field">
-                        <label htmlFor="page_size" className="st-field__label">
+                    <div className="nb-field">
+                        <label htmlFor="page_size" className="nb-field__label">
                             Items per page
                         </label>
                         <select
                             id="page_size"
-                            className="st-select"
+                            className="nb-select"
                             value={form.data.page_size}
                             onChange={(e) =>
                                 form.setData(
@@ -115,13 +115,13 @@ export default function Preferences({ timezones, preferences }: Props) {
                             ))}
                         </select>
                     </div>
-                    <div className="st-field">
-                        <label htmlFor="layout" className="st-field__label">
+                    <div className="nb-field">
+                        <label htmlFor="layout" className="nb-field__label">
                             Library layout
                         </label>
                         <select
                             id="layout"
-                            className="st-select"
+                            className="nb-select"
                             value={form.data.layout}
                             onChange={(e) =>
                                 form.setData('layout', e.target.value)
@@ -136,7 +136,7 @@ export default function Preferences({ timezones, preferences }: Props) {
                 <div>
                     <button
                         type="submit"
-                        className="st-btn st-btn--primary"
+                        className="nb-btn nb-btn--primary"
                         disabled={form.processing}
                         aria-busy={form.processing || undefined}
                     >

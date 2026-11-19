@@ -27,7 +27,7 @@ Laravel 13 · Inertia 3 · React 19 + TypeScript · Tailwind 4 + shadcn/ui · Po
   Markdown snapshot.
 - Optional, manually triggered DeepSeek article summaries with a visible preview of
   what is sent and a per-user monthly token budget. Fully usable without AI.
-- **Master CSS** (`resources/css/stash.css`): a standalone design system you can
+- **Master CSS** (`ranggasatria-ui/style.css (../ui)`): a standalone design system you can
   reuse on other sites — see [docs/MASTER_CSS.md](docs/MASTER_CSS.md) and the
   [style guide](docs/styleguide/index.html).
 

@@ -78,7 +78,7 @@ PostgreSQL 18 · Redis 8 (Docker) / 5.0 (local verification). Lockfiles
   persistent volumes; DB/Redis internal), `compose.dev.yaml`, dev bootstrap
   (`.sh` + `.ps1`), non-destructive `deploy.sh`, `backup.sh`, `restore.sh`,
   `stash:storage` (usage + failed jobs), scheduler tasks.
-- **Design**: master CSS `resources/css/stash.css` (framework-agnostic, documented
+- **Design**: master CSS `ranggasatria-ui/style.css (../ui)` (framework-agnostic, documented
   in `docs/MASTER_CSS.md`, standalone style guide `docs/styleguide/index.html`),
   shadcn primitives remapped onto it, brand icons (SVG/ICO/Apple touch).
 
@@ -99,7 +99,7 @@ PostgreSQL 18 (disposable local cluster, builtin C.UTF-8 locale), Laragon Redis
 | `npx playwright test` (desktop 1440 px + mobile 390/320 px, real PHP server, PostgreSQL `stash_e2e`, Redis queue with a real `queue:work` process)                                                                                                     | **8 passed**                             |
 | Real queue worker smoke test (Redis, dev DB): saved `https://example.com/`; first two fetches timed out on the slow local connection, the worker retried with 30 s/120 s backoff and the third attempt enriched it (title "Example Domain", version 2) | **pass**                                 |
 | Manual UI inspection in a browser at 1440, 390 and 320 px (library, detail panel, settings/data, login) and Playwright overflow checks on library, screenshots, projects, tags, settings/data, settings/preferences and the detail view                | **no horizontal overflow**               |
-| Standalone style guide rendered with only `stash.css` (1280 px and 360 px)                                                                                                                                                                             | **renders, no overflow**                 |
+| Standalone style guide rendered with only `style.css` (1280 px and 360 px)                                                                                                                                                                             | **renders, no overflow**                 |
 | `compose.yaml`, `compose.dev.yaml`, `docs/openapi.yaml` YAML parse; `bash -n` on all scripts                                                                                                                                                           | **pass**                                 |
 
 Required test areas (spec §14) → files:

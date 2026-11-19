@@ -29,7 +29,7 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
     return (
         <div className="mx-auto flex max-w-[1100px] flex-col gap-6">
             <header>
-                <h1 className="st-h2">Settings</h1>
+                <h1 className="nb-h2">Settings</h1>
                 <p className="mt-1 text-muted-text">
                     Account, security, API access, data and optional AI.
                 </p>
@@ -41,7 +41,7 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                             <li key={href} className="shrink-0">
                                 <Link
                                     href={href}
-                                    className="st-nav-light__item whitespace-nowrap"
+                                    className="nb-nav-light__item whitespace-nowrap"
                                     aria-current={
                                         path === href ? 'page' : undefined
                                     }

@@ -34,15 +34,15 @@ export function ResourceTable({
         !allChecked && resources.some((r) => selected.has(r.id));
 
     return (
-        <div className="st-table-wrap">
-            <table className="st-table">
+        <div className="nb-table-wrap">
+            <table className="nb-table">
                 <caption className="sr-only">Resources</caption>
                 <thead>
                     <tr>
                         <th scope="col" className="w-12">
                             <input
                                 type="checkbox"
-                                className="st-checkbox"
+                                className="nb-checkbox"
                                 aria-label="Select all on this page"
                                 checked={allChecked}
                                 ref={(el) => {
@@ -76,7 +76,7 @@ export function ResourceTable({
                                 <td>
                                     <input
                                         type="checkbox"
-                                        className="st-checkbox"
+                                        className="nb-checkbox"
                                         checked={selected.has(r.id)}
                                         onChange={() => onToggle(r.id)}
                                         aria-label={`Select ${r.title}`}
@@ -96,7 +96,7 @@ export function ResourceTable({
                                                 href={r.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer nofollow"
-                                                className="st-card__host max-w-[16rem]"
+                                                className="nb-card__host max-w-[16rem]"
                                             >
                                                 <span>
                                                     {r.host?.replace(
@@ -129,21 +129,21 @@ export function ResourceTable({
                                     </span>
                                 </td>
                                 <td className="hidden lg:table-cell">
-                                    <div className="st-tags">
+                                    <div className="nb-tags">
                                         {r.tags.slice(0, 3).map((t, i) => (
                                             <span
                                                 key={t.id}
                                                 className={cn(
-                                                    'st-tag',
+                                                    'nb-tag',
                                                     i % 2 === 1 &&
-                                                        'st-tag--orange',
+                                                        'nb-tag--orange',
                                                 )}
                                             >
                                                 <span>{t.name}</span>
                                             </span>
                                         ))}
                                         {r.tags.length > 3 && (
-                                            <span className="st-tag st-tag--white">
+                                            <span className="nb-tag nb-tag--white">
                                                 +{r.tags.length - 3}
                                             </span>
                                         )}

@@ -82,14 +82,14 @@ export function useResourceContextMenu(onOpen: (r: StashResource) => void) {
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary"
+                            className="nb-btn nb-btn--secondary"
                             onClick={() => setTagTarget(null)}
                         >
                             Cancel
                         </button>
                         <button
                             type="button"
-                            className="st-btn st-btn--primary"
+                            className="nb-btn nb-btn--primary"
                             disabled={!tags.length || busy}
                             aria-busy={busy || undefined}
                             onClick={() =>
@@ -129,8 +129,8 @@ function Item({
             role="menuitem"
             className={
                 danger
-                    ? 'st-menu__item st-menu__item--danger'
-                    : 'st-menu__item'
+                    ? 'nb-menu__item nb-menu__item--danger'
+                    : 'nb-menu__item'
             }
             onClick={onClick}
         >
@@ -236,7 +236,7 @@ function MenuPopup({
             ref={ref}
             role="menu"
             aria-label={`Actions for ${r.title}`}
-            className="st-menu fixed"
+            className="nb-menu fixed"
             style={{ left: pos.left, top: pos.top }}
         >
             <Item

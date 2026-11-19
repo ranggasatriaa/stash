@@ -1,12 +1,12 @@
 /* Layer order: the Stash master CSS sits below Tailwind utilities so
    utility classes can always refine a component. */
-@layer theme, base, st-base, components, st-components, utilities;
+@layer theme, base, nb-base, components, nb-components, utilities;
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import '@fontsource-variable/plus-jakarta-sans/index.css';
 @import '@fontsource-variable/sora/index.css';
-@import './stash.css';
+@import 'ranggasatria-ui/style.css';
 
 @source '../views';
 

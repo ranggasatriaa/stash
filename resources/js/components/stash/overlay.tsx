@@ -58,45 +58,45 @@ export function StashDialog({
     return (
         <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
             <DialogPrimitive.Portal>
-                <DialogPrimitive.Overlay className="st-overlay data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+                <DialogPrimitive.Overlay className="nb-overlay data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
                 <DialogPrimitive.Content
                     className={cn(
-                        'st-dialog data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
-                        size === 'sm' && 'st-dialog--sm',
-                        size === 'lg' && 'st-dialog--lg',
-                        size === 'xl' && 'st-dialog--xl',
+                        'nb-dialog data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+                        size === 'sm' && 'nb-dialog--sm',
+                        size === 'lg' && 'nb-dialog--lg',
+                        size === 'xl' && 'nb-dialog--xl',
                         className,
                     )}
                     onOpenAutoFocus={onOpenAutoFocus}
                     onCloseAutoFocus={onCloseAutoFocus}
                     {...(description ? {} : { 'aria-describedby': undefined })}
                 >
-                    <div className="st-dialog__header">
+                    <div className="nb-dialog__header">
                         <DialogPrimitive.Title
                             className={cn(
-                                'st-dialog__title',
-                                hideTitle && 'st-sr-only',
+                                'nb-dialog__title',
+                                hideTitle && 'nb-sr-only',
                             )}
                         >
                             {title}
                         </DialogPrimitive.Title>
                         <DialogPrimitive.Close
-                            className="st-icon-btn"
+                            className="nb-icon-btn"
                             aria-label="Close"
                         >
                             <X aria-hidden="true" />
                         </DialogPrimitive.Close>
                     </div>
                     {description && (
-                        <DialogPrimitive.Description className="st-dialog__description">
+                        <DialogPrimitive.Description className="nb-dialog__description">
                             {description}
                         </DialogPrimitive.Description>
                     )}
                     {children && (
-                        <div className="st-dialog__body">{children}</div>
+                        <div className="nb-dialog__body">{children}</div>
                     )}
                     {footer && (
-                        <div className="st-dialog__footer">{footer}</div>
+                        <div className="nb-dialog__footer">{footer}</div>
                     )}
                 </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
@@ -142,12 +142,12 @@ export function StashSheet({
     return (
         <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
             <DialogPrimitive.Portal>
-                <DialogPrimitive.Overlay className="st-overlay data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+                <DialogPrimitive.Overlay className="nb-overlay data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
                 <DialogPrimitive.Content
                     className={cn(
-                        'st-sheet data-[state=closed]:animate-out data-[state=open]:animate-in motion-reduce:animate-none',
-                        `st-sheet--${side}`,
-                        dark && 'st-sheet--dark',
+                        'nb-sheet data-[state=closed]:animate-out data-[state=open]:animate-in motion-reduce:animate-none',
+                        `nb-sheet--${side}`,
+                        dark && 'nb-sheet--dark',
                         slide,
                         className,
                     )}
@@ -157,28 +157,28 @@ export function StashSheet({
                 >
                     <div
                         className={cn(
-                            'st-sheet__header',
+                            'nb-sheet__header',
                             dark && 'border-[#34363c]',
                         )}
                     >
                         <DialogPrimitive.Title
                             className={cn(
                                 'text-lg font-extrabold',
-                                hideTitle && 'st-sr-only',
+                                hideTitle && 'nb-sr-only',
                             )}
                         >
                             {title}
                         </DialogPrimitive.Title>
                         {header}
                         <DialogPrimitive.Close
-                            className="st-icon-btn ml-auto"
+                            className="nb-icon-btn ml-auto"
                             aria-label="Close"
                         >
                             <X aria-hidden="true" />
                         </DialogPrimitive.Close>
                     </div>
-                    <div className="st-sheet__body">{children}</div>
-                    {footer && <div className="st-sheet__footer">{footer}</div>}
+                    <div className="nb-sheet__body">{children}</div>
+                    {footer && <div className="nb-sheet__footer">{footer}</div>}
                 </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
         </DialogPrimitive.Root>
@@ -215,7 +215,7 @@ export function ConfirmDialog({
                 <>
                     <button
                         type="button"
-                        className="st-btn st-btn--secondary"
+                        className="nb-btn nb-btn--secondary"
                         onClick={() => onOpenChange(false)}
                     >
                         Cancel
@@ -223,10 +223,10 @@ export function ConfirmDialog({
                     <button
                         type="button"
                         className={cn(
-                            'st-btn',
+                            'nb-btn',
                             destructive
-                                ? 'st-btn--danger-solid'
-                                : 'st-btn--primary',
+                                ? 'nb-btn--danger-solid'
+                                : 'nb-btn--primary',
                         )}
                         aria-busy={busy || undefined}
                         disabled={busy}

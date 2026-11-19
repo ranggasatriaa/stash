@@ -439,10 +439,10 @@ export default function LibraryIndex() {
 
             <header className="flex flex-col gap-4">
                 <div className="flex flex-wrap items-center gap-3">
-                    <div className="st-section-title mr-auto min-w-0">
-                        <h1 className="st-h2 st-truncate">{heading}</h1>
+                    <div className="nb-section-title mr-auto min-w-0">
+                        <h1 className="nb-h2 nb-truncate">{heading}</h1>
                         <span
-                            className="st-section-title__count"
+                            className="nb-section-title__count"
                             aria-label={`${meta.total} items`}
                         >
                             {formatNumber(meta.total)}
@@ -450,7 +450,7 @@ export default function LibraryIndex() {
                     </div>
                     <button
                         type="button"
-                        className="st-btn st-btn--primary hidden lg:inline-flex"
+                        className="nb-btn nb-btn--primary hidden lg:inline-flex"
                         onClick={() => openSave('link')}
                     >
                         <Plus aria-hidden="true" />
@@ -463,10 +463,10 @@ export default function LibraryIndex() {
                     </p>
                 )}
 
-                <div className="st-toolbar">
-                    <div className="st-search min-w-[12rem] flex-1 basis-full sm:basis-auto">
+                <div className="nb-toolbar">
+                    <div className="nb-search min-w-[12rem] flex-1 basis-full sm:basis-auto">
                         <Search
-                            className="st-search__icon"
+                            className="nb-search__icon"
                             aria-hidden="true"
                         />
                         <label htmlFor="library-search" className="sr-only">
@@ -476,7 +476,7 @@ export default function LibraryIndex() {
                             ref={searchRef}
                             id="library-search"
                             type="search"
-                            className="st-input"
+                            className="nb-input"
                             placeholder="Search your stash…"
                             value={q}
                             autoComplete="off"
@@ -491,7 +491,7 @@ export default function LibraryIndex() {
                         {q && (
                             <button
                                 type="button"
-                                className="st-search__clear st-icon-btn !h-9 !w-9"
+                                className="nb-search__clear nb-icon-btn !h-9 !w-9"
                                 aria-label="Clear search"
                                 onClick={() => setQ('')}
                             >
@@ -514,7 +514,7 @@ export default function LibraryIndex() {
                     </label>
                     <select
                         id="library-sort"
-                        className="st-select !w-auto min-w-[10.5rem] font-bold"
+                        className="nb-select !w-auto min-w-[10.5rem] font-bold"
                         value={filters.sort_effective}
                         onChange={(e) => setSort(e.target.value as SortKey)}
                     >
@@ -525,13 +525,13 @@ export default function LibraryIndex() {
                         ))}
                     </select>
                     <div
-                        className="st-segmented hidden sm:inline-flex"
+                        className="nb-segmented hidden sm:inline-flex"
                         role="group"
                         aria-label="Layout"
                     >
                         <button
                             type="button"
-                            className="st-segmented__item !min-h-[44px]"
+                            className="nb-segmented__item !min-h-[44px]"
                             aria-pressed={layout === 'grid'}
                             onClick={() => changeLayout('grid')}
                             aria-label="Grid view"
@@ -540,7 +540,7 @@ export default function LibraryIndex() {
                         </button>
                         <button
                             type="button"
-                            className="st-segmented__item !min-h-[44px]"
+                            className="nb-segmented__item !min-h-[44px]"
                             aria-pressed={layout === 'table'}
                             onClick={() => changeLayout('table')}
                             aria-label="List view"
@@ -556,13 +556,13 @@ export default function LibraryIndex() {
                         aria-label="Active filters"
                     >
                         {chips.map((chip) => (
-                            <span key={chip.key} className="st-chip">
-                                <span className="st-chip__label">
+                            <span key={chip.key} className="nb-chip">
+                                <span className="nb-chip__label">
                                     {chip.label}
                                 </span>
                                 <button
                                     type="button"
-                                    className="st-chip__remove"
+                                    className="nb-chip__remove"
                                     aria-label={`Remove filter ${chip.label}`}
                                     onClick={chip.onRemove}
                                 >
@@ -572,14 +572,14 @@ export default function LibraryIndex() {
                         ))}
                         <button
                             type="button"
-                            className="st-btn st-btn--ghost st-btn--sm"
+                            className="nb-btn nb-btn--ghost nb-btn--sm"
                             onClick={clearFilters}
                         >
                             Clear filters
                         </button>
                         <button
                             type="button"
-                            className="st-btn st-btn--ghost st-btn--sm"
+                            className="nb-btn nb-btn--ghost nb-btn--sm"
                             onClick={() => {
                                 setViewName('');
                                 setSaveViewOpen(true);
@@ -594,10 +594,10 @@ export default function LibraryIndex() {
 
             {resources.data.length > 0 && (
                 <div className="flex flex-wrap items-center gap-3 text-sm">
-                    <label className="st-check !min-h-[32px]">
+                    <label className="nb-check !min-h-[32px]">
                         <input
                             type="checkbox"
-                            className="st-checkbox"
+                            className="nb-checkbox"
                             checked={resources.data.every((r) =>
                                 selection.has(r.id),
                             )}
@@ -621,23 +621,23 @@ export default function LibraryIndex() {
             )}
 
             {resources.data.length === 0 ? (
-                <div className="st-panel st-panel--flat border-dashed">
-                    <div className="st-empty">
+                <div className="nb-panel nb-panel--flat border-dashed">
+                    <div className="nb-empty">
                         {active ? (
                             <SearchX
-                                className="st-empty__icon"
+                                className="nb-empty__icon"
                                 aria-hidden="true"
                             />
                         ) : (
                             <Bookmark
-                                className="st-empty__icon"
+                                className="nb-empty__icon"
                                 aria-hidden="true"
                             />
                         )}
-                        <h2 className="st-empty__title">
+                        <h2 className="nb-empty__title">
                             {active ? 'No results' : EMPTY[section].title}
                         </h2>
-                        <p className="st-empty__body">
+                        <p className="nb-empty__body">
                             {active
                                 ? 'No resources match your search and filters.'
                                 : EMPTY[section].body}
@@ -645,7 +645,7 @@ export default function LibraryIndex() {
                         {active ? (
                             <button
                                 type="button"
-                                className="st-btn st-btn--secondary"
+                                className="nb-btn nb-btn--secondary"
                                 onClick={clearFilters}
                             >
                                 Clear filters
@@ -656,7 +656,7 @@ export default function LibraryIndex() {
                             ) && (
                                 <button
                                     type="button"
-                                    className="st-btn st-btn--primary"
+                                    className="nb-btn nb-btn--primary"
                                     onClick={() =>
                                         openSave(
                                             section === 'screenshots'
@@ -691,7 +691,7 @@ export default function LibraryIndex() {
                     }
                 />
             ) : (
-                <div className="st-grid" aria-label="Resources">
+                <div className="nb-grid" aria-label="Resources">
                     {resources.data.map((r) => (
                         <ResourceCard
                             key={r.id}
@@ -728,9 +728,9 @@ export default function LibraryIndex() {
 
             {dragging && (
                 <div className="pointer-events-none fixed inset-0 z-40 grid place-items-center bg-[rgb(255_116_23/0.12)] p-6">
-                    <div className="st-dropzone st-dropzone--active w-full max-w-md">
-                        <p className="st-dropzone__title">Drop to upload</p>
-                        <p className="st-dropzone__hint">JPG, PNG or WebP</p>
+                    <div className="nb-dropzone nb-dropzone--active w-full max-w-md">
+                        <p className="nb-dropzone__title">Drop to upload</p>
+                        <p className="nb-dropzone__hint">JPG, PNG or WebP</p>
                     </div>
                 </div>
             )}
@@ -751,14 +751,14 @@ export default function LibraryIndex() {
                     <>
                         <button
                             type="button"
-                            className="st-btn st-btn--secondary"
+                            className="nb-btn nb-btn--secondary"
                             onClick={() => setSaveViewOpen(false)}
                         >
                             Cancel
                         </button>
                         <button
                             type="button"
-                            className="st-btn st-btn--primary"
+                            className="nb-btn nb-btn--primary"
                             disabled={!viewName.trim()}
                             onClick={() =>
                                 router.post(
@@ -781,13 +781,13 @@ export default function LibraryIndex() {
                     </>
                 }
             >
-                <div className="st-field">
-                    <label htmlFor="view-name" className="st-field__label">
+                <div className="nb-field">
+                    <label htmlFor="view-name" className="nb-field__label">
                         Name
                     </label>
                     <input
                         id="view-name"
-                        className="st-input"
+                        className="nb-input"
                         value={viewName}
                         maxLength={80}
                         onChange={(e) => setViewName(e.target.value)}
@@ -825,7 +825,7 @@ function Pagination({
             <label className="flex items-center gap-2 text-sm font-bold">
                 <span className="sr-only">Items per page</span>
                 <select
-                    className="st-select st-input--sm !w-auto"
+                    className="nb-select nb-input--sm !w-auto"
                     value={meta.per_page}
                     onChange={(e) => onPerPage(Number(e.target.value))}
                 >
@@ -836,10 +836,10 @@ function Pagination({
                     ))}
                 </select>
             </label>
-            <div className="st-pagination">
+            <div className="nb-pagination">
                 <button
                     type="button"
-                    className="st-pagination__page"
+                    className="nb-pagination__page"
                     aria-label="Previous page"
                     aria-disabled={current <= 1}
                     disabled={current <= 1}
@@ -860,7 +860,7 @@ function Pagination({
                         <button
                             key={p}
                             type="button"
-                            className="st-pagination__page"
+                            className="nb-pagination__page"
                             aria-current={p === current ? 'page' : undefined}
                             aria-label={`Page ${p}`}
                             onClick={() => onPage(p)}
@@ -871,7 +871,7 @@ function Pagination({
                 )}
                 <button
                     type="button"
-                    className="st-pagination__page"
+                    className="nb-pagination__page"
                     aria-label="Next page"
                     aria-disabled={current >= last}
                     disabled={current >= last}

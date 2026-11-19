@@ -42,7 +42,7 @@ export function TypeBadge({ type }: { type: ResourceType }) {
     const { label, Icon } = TYPE_META[type];
 
     return (
-        <span className="st-badge st-badge--type">
+        <span className="nb-badge nb-badge--type">
             <Icon aria-hidden="true" />
             {label}
         </span>
@@ -53,12 +53,12 @@ export function ReadingBadge({ status }: { status: ReadingStatus | null }) {
     if (!status) return null;
 
     return status === 'read' ? (
-        <span className="st-badge st-badge--read">
+        <span className="nb-badge nb-badge--read">
             <BookOpenCheck aria-hidden="true" />
             Read
         </span>
     ) : (
-        <span className="st-badge st-badge--unread">
+        <span className="nb-badge nb-badge--unread">
             <CircleDot aria-hidden="true" />
             Unread
         </span>
@@ -67,7 +67,7 @@ export function ReadingBadge({ status }: { status: ReadingStatus | null }) {
 
 export function ArchivedBadge() {
     return (
-        <span className="st-badge st-badge--archived">
+        <span className="nb-badge nb-badge--archived">
             <Archive aria-hidden="true" />
             Archived
         </span>
@@ -76,7 +76,7 @@ export function ArchivedBadge() {
 
 export function TrashBadge() {
     return (
-        <span className="st-badge st-badge--trash">
+        <span className="nb-badge nb-badge--trash">
             <Trash2 aria-hidden="true" />
             In Trash
         </span>
@@ -86,7 +86,7 @@ export function TrashBadge() {
 export function ProcessingBadge({ status }: { status: ProcessingStatus }) {
     if (status === 'queued' || status === 'processing') {
         return (
-            <span className="st-badge st-badge--unread" role="status">
+            <span className="nb-badge nb-badge--unread" role="status">
                 <Loader2
                     className="animate-spin motion-reduce:animate-none"
                     aria-hidden="true"
@@ -97,7 +97,7 @@ export function ProcessingBadge({ status }: { status: ProcessingStatus }) {
     }
     if (status === 'failed') {
         return (
-            <span className="st-badge st-badge--warning">
+            <span className="nb-badge nb-badge--warning">
                 <TriangleAlert aria-hidden="true" />
                 Needs attention
             </span>

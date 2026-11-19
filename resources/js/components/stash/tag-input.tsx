@@ -112,13 +112,13 @@ export function TagInput({
     };
 
     return (
-        <div className="st-field">
-            <label htmlFor={inputId} className="st-field__label">
+        <div className="nb-field">
+            <label htmlFor={inputId} className="nb-field__label">
                 {label}
             </label>
             <div
                 className={cn(
-                    'st-input flex min-h-[44px] flex-wrap items-center gap-1.5 !py-1.5',
+                    'nb-input flex min-h-[44px] flex-wrap items-center gap-1.5 !py-1.5',
                     'focus-within:shadow-[0_0_0_3px_#fff,0_0_0_6px_#E35D00]',
                 )}
                 aria-invalid={invalid || undefined}
@@ -127,12 +127,12 @@ export function TagInput({
                 {value.map((tag, i) => (
                     <span
                         key={tag}
-                        className={cn('st-tag', i % 2 ? 'st-tag--orange' : '')}
+                        className={cn('nb-tag', i % 2 ? 'nb-tag--orange' : '')}
                     >
                         <span>{tag}</span>
                         <button
                             type="button"
-                            className="st-tag__remove"
+                            className="nb-tag__remove"
                             aria-label={`Remove tag ${tag}`}
                             onClick={(e) => {
                                 e.stopPropagation();
@@ -179,7 +179,7 @@ export function TagInput({
                             id={listId}
                             role="listbox"
                             aria-label="Tag suggestions"
-                            className="st-menu absolute bottom-[calc(100%+10px)] left-[-12px] z-50 max-h-56 w-[min(18rem,80vw)] overflow-y-auto"
+                            className="nb-menu absolute bottom-[calc(100%+10px)] left-[-12px] z-50 max-h-56 w-[min(18rem,80vw)] overflow-y-auto"
                         >
                             {suggestions.map((s, i) => (
                                 <li
@@ -187,7 +187,7 @@ export function TagInput({
                                     id={`${listId}-${i}`}
                                     role="option"
                                     aria-selected={i === active}
-                                    className="st-menu__item"
+                                    className="nb-menu__item"
                                     data-highlighted={
                                         i === active ? '' : undefined
                                     }
@@ -233,13 +233,13 @@ export function ProjectSelect({
     const projects = usePage().props.nav?.projects ?? [];
 
     return (
-        <div className="st-field">
-            <label htmlFor={selectId} className="st-field__label">
+        <div className="nb-field">
+            <label htmlFor={selectId} className="nb-field__label">
                 {label}
             </label>
             <select
                 id={selectId}
-                className="st-select"
+                className="nb-select"
                 value={value ?? ''}
                 aria-invalid={error ? true : undefined}
                 onChange={(e) => onChange(e.target.value || null)}
@@ -251,7 +251,7 @@ export function ProjectSelect({
                     </option>
                 ))}
             </select>
-            {error && <p className="st-field__error">{error}</p>}
+            {error && <p className="nb-field__error">{error}</p>}
         </div>
     );
 }

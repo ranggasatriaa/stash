@@ -1,13 +1,10 @@
 name: deploy
 
-# Option B (docs/BRIEF-option-b-master-tags.md):
-#   push to master  -> staging  (skipped while STAGING_HOST is not set)
-#   push tag v*     -> live     (tag must point at a commit that is on master)
+#   push to master  -> live (vps-rangga)
 #   run manually    -> live, for an existing tag (rollback / re-deploy)
 on:
   push:
     branches: [master]
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       tag:
@@ -19,7 +16,7 @@ permissions:
 
 # Never run two deploys of the same target at once; never cancel one mid-flight.
 concurrency:
-  group: deploy-${{ (startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && 'live' || 'staging' }}
+  group: deploy-live
   cancel-in-progress: false
 
 jobs:
@@ -27,15 +24,13 @@ jobs:
     runs-on: ubuntu-latest
     # Create a GitHub Environment named "live" with required reviewers to make
     # a tag push wait for your approval before it deploys.
-    environment: ${{ (startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && 'live' || 'staging' }}
+    environment: live
     env:
-      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_USER: ubuntu
       SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-      SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
-      STAGING_HOST: ${{ secrets.STAGING_HOST }}
-      STAGING_PATH: ${{ secrets.STAGING_PATH }}
-      LIVE_HOST: ${{ secrets.LIVE_HOST }}
-      LIVE_PATH: ${{ secrets.LIVE_PATH }}
+      SSH_KNOWN_HOSTS: '43.173.14.75 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFRu6HpH0rFmQ98vZK6yxYWqiVSVGHQ/EJPsG5lpQimq'
+      LIVE_HOST: 43.173.14.75
+      LIVE_PATH: /var/www/stash
     steps:
       - name: Checkout (full history, to verify tags are on master)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -54,22 +49,15 @@ jobs:
             git rev-parse --verify --quiet "refs/tags/${ref}^{commit}" >/dev/null \
               || { echo "::error::tag ${ref} does not exist"; exit 1; }
             target=live
-          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-            ref="${GITHUB_REF_NAME}"
-            target=live
           else
-            ref="origin/master"
-            target=staging
+            ref="${GITHUB_SHA}"
+            target=live
           fi
 
-          if [[ "$target" == live ]]; then
-            host="$LIVE_HOST"; path="$LIVE_PATH"
-            # Live only ever runs a commit that is part of master's history.
-            git merge-base --is-ancestor "$(git rev-parse "refs/tags/${ref}^{commit}")" origin/master \
-              || { echo "::error::${ref} is not on master; refusing to deploy it to live"; exit 1; }
-          else
-            host="$STAGING_HOST"; path="$STAGING_PATH"
-          fi
+          host="$LIVE_HOST"; path="$LIVE_PATH"
+          # Live only ever runs a commit that is part of master's history.
+          git merge-base --is-ancestor "$(git rev-parse "${ref}^{commit}")" origin/master \
+            || { echo "::error::${ref} is not on master; refusing to deploy it to live"; exit 1; }
 
           if [[ -z "$host" || -z "$path" ]]; then
             echo "::notice::No ${target} host configured; nothing to deploy."

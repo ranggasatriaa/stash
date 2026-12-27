@@ -55,17 +55,21 @@ final class ResourceService
     ) {}
 
     /**
-     * Save a URL (link or article). Returns immediately; metadata is queued
-     * after the transaction commits.
+     * Save from the single save form: a URL becomes a link (metadata queued
+     * after commit); no URL becomes a note. Uploads go through createFromUpload.
      *
      * @param  array<string, mixed>  $data
      * @return array{resource: resource, duplicates: list<array<string, mixed>>}
      */
     public function createFromUrl(User $user, array $data): array
     {
-        $type = ResourceType::tryFrom((string) ($data['type'] ?? 'link'));
-        if ($type === null || $type === ResourceType::Image) {
-            throw new StashException('invalid_type', 'URL resources must be a link or an article.', 422, ['type' => ['Choose link or article.']]);
+        $hasUrl = trim((string) ($data['url'] ?? '')) !== '';
+        $type = ResourceType::tryFrom((string) ($data['type'] ?? ($hasUrl ? 'link' : 'note')));
+        if ($type === ResourceType::Note) {
+            return ['resource' => $this->createNote($user, $data), 'duplicates' => []];
+        }
+        if ($type !== ResourceType::Link) {
+            throw new StashException('invalid_type', 'Without a file, save a link or a note.', 422, ['type' => ['Choose link or note.']]);
         }
 
         $url = trim((string) ($data['url'] ?? ''));
@@ -122,6 +126,53 @@ final class ResourceService
         });
 
         return ['resource' => $this->reload($resource), 'duplicates' => $duplicates];
+    }
+
+    /**
+     * Save a standalone note: Markdown body in personal_notes, optional source
+     * URL kept as attribution only (never enriched).
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function createNote(User $user, array $data): Resource
+    {
+        $url = trim((string) ($data['url'] ?? ''));
+        if ($url !== '' && ! UrlNormalizer::isValidHttpUrl($url)) {
+            throw new StashException('invalid_url', 'The source URL must be a full http(s) URL.', 422, ['url' => ['Enter a full http(s) URL or leave it empty.']]);
+        }
+
+        $resource = DB::transaction(function () use ($user, $data, $url) {
+            $resource = new Resource;
+            $resource->user_id = $user->id;
+            $resource->type = ResourceType::Note;
+            if ($url !== '') {
+                $resource->original_url = $url;
+                $resource->source_host = UrlNormalizer::normalize($url)['host'];
+            }
+            $title = $this->cleanText($data['title'] ?? null, self::MAX_TITLE);
+            $resource->title = $title ?? 'Untitled note';
+            $resource->description = $this->cleanText($data['description'] ?? null, self::MAX_DESCRIPTION);
+            $resource->personal_notes = $this->cleanNotes($data['personal_notes'] ?? null);
+            $resource->manual_fields = array_keys(array_filter(['title' => $title !== null, 'description' => $resource->description !== null]));
+            $this->applyInitialReading($resource, $data);
+
+            if (! empty($data['project_id'])) {
+                $resource->project_id = $this->projects->lockOwned($user, (string) $data['project_id'])->id;
+            }
+
+            $resource->metadata_status = MetadataStatus::Ready;
+            $resource->save();
+
+            if (! empty($data['tags'])) {
+                $this->tagger->sync($resource->id, array_values($this->tags->resolveNames($user, (array) $data['tags'])->pluck('id')->all()));
+            }
+
+            $this->activity->record($user->id, 'resource.created', 'resource', $resource->id, ['type' => 'note', 'source' => 'note']);
+
+            return $resource;
+        });
+
+        return $this->reload($resource);
     }
 
     /**
@@ -198,6 +249,7 @@ final class ResourceService
                 }
                 $resource->manual_fields = $manual;
                 $resource->personal_notes = $this->cleanNotes($data['personal_notes'] ?? null);
+                $this->applyInitialReading($resource, $data);
 
                 if ($attribution !== '') {
                     $normalized = UrlNormalizer::normalize($attribution);
@@ -277,7 +329,7 @@ final class ResourceService
     /**
      * Partial update with an optional optimistic-concurrency precondition.
      * Recognised keys: type, url, title, description, personal_notes, tags
-     * (full replacement by name), project_id, read_later, reading_status.
+     * (full replacement by name), project_id, reading_status.
      *
      * @param  array<string, mixed>  $data
      *
@@ -296,7 +348,7 @@ final class ResourceService
 
             if (array_key_exists('url', $data)) {
                 $url = trim((string) $data['url']);
-                if ($url === '' && $r->type->isUpload()) {
+                if ($url === '' && ! $r->type->requiresUrl()) {
                     if ($r->original_url !== null) {
                         $r->original_url = null;
                         $r->normalized_url = null;
@@ -311,7 +363,7 @@ final class ResourceService
                     $normalized = UrlNormalizer::normalize($url);
                     $r->original_url = $url;
                     $r->source_host = $normalized['host'];
-                    if (! $r->type->isUpload()) {
+                    if ($r->type->requiresUrl()) {
                         $r->normalized_url = $normalized['normalized'];
                         $r->normalized_url_hash = $normalized['hash'];
                         $queueEnrichment = true;
@@ -323,7 +375,7 @@ final class ResourceService
             if (array_key_exists('type', $data)) {
                 $type = ResourceType::tryFrom((string) $data['type']);
                 if ($type === null) {
-                    throw new StashException('invalid_type', 'Unknown resource type.', 422, ['type' => ['Choose link, image or article.']]);
+                    throw new StashException('invalid_type', 'Unknown resource type.', 422, ['type' => ['Choose link, image, video or note.']]);
                 }
                 if ($type !== $r->type) {
                     $queueEnrichment = $this->changeType($r, $type) || $queueEnrichment;
@@ -363,12 +415,6 @@ final class ResourceService
             if (array_key_exists('reading_status', $data) && $data['reading_status'] !== null) {
                 if ($this->setReadingStatus($r, (string) $data['reading_status'])) {
                     $changed[] = 'reading_status';
-                }
-            }
-
-            if (array_key_exists('read_later', $data)) {
-                if ($this->setReadLater($r, (bool) $data['read_later'])) {
-                    $changed[] = 'read_later';
                 }
             }
 
@@ -494,7 +540,7 @@ final class ResourceService
         });
     }
 
-    /** Re-queue metadata enrichment (links/articles) or image processing. */
+    /** Re-queue metadata enrichment (links) or image processing. */
     public function refresh(User $user, Resource $resource): Resource
     {
         $r = DB::transaction(function () use ($user, $resource) {
@@ -506,7 +552,7 @@ final class ResourceService
             $r->metadata_error = null;
             $r->save();
 
-            if ($r->type === ResourceType::Video) {
+            if ($r->type === ResourceType::Video || $r->type === ResourceType::Note) {
                 $r->metadata_status = MetadataStatus::Ready;
                 $r->save();
             } elseif ($r->type === ResourceType::Image) {
@@ -589,7 +635,7 @@ final class ResourceService
     }
 
     /**
-     * Apply a reading-status change. Articles only.
+     * Apply a reading-status change. Everything except notes.
      */
     public function setReadingStatus(Resource $r, string $status): bool
     {
@@ -597,8 +643,8 @@ final class ResourceService
         if ($status === null) {
             throw new StashException('invalid_reading_status', 'Reading status must be unread or read.', 422, ['reading_status' => ['Choose unread or read.']]);
         }
-        if (! $r->isArticle()) {
-            throw new StashException('not_article', 'Reading status applies to articles only.', 422, ['reading_status' => ['Reading status applies to articles only.']]);
+        if (! $r->tracksReading()) {
+            throw new StashException('not_readable', 'Notes have no read status.', 422, ['reading_status' => ['Notes have no read status.']]);
         }
         if ($r->reading_status === $status) {
             return false;
@@ -606,19 +652,6 @@ final class ResourceService
 
         $r->reading_status = $status;
         $r->read_at = $status === ReadingStatus::Read ? now() : null;
-
-        return true;
-    }
-
-    public function setReadLater(Resource $r, bool $value): bool
-    {
-        if ($value && ! $r->isArticle()) {
-            throw new StashException('not_article', 'Read later is available for articles only.', 422, ['read_later' => ['Read later is available for articles only.']]);
-        }
-        if ($r->read_later === $value) {
-            return false;
-        }
-        $r->read_later = $value;
 
         return true;
     }
@@ -646,24 +679,20 @@ final class ResourceService
     /** @param array<string, mixed> $data */
     private function applyInitialReading(Resource $r, array $data): void
     {
-        if ($r->type === ResourceType::Article) {
+        if ($r->tracksReading()) {
+            // Everything you save starts unread unless told otherwise.
             $status = ReadingStatus::tryFrom((string) ($data['reading_status'] ?? 'unread')) ?? ReadingStatus::Unread;
             $r->reading_status = $status;
             $r->read_at = $status === ReadingStatus::Read ? now() : null;
-            $r->read_later = (bool) ($data['read_later'] ?? false);
 
             return;
         }
 
-        if (! empty($data['read_later'])) {
-            throw new StashException('not_article', 'Read later is available for articles only.', 422, ['read_later' => ['Read later is available for articles only.']]);
-        }
         if (! empty($data['reading_status'])) {
-            throw new StashException('not_article', 'Reading status applies to articles only.', 422, ['reading_status' => ['Reading status applies to articles only.']]);
+            throw new StashException('not_readable', 'Notes have no read status.', 422, ['reading_status' => ['Notes have no read status.']]);
         }
         $r->reading_status = null;
         $r->read_at = null;
-        $r->read_later = false;
     }
 
     /**
@@ -676,8 +705,12 @@ final class ResourceService
             throw new StashException('video_locked', 'Uploaded videos keep the video type, and other resources cannot become videos.', 422, ['type' => ['Videos keep the video type.']]);
         }
 
+        if (($type === ResourceType::Note || $r->type === ResourceType::Note) && $type !== $r->type) {
+            throw new StashException('note_locked', 'Notes keep the note type, and other resources cannot become notes.', 422, ['type' => ['Notes keep the note type.']]);
+        }
+
         if ($type->requiresUrl() && ! $r->original_url) {
-            throw new StashException('url_required', 'Links and articles need a source URL.', 422, ['url' => ['Add a source URL before changing the type.']]);
+            throw new StashException('url_required', 'Links need a source URL.', 422, ['url' => ['Add a source URL before changing the type.']]);
         }
 
         if ($type === ResourceType::Image && ! $r->files()->where('role', FileRole::Original->value)->exists()) {
@@ -687,16 +720,7 @@ final class ResourceService
         $wasImage = $r->type === ResourceType::Image;
         $r->type = $type;
 
-        if ($type === ResourceType::Article) {
-            // Converting to an article initializes unread status.
-            $r->reading_status = ReadingStatus::Unread;
-            $r->read_at = null;
-            $r->read_later = false;
-        } else {
-            $r->reading_status = null;
-            $r->read_at = null;
-            $r->read_later = false;
-        }
+        // Link <-> image keeps the reading status (videos and notes are locked above).
 
         if ($type === ResourceType::Image) {
             $r->normalized_url = null;

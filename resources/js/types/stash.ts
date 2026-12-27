@@ -1,4 +1,4 @@
-export type ResourceType = 'link' | 'image' | 'article' | 'video';
+export type ResourceType = 'link' | 'image' | 'video' | 'note';
 export type ReadingStatus = 'unread' | 'read';
 export type ProcessingStatus =
     | 'none'
@@ -11,7 +11,7 @@ export type SectionKey =
     | 'inbox'
     | 'bookmarks'
     | 'screenshots'
-    | 'read-later'
+    | 'unread'
     | 'archive'
     | 'trash';
 export type SortKey = 'relevance' | 'newest' | 'oldest' | 'title';
@@ -70,13 +70,14 @@ export type StashResource = {
     type: ResourceType;
     title: string;
     description: string | null;
+    /** Plain-text start of a note (notes only). */
+    excerpt?: string | null;
     url: string | null;
     host: string | null;
     site_name: string | null;
     project: ProjectRef | null;
     project_id: string | null;
     tags: TagRef[];
-    read_later: boolean;
     reading_status: ReadingStatus | null;
     read_at: string | null;
     processing: { status: ProcessingStatus; error: string | null };

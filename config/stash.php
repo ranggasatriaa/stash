@@ -91,6 +91,17 @@ return [
         'prompt_version' => 'sum-v1',
     ],
 
+    /*
+    | Telegram bot: send a URL to the bot and it is saved to the owner's Inbox.
+    | Only messages from `chat_id` are accepted; `owner_email` picks the Stash user.
+    */
+    'telegram' => [
+        'token' => env('TELEGRAM_BOT_TOKEN'),
+        'secret' => env('TELEGRAM_WEBHOOK_SECRET'),
+        'chat_id' => env('TELEGRAM_CHAT_ID'),
+        'owner_email' => env('TELEGRAM_OWNER_EMAIL'),
+    ],
+
     'tokens' => [
         'abilities' => [
             'resources:read' => 'Read resources, files, search',

@@ -40,7 +40,7 @@ class AiSummaryTest extends TestCase
         $this->setUpStash();
         $this->user = $this->owner();
         $this->article = $this->resource($this->user, [
-            'type' => 'article', 'reading_status' => 'unread', 'title' => 'Calm interfaces',
+            'type' => 'link', 'reading_status' => 'unread', 'title' => 'Calm interfaces',
             'description' => 'Original description', 'personal_notes' => 'PRIVATE NOTE never send',
         ]);
     }
@@ -141,9 +141,9 @@ class AiSummaryTest extends TestCase
         $this->start(['source' => 'metadata', 'text' => null, 'confirm_metadata_only' => true])->assertStatus(202);
         $this->assertStringContainsString('Title: Calm interfaces', (string) $fake->lastText);
 
-        // Only articles can be summarized.
-        $link = $this->resource($this->user);
-        $this->actingAs($this->user)->postJson("/resources/{$link->id}/summaries", ['source' => 'pasted', 'text' => self::TEXT])->assertStatus(422);
+        // Only links can be summarized.
+        $note = $this->resource($this->user, ['type' => 'note', 'original_url' => null, 'normalized_url' => null, 'normalized_url_hash' => null, 'reading_status' => null]);
+        $this->actingAs($this->user)->postJson("/resources/{$note->id}/summaries", ['source' => 'pasted', 'text' => self::TEXT])->assertStatus(422);
     }
 
     public function test_deepseek_invalid_output_is_rejected_and_usage_recorded(): void

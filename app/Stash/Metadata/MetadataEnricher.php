@@ -43,7 +43,7 @@ class MetadataEnricher
     public function enrich(string $resourceId, bool $rethrowTransient = false): string
     {
         $resource = Resource::withTrashed()->find($resourceId);
-        if (! $resource || ! $resource->original_url || $resource->type->isUpload()) {
+        if (! $resource || ! $resource->original_url || ! $resource->type->requiresUrl()) {
             return 'skipped';
         }
 

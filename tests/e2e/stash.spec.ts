@@ -48,6 +48,13 @@ async function toast(page: Page, text: string | RegExp) {
     ).toBeVisible();
 }
 
+/** The details dialog is named after its type badge, so find it by its edit form. */
+function detailPanel(page: Page) {
+    return page
+        .getByRole('dialog')
+        .filter({ has: page.getByRole('form', { name: 'Edit resource' }) });
+}
+
 test.describe.configure({ mode: 'serial' });
 
 test('login → save → edit tags/project → search/filter → read → archive → restore', async ({
@@ -82,7 +89,6 @@ test('login → save → edit tags/project → search/filter → read → archiv
     await expect(dialog).toBeVisible();
     await expect(dialog.getByLabel('URL')).toBeFocused();
     await dialog.getByLabel('URL').fill('https://example.com/e2e-checkout');
-    await dialog.getByRole('radio', { name: 'Article' }).click();
     await dialog.getByLabel('Title').fill('E2E checkout reference');
     const tags = dialog.getByRole('combobox', { name: 'Tags' });
     await tags.fill('UI/UX');
@@ -105,7 +111,7 @@ test('login → save → edit tags/project → search/filter → read → archiv
 
     // Edit tags + project in the detail panel.
     await card.getByRole('link', { name: 'E2E checkout reference' }).click();
-    const panel = page.getByRole('dialog', { name: 'Resource details' });
+    const panel = detailPanel(page);
     await expect(panel).toBeVisible();
     const detailTags = panel.getByRole('combobox', { name: 'Tags' });
     await detailTags.fill('Research');
@@ -173,8 +179,7 @@ test('login → save → edit tags/project → search/filter → read → archiv
     await archived
         .getByRole('link', { name: 'E2E checkout reference' })
         .click();
-    await page
-        .getByRole('dialog', { name: 'Resource details' })
+    await detailPanel(page)
         .getByRole('button', { name: 'Restore from Archive' })
         .click();
     await toast(page, 'Restored from Archive.');
@@ -193,7 +198,6 @@ test('upload a screenshot with preview generation', async ({ page }) => {
         .getByRole('button', { name: 'Save', exact: true })
         .click();
     const dialog = page.getByRole('dialog', { name: 'Save a resource' });
-    await dialog.getByRole('tab', { name: 'Upload image' }).click();
     await dialog
         .locator('input[type=file]')
         .setInputFiles(path.join(__dirname, 'fixtures/screenshot.png'));
@@ -220,15 +224,55 @@ test('upload a screenshot with preview generation', async ({ page }) => {
         .locator('main')
         .getByRole('button', { name: 'Save', exact: true })
         .click();
-    await page.getByRole('tab', { name: 'Upload image' }).click();
     await page.locator('input[type=file]').setInputFiles({
         name: 'notes.txt',
         mimeType: 'text/plain',
         buffer: Buffer.from('hello'),
     });
     await expect(
-        page.getByRole('alert').filter({ hasText: 'not a supported image' }),
+        page.getByRole('alert').filter({ hasText: 'is not supported' }),
     ).toBeVisible();
+});
+
+test('write a rich-text note and edit it', async ({ page }) => {
+    await login(page);
+    await page
+        .locator('main')
+        .getByRole('button', { name: 'Save', exact: true })
+        .click();
+    const dialog = page.getByRole('dialog', { name: 'Save a resource' });
+    await dialog.getByLabel('Title').fill('E2E meeting note');
+    const body = dialog.getByRole('textbox', { name: 'Note' });
+    await body.click();
+    await dialog.getByRole('button', { name: 'Heading', exact: true }).click();
+    await page.keyboard.type('Agenda');
+    await page.keyboard.press('Enter');
+    await dialog.getByRole('button', { name: 'Checklist' }).click();
+    await page.keyboard.type('Ship notes');
+    await dialog.getByRole('button', { name: /^Save/ }).click();
+    await toast(page, /Resource saved|Saved/);
+
+    const card = page
+        .getByTestId('resource-card')
+        .filter({ hasText: 'E2E meeting note' });
+    await card.getByRole('link', { name: 'E2E meeting note' }).click();
+    const panel = detailPanel(page);
+    const editor = panel.getByRole('textbox', { name: 'Note' });
+    // Markdown round-trip: heading and checklist come back as rich content.
+    await expect(editor.locator('h2')).toHaveText('Agenda');
+    await expect(editor.locator('ul[data-type="taskList"]')).toContainText(
+        'Ship notes',
+    );
+    // Opening a note must not mark it as changed.
+    await expect(
+        panel.getByRole('button', { name: 'Save changes' }),
+    ).toBeHidden();
+
+    await editor.locator('h2').click();
+    await page.keyboard.press('End');
+    await page.keyboard.type(' today');
+    await panel.getByRole('button', { name: 'Save changes' }).click();
+    await toast(page, 'Changes saved.');
 });
 
 test('bulk archive with undo', async ({ page }) => {
@@ -299,7 +343,7 @@ test('optional AI summary with the offline fake provider', async ({ page }) => {
         .getByTestId('resource-card')
         .filter({ hasText: 'E2E checkout reference' });
     await card.getByRole('link', { name: 'E2E checkout reference' }).click();
-    const panel = page.getByRole('dialog', { name: 'Resource details' });
+    const panel = detailPanel(page);
     await panel.getByRole('button', { name: 'Summarize' }).click();
     const ai = page.getByRole('dialog', { name: 'Summarize article' });
     await ai.getByLabel('Paste the article text myself').check();
@@ -363,9 +407,7 @@ test('mobile layout at 390px and 320px @mobile', async ({ page }) => {
             .getByRole('heading')
             .getByRole('link')
             .click();
-        await expect(
-            page.getByRole('dialog', { name: 'Resource details' }),
-        ).toBeVisible();
+        await expect(detailPanel(page)).toBeVisible();
         await expectNoHorizontalOverflow(page);
     }
 });

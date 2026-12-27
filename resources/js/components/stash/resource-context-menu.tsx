@@ -2,8 +2,6 @@ import { router } from '@inertiajs/react';
 import {
     Archive,
     ArchiveRestore,
-    BookmarkMinus,
-    BookmarkPlus,
     BookOpenCheck,
     CircleDot,
     ExternalLink,
@@ -12,7 +10,13 @@ import {
     Trash2,
 } from 'lucide-react';
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState,
+} from 'react';
 import { StashDialog } from '@/components/stash/overlay';
 import { TagInput } from '@/components/stash/tag-input';
 import type { StashResource } from '@/types/stash';
@@ -29,14 +33,11 @@ export function useResourceContextMenu(onOpen: (r: StashResource) => void) {
     const [tags, setTags] = useState<string[]>([]);
     const [busy, setBusy] = useState(false);
 
-    const open = useCallback(
-        (r: StashResource, e: ReactMouseEvent) => {
-            e.preventDefault();
-            e.stopPropagation();
-            setMenu({ resource: r, x: e.clientX, y: e.clientY });
-        },
-        [],
-    );
+    const open = useCallback((r: StashResource, e: ReactMouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setMenu({ resource: r, x: e.clientX, y: e.clientY });
+    }, []);
 
     const close = () => setMenu(null);
 
@@ -128,9 +129,7 @@ function Item({
             type="button"
             role="menuitem"
             className={
-                danger
-                    ? 'nb-menu__item nb-menu__item--danger'
-                    : 'nb-menu__item'
+                danger ? 'nb-menu__item nb-menu__item--danger' : 'nb-menu__item'
             }
             onClick={onClick}
         >
@@ -229,7 +228,7 @@ function MenuPopup({
 
     const trashed = Boolean(r.deleted_at);
     const archived = Boolean(r.archived_at);
-    const article = r.type === 'article';
+    const readable = r.type !== 'note';
 
     return (
         <div
@@ -260,7 +259,7 @@ function MenuPopup({
                     >
                         Add tags…
                     </Item>
-                    {article && (
+                    {readable && (
                         <Item
                             icon={
                                 r.reading_status === 'read' ? (
@@ -282,24 +281,6 @@ function MenuPopup({
                                 : 'Mark as read'}
                         </Item>
                     )}
-                    <Item
-                        icon={
-                            r.read_later ? (
-                                <BookmarkMinus aria-hidden="true" />
-                            ) : (
-                                <BookmarkPlus aria-hidden="true" />
-                            )
-                        }
-                        onClick={act(() =>
-                            onRun(
-                                r.read_later
-                                    ? 'read_later_off'
-                                    : 'read_later_on',
-                            ),
-                        )}
-                    >
-                        {r.read_later ? 'Remove from read later' : 'Read later'}
-                    </Item>
                     <Item
                         icon={
                             archived ? (

@@ -5,7 +5,7 @@ export const SECTION_LABELS: Record<SectionKey, string> = {
     inbox: 'Inbox',
     bookmarks: 'Bookmarks',
     screenshots: 'Screenshots',
-    'read-later': 'Read later',
+    unread: 'Unread',
     archive: 'Archive',
     trash: 'Trash',
 };

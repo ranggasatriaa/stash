@@ -32,8 +32,8 @@ class TagsProjectsTest extends TestCase
         $project = Project::query()->forceCreate(['user_id' => $user->id, 'name' => 'Website Redesign']);
 
         $this->actingAs($user)->post('/resources', [
-            'url' => 'https://example.com/a', 'type' => 'article', 'tags' => ['UI/UX', 'Inspiration', 'Bahasa Indonesia', 'カフェ'],
-            'project_id' => $project->id, 'read_later' => true, 'reading_status' => 'read',
+            'url' => 'https://example.com/a', 'tags' => ['UI/UX', 'Inspiration', 'Bahasa Indonesia', 'カフェ'],
+            'project_id' => $project->id, 'reading_status' => 'read',
         ])->assertSessionHasNoErrors();
         $r = Resource::query()->firstOrFail();
 
@@ -43,7 +43,6 @@ class TagsProjectsTest extends TestCase
         $this->assertSame('New title', $r->title);
         $this->assertEqualsCanonicalizing(['UI/UX', 'Inspiration', 'Bahasa Indonesia', 'カフェ'], $r->tags->pluck('name')->all());
         $this->assertSame($project->id, $r->project_id);
-        $this->assertTrue($r->read_later);
         $this->assertSame('read', $r->reading_status->value);
         $this->assertNotNull($r->read_at);
         $this->assertSame(2, $r->version);

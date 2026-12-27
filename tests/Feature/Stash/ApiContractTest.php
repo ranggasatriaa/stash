@@ -84,6 +84,6 @@ class ApiContractTest extends TestCase
             ->assertJsonPath('error.request_id', 'req-12345678');
 
         $this->withHeaders($h)->postJson('/api/v1/resources', [])->assertStatus(422)->assertJsonPath('error.code', 'validation_failed')
-            ->assertJsonStructure(['error' => ['details' => ['fields' => ['url']]]]);
+            ->assertJsonStructure(['error' => ['details' => ['fields' => ['_error']]]]);
     }
 }

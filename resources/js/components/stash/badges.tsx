@@ -2,11 +2,11 @@ import {
     Archive,
     BookOpenCheck,
     CircleDot,
-    FileText,
     Film,
     Image,
     Link2,
     Loader2,
+    NotebookPen,
     Trash2,
     TriangleAlert,
 } from 'lucide-react';
@@ -22,8 +22,8 @@ export const TYPE_META: Record<
 > = {
     link: { label: 'Link', Icon: Link2 },
     image: { label: 'Image', Icon: Image },
-    article: { label: 'Article', Icon: FileText },
     video: { label: 'Video', Icon: Film },
+    note: { label: 'Note', Icon: NotebookPen },
 };
 
 export function TypeIcon({

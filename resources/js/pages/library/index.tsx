@@ -54,7 +54,7 @@ type Props = {
 const EMPTY: Record<SectionKey, { title: string; body: string }> = {
     all: {
         title: 'Your stash starts here',
-        body: 'Save links, images and articles to keep them in one place.',
+        body: 'Save links, notes, images and videos to keep them in one place.',
     },
     inbox: {
         title: 'Inbox zero',
@@ -62,15 +62,15 @@ const EMPTY: Record<SectionKey, { title: string; body: string }> = {
     },
     bookmarks: {
         title: 'No bookmarks yet',
-        body: 'Links and articles you save appear here.',
+        body: 'Links you save appear here.',
     },
     screenshots: {
         title: 'No screenshots yet',
         body: 'Upload a JPG, PNG or WebP image to start a visual library.',
     },
-    'read-later': {
-        title: 'Nothing to read later',
-        body: 'Mark an article “Read later” to queue it here.',
+    unread: {
+        title: 'All caught up',
+        body: 'Everything you save starts unread and shows up here until you mark it read.',
     },
     archive: {
         title: 'Nothing archived',
@@ -389,7 +389,7 @@ export default function LibraryIndex() {
     if (filters.reading)
         chips.push({
             key: 'reading',
-            label: `Articles: ${filters.reading}`,
+            label: `Reading: ${filters.reading}`,
             onRemove: () => removeChip('reading'),
         });
     if (filters.from)
@@ -418,7 +418,7 @@ export default function LibraryIndex() {
         e.preventDefault();
         setDragging(false);
         const files = Array.from(e.dataTransfer.files);
-        if (files.length) openSave('upload', files.slice(0, 1));
+        if (files.length) openSave(files.slice(0, 1));
     };
 
     return (
@@ -451,7 +451,7 @@ export default function LibraryIndex() {
                     <button
                         type="button"
                         className="nb-btn nb-btn--primary hidden lg:inline-flex"
-                        onClick={() => openSave('link')}
+                        onClick={() => openSave()}
                     >
                         <Plus aria-hidden="true" />
                         Save
@@ -657,13 +657,7 @@ export default function LibraryIndex() {
                                 <button
                                     type="button"
                                     className="nb-btn nb-btn--primary"
-                                    onClick={() =>
-                                        openSave(
-                                            section === 'screenshots'
-                                                ? 'upload'
-                                                : 'link',
-                                        )
-                                    }
+                                    onClick={() => openSave()}
                                 >
                                     <Plus aria-hidden="true" />
                                     {section === 'screenshots'

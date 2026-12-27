@@ -23,8 +23,7 @@ final class BulkActionService
     public const MAX_IDS = 500;
 
     public const OPERATIONS = [
-        'add_tags', 'remove_tags', 'set_project', 'mark_read', 'mark_unread', 'read_later_on',
-        'read_later_off', 'archive', 'unarchive', 'trash', 'restore', 'delete_permanently',
+        'add_tags', 'remove_tags', 'set_project', 'mark_read', 'mark_unread', 'archive', 'unarchive', 'trash', 'restore', 'delete_permanently',
     ];
 
     public function __construct(
@@ -56,7 +55,7 @@ final class BulkActionService
         return DB::transaction(function () use ($user, $operation, $ids, $params) {
             /** @var Collection<int, Resource> $rows */
             $rows = Resource::withTrashed()->where('user_id', $user->id)->whereIn('id', $ids)
-                ->orderBy('id')->lockForUpdate()->get(['id', 'type', 'reading_status', 'read_later', 'archived_at', 'deleted_at', 'project_id']);
+                ->orderBy('id')->lockForUpdate()->get(['id', 'type', 'reading_status', 'archived_at', 'deleted_at', 'project_id']);
 
             $skipped = [];
             foreach (array_diff($ids, $rows->pluck('id')->all()) as $missing) {
@@ -129,18 +128,10 @@ final class BulkActionService
             case 'mark_read':
             case 'mark_unread':
                 $target = $operation === 'mark_read' ? 'read' : 'unread';
-                $filter(fn (Resource $r) => ! $r->isArticle() ? 'not_article' : ($r->reading_status?->value === $target ? 'unchanged' : null));
+                $filter(fn (Resource $r) => ! $r->tracksReading() ? 'not_readable' : ($r->reading_status?->value === $target ? 'unchanged' : null));
                 $this->touch($eligible, ['reading_status' => $target, 'read_at' => $target === 'read' ? now() : null]);
 
                 return [$eligible, $skipped, ['operation' => $target === 'read' ? 'mark_unread' : 'mark_read', 'ids' => $eligible]];
-
-            case 'read_later_on':
-            case 'read_later_off':
-                $value = $operation === 'read_later_on';
-                $filter(fn (Resource $r) => ! $r->isArticle() ? 'not_article' : ($r->read_later === $value ? 'unchanged' : null));
-                $this->touch($eligible, ['read_later' => $value]);
-
-                return [$eligible, $skipped, ['operation' => $value ? 'read_later_off' : 'read_later_on', 'ids' => $eligible]];
 
             case 'add_tags':
                 $tagIds = $this->resolveTagIds($user, $params);

@@ -32,6 +32,8 @@ final class ResourceQuery
     {
         $query = Resource::query()
             ->select(array_map(fn ($c) => 'resources.'.$c, Resource::LIST_COLUMNS))
+            // Cards show the start of a note; never load whole notes into lists.
+            ->selectRaw("CASE WHEN resources.type = 'note' THEN left(resources.personal_notes, 400) END AS note_excerpt")
             ->where('resources.user_id', $user->id);
 
         $this->applySection($query, $f->section);
@@ -70,7 +72,7 @@ final class ResourceQuery
         }
 
         if ($f->reading) {
-            $query->where('resources.type', ResourceType::Article->value)->where('resources.reading_status', $f->reading);
+            $query->where('resources.reading_status', $f->reading);
         }
 
         [$from, $to] = $f->dateBounds($user->timezone ?: 'UTC');
@@ -105,9 +107,9 @@ final class ResourceQuery
             Section::All => $query->whereNull('resources.archived_at'),
             Section::Inbox => $query->whereNull('resources.archived_at')->whereNull('resources.project_id')
                 ->whereNotExists(fn (QueryBuilder $sub) => $sub->selectRaw('1')->from('resource_tag')->whereColumn('resource_tag.resource_id', 'resources.id')),
-            Section::Bookmarks => $query->whereNull('resources.archived_at')->whereIn('resources.type', ['link', 'article']),
+            Section::Bookmarks => $query->whereNull('resources.archived_at')->where('resources.type', 'link'),
             Section::Screenshots => $query->whereNull('resources.archived_at')->where('resources.type', 'image'),
-            Section::ReadLater => $query->whereNull('resources.archived_at')->where('resources.type', 'article')->where('resources.read_later', true),
+            Section::Unread => $query->whereNull('resources.archived_at')->where('resources.reading_status', 'unread'),
             Section::Archive => $query->whereNotNull('resources.archived_at'),
             Section::Trash => $query->onlyTrashed(),
         };

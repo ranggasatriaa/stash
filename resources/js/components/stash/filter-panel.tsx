@@ -20,9 +20,9 @@ export type FilterDraft = Pick<
 
 const TYPES: { key: ResourceType; label: string }[] = [
     { key: 'link', label: 'Link' },
-    { key: 'article', label: 'Article' },
     { key: 'image', label: 'Image' },
     { key: 'video', label: 'Video' },
+    { key: 'note', label: 'Note' },
 ];
 
 /**
@@ -76,10 +76,7 @@ export function FilterPanel({
             };
         });
 
-    const typeLocked =
-        section === 'screenshots' ||
-        section === 'bookmarks' ||
-        section === 'read-later';
+    const typeLocked = section === 'screenshots' || section === 'bookmarks';
     const visibleTags = tags
         .filter((t) => t.name.toLowerCase().includes(tagQuery.toLowerCase()))
         .slice(0, 60);
@@ -108,7 +105,9 @@ export function FilterPanel({
 
             <fieldset className="flex flex-col gap-1">
                 <legend className="nb-field__label mb-1">Reading status</legend>
-                <p className="nb-meta -mt-1 mb-1">Applies to articles only.</p>
+                <p className="nb-meta -mt-1 mb-1">
+                    Notes have no reading status.
+                </p>
                 {(
                     [
                         [null, 'Any'],

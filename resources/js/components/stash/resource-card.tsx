@@ -29,6 +29,14 @@ function isVideoUrl(url: string | null): boolean {
 export function ResourcePreview({ resource }: { resource: StashResource }) {
     const image = resource.thumbnail;
 
+    if (resource.type === 'note' && !image && resource.excerpt) {
+        return (
+            <div className="nb-card__fallback nb-card__note">
+                <p>{resource.excerpt}</p>
+            </div>
+        );
+    }
+
     return image ? (
         <img
             src={image.url}
@@ -187,11 +195,6 @@ export function ResourceCard({
                         </span>
                     )}
                     <ReadingBadge status={resource.reading_status} />
-                    {resource.read_later && (
-                        <span className="nb-badge nb-badge--warning">
-                            Read later
-                        </span>
-                    )}
                     <ProcessingBadge status={resource.processing.status} />
                     {resource.archived_at && !resource.deleted_at && (
                         <ArchivedBadge />

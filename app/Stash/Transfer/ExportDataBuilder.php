@@ -110,7 +110,6 @@ final class ExportDataBuilder
                 'url' => $r->original_url,
                 'project_id' => $r->project_id,
                 'tag_ids' => $tagMap[$r->id] ?? [],
-                'read_later' => $r->read_later,
                 'reading_status' => $r->reading_status?->value,
                 'read_at' => $r->read_at?->toIso8601ZuluString(),
                 'archived_at' => $r->archived_at?->toIso8601ZuluString(),

@@ -43,8 +43,8 @@ class TransferTest extends TestCase
         $this->fakeNetwork([], array_fill(0, 10, $this->html('<title>x</title>')));
 
         $article = $service->createFromUrl($this->user, [
-            'url' => 'https://example.com/post', 'type' => 'article', 'title' => 'Quotes: "Yes" & #hash [link]', 'tags' => ['UI/UX', 'Riset'],
-            'project_id' => $project->id, 'read_later' => true, 'reading_status' => 'read', 'personal_notes' => "## Notes\n\n- one\n- two",
+            'url' => 'https://example.com/post', 'title' => 'Quotes: "Yes" & #hash [link]', 'tags' => ['UI/UX', 'Riset'],
+            'project_id' => $project->id, 'reading_status' => 'read', 'personal_notes' => "## Notes\n\n- one\n- two",
         ])['resource'];
         $service->archive($this->user, $article);
         $image = $service->createFromUpload($this->user, $this->uploadedPng('board.png', 300, 200), ['tags' => ['UI/UX']])['resource'];
@@ -118,7 +118,6 @@ class TransferTest extends TestCase
         $this->assertSame('Quotes: "Yes" & #hash [link]', $article->title);
         $this->assertSame(['Riset', 'UI/UX'], $article->tags->pluck('name')->all());
         $this->assertSame('Website Redesign', $article->project->name);
-        $this->assertTrue($article->read_later);
         $this->assertSame('read', $article->reading_status->value);
         $this->assertNotNull($article->archived_at);
         $this->assertSame($fx['article']->created_at->toIso8601String(), $article->created_at->toIso8601String());

@@ -24,31 +24,27 @@ class LifecycleTest extends TestCase
         $this->setUpStash();
     }
 
-    public function test_mark_read_and_unread_and_read_later_rules(): void
+    public function test_mark_read_and_unread_rules(): void
     {
         Queue::fake();
         $user = $this->owner();
-        $article = $this->resource($user, ['type' => 'article', 'reading_status' => 'unread', 'read_later' => true]);
-
-        // Opening details never marks an article read.
-        $this->actingAs($user)->get("/library?resource={$article->id}")->assertOk();
-        $this->assertSame('unread', $article->fresh()->reading_status->value);
-
-        $this->actingAs($user)->patch("/resources/{$article->id}", ['reading_status' => 'read'])->assertSessionHasNoErrors();
-        $this->assertNotNull($article->fresh()->read_at);
-
-        // Removing from Read later keeps the reading status.
-        $this->actingAs($user)->patch("/resources/{$article->id}", ['read_later' => false]);
-        $this->assertFalse($article->fresh()->read_later);
-        $this->assertSame('read', $article->fresh()->reading_status->value);
-
-        $this->actingAs($user)->patch("/resources/{$article->id}", ['reading_status' => 'unread']);
-        $this->assertNull($article->fresh()->read_at);
-
-        // Non-articles cannot be read-later or have a reading status.
         $link = $this->resource($user);
-        $this->actingAs($user)->patch("/resources/{$link->id}", ['read_later' => true])->assertSessionHasErrors('read_later');
-        $this->actingAs($user)->patch("/resources/{$link->id}", ['reading_status' => 'read'])->assertSessionHasErrors('reading_status');
+
+        // Opening details never marks anything read.
+        $this->actingAs($user)->get("/library?resource={$link->id}")->assertOk();
+        $this->assertSame('unread', $link->fresh()->reading_status->value);
+
+        $this->actingAs($user)->patch("/resources/{$link->id}", ['reading_status' => 'read'])->assertSessionHasNoErrors();
+        $this->assertNotNull($link->fresh()->read_at);
+
+        $this->actingAs($user)->patch("/resources/{$link->id}", ['reading_status' => 'unread']);
+        $this->assertNull($link->fresh()->read_at);
+
+        // Notes have no read status; read later no longer exists.
+        $this->actingAs($user)->post('/resources', ['title' => 'A note']);
+        $note = Resource::where('type', 'note')->sole();
+        $this->assertNull($note->reading_status);
+        $this->actingAs($user)->patch("/resources/{$note->id}", ['reading_status' => 'read'])->assertSessionHasErrors('reading_status');
     }
 
     public function test_type_conversion_rules(): void
@@ -57,15 +53,8 @@ class LifecycleTest extends TestCase
         $user = $this->owner();
         $link = $this->resource($user);
 
-        $this->actingAs($user)->patch("/resources/{$link->id}", ['type' => 'article'])->assertSessionHasNoErrors();
-        $this->assertSame('unread', $link->fresh()->reading_status->value, 'converting to article initializes unread');
-
-        $this->actingAs($user)->patch("/resources/{$link->id}", ['reading_status' => 'read', 'read_later' => true]);
-        $this->actingAs($user)->patch("/resources/{$link->id}", ['type' => 'link']);
-        $fresh = $link->fresh();
-        $this->assertNull($fresh->reading_status);
-        $this->assertFalse($fresh->read_later);
-        $this->assertNull($fresh->read_at);
+        // The old article type is gone.
+        $this->actingAs($user)->patch("/resources/{$link->id}", ['type' => 'article'])->assertSessionHasErrors('type');
 
         // A link without an uploaded original cannot become an image.
         $this->actingAs($user)->patch("/resources/{$link->id}", ['type' => 'image'])->assertSessionHasErrors('type');

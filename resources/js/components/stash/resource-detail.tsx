@@ -7,10 +7,10 @@ import {
     CircleDot,
     Download,
     ExternalLink,
-    FileText,
     Film,
     Image as ImageIcon,
     Link2,
+    NotebookPen,
     RefreshCw,
     RotateCcw,
     Trash2,
@@ -25,7 +25,7 @@ import {
     TrashBadge,
     TypeBadge,
 } from '@/components/stash/badges';
-import { Markdown } from '@/components/stash/markdown';
+import { NoteEditor } from '@/components/stash/note-editor';
 import { ConfirmDialog, StashDialog } from '@/components/stash/overlay';
 import { ResourcePreview } from '@/components/stash/resource-card';
 import { SummaryPanel } from '@/components/stash/summary-panel';
@@ -72,7 +72,13 @@ export function ResourceDetailPanel({
             open={open && resource !== null}
             onOpenChange={(o) => !o && onClose()}
             size="xl"
-            title={resource ? <HeaderBadges resource={resource} /> : 'Resource details'}
+            title={
+                resource ? (
+                    <HeaderBadges resource={resource} />
+                ) : (
+                    'Resource details'
+                )
+            }
         >
             {resource && (
                 <DetailBody
@@ -111,9 +117,6 @@ function DetailBody({
     const [form, setForm] = useState<FormState>(() => snapshot(resource));
     const [base, setBase] = useState<FormState>(() => snapshot(resource));
     const [baseVersion, setBaseVersion] = useState(resource.version);
-    const [notesTab, setNotesTab] = useState<'write' | 'preview'>(
-        resource.personal_notes ? 'preview' : 'write',
-    );
     const [saving, setSaving] = useState(false);
     const [conflict, setConflict] = useState<string | null>(null);
     const [confirmDelete, setConfirmDelete] = useState(false);
@@ -197,7 +200,7 @@ function DetailBody({
             only: ['selected', 'resources', 'nav', 'flash', 'errors'],
         });
 
-    const isArticle = resource.type === 'article';
+    const readable = resource.type !== 'note';
     const trashed = Boolean(resource.deleted_at);
     const archived = Boolean(resource.archived_at);
     const pending =
@@ -207,37 +210,39 @@ function DetailBody({
 
     return (
         <div className="flex flex-col gap-5 pb-6">
-            <div className="overflow-hidden rounded-[16px] border-2 border-ink bg-yellow-soft">
-                {resource.type === 'video' && resource.original ? (
-                    <video
-                        src={resource.original.url}
-                        poster={resource.preview?.url}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        className="max-h-[420px] w-full bg-ink object-contain"
-                        aria-label={resource.title}
-                    />
-                ) : image ? (
-                    <a
-                        href={resource.original?.url ?? image.url}
-                        target="_blank"
-                        rel="noopener"
-                        className="block"
-                        aria-label="Open the full image in a new tab"
-                    >
-                        <img
-                            src={image.url}
-                            alt={resource.title}
-                            className="max-h-[360px] w-full object-contain"
+            {resource.type !== 'note' && (
+                <div className="overflow-hidden rounded-[16px] border-2 border-ink bg-yellow-soft">
+                    {resource.type === 'video' && resource.original ? (
+                        <video
+                            src={resource.original.url}
+                            poster={resource.preview?.url}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            className="max-h-[420px] w-full bg-ink object-contain"
+                            aria-label={resource.title}
                         />
-                    </a>
-                ) : (
-                    <div className="aspect-[16/9]">
-                        <ResourcePreview resource={resource} />
-                    </div>
-                )}
-            </div>
+                    ) : image ? (
+                        <a
+                            href={resource.original?.url ?? image.url}
+                            target="_blank"
+                            rel="noopener"
+                            className="block"
+                            aria-label="Open the full image in a new tab"
+                        >
+                            <img
+                                src={image.url}
+                                alt={resource.title}
+                                className="max-h-[360px] w-full object-contain"
+                            />
+                        </a>
+                    ) : (
+                        <div className="aspect-[16/9]">
+                            <ResourcePreview resource={resource} />
+                        </div>
+                    )}
+                </div>
+            )}
 
             <div className="flex flex-wrap gap-2">
                 {resource.url && (
@@ -265,46 +270,28 @@ function DetailBody({
                         Download ({formatBytes(resource.original.size_bytes)})
                     </a>
                 )}
-                {isArticle && !trashed && (
-                    <>
-                        <button
-                            type="button"
-                            className="nb-btn nb-btn--secondary nb-btn--sm"
-                            onClick={() =>
-                                quick('patch', `/resources/${resource.id}`, {
-                                    reading_status:
-                                        resource.reading_status === 'read'
-                                            ? 'unread'
-                                            : 'read',
-                                })
-                            }
-                        >
-                            {resource.reading_status === 'read' ? (
-                                <CircleDot aria-hidden="true" />
-                            ) : (
-                                <BookOpenCheck aria-hidden="true" />
-                            )}
-                            {resource.reading_status === 'read'
-                                ? 'Mark unread'
-                                : 'Mark read'}
-                        </button>
-                        <label className="nb-check !min-h-[36px] px-1">
-                            <input
-                                type="checkbox"
-                                role="switch"
-                                className="nb-switch"
-                                checked={resource.read_later}
-                                onChange={(e) =>
-                                    quick(
-                                        'patch',
-                                        `/resources/${resource.id}`,
-                                        { read_later: e.target.checked },
-                                    )
-                                }
-                            />
-                            Read later
-                        </label>
-                    </>
+                {readable && !trashed && (
+                    <button
+                        type="button"
+                        className="nb-btn nb-btn--secondary nb-btn--sm"
+                        onClick={() =>
+                            quick('patch', `/resources/${resource.id}`, {
+                                reading_status:
+                                    resource.reading_status === 'read'
+                                        ? 'unread'
+                                        : 'read',
+                            })
+                        }
+                    >
+                        {resource.reading_status === 'read' ? (
+                            <CircleDot aria-hidden="true" />
+                        ) : (
+                            <BookOpenCheck aria-hidden="true" />
+                        )}
+                        {resource.reading_status === 'read'
+                            ? 'Mark unread'
+                            : 'Mark read'}
+                    </button>
                 )}
             </div>
 
@@ -485,9 +472,9 @@ function DetailBody({
                         {(
                             [
                                 ['link', 'Link', Link2],
-                                ['article', 'Article', FileText],
                                 ['image', 'Image', ImageIcon],
                                 ['video', 'Video', Film],
+                                ['note', 'Note', NotebookPen],
                             ] as const
                         ).map(([key, label, Icon]) => (
                             <button
@@ -500,14 +487,21 @@ function DetailBody({
                                     (key === 'image' && !resource.original) ||
                                     (resource.type === 'video'
                                         ? key !== 'video'
-                                        : key === 'video')
+                                        : key === 'video') ||
+                                    (resource.type === 'note'
+                                        ? key !== 'note'
+                                        : key === 'note')
                                 }
                                 title={
-                                    key === 'video' || resource.type === 'video'
-                                        ? 'Uploaded videos keep the video type'
-                                        : key === 'image' && !resource.original
-                                          ? 'Only uploaded images can use the image type'
-                                          : undefined
+                                    key === 'note' || resource.type === 'note'
+                                        ? 'Notes keep the note type'
+                                        : key === 'video' ||
+                                            resource.type === 'video'
+                                          ? 'Uploaded videos keep the video type'
+                                          : key === 'image' &&
+                                              !resource.original
+                                            ? 'Only uploaded images can use the image type'
+                                            : undefined
                                 }
                                 onClick={() => set('type', key)}
                             >
@@ -519,18 +513,15 @@ function DetailBody({
                     {serverErrors.type && (
                         <p className="nb-field__error">{serverErrors.type}</p>
                     )}
-                    {form.type === 'article' && resource.type !== 'article' && (
-                        <p className="nb-field__hint">
-                            Becomes an unread article.
-                        </p>
-                    )}
                 </fieldset>
 
                 <div className="nb-field">
                     <label htmlFor="detail-url" className="nb-field__label">
                         {form.type === 'image'
                             ? 'Attribution URL (optional)'
-                            : 'Source URL'}
+                            : form.type === 'note'
+                              ? 'Source URL (optional)'
+                              : 'Source URL'}
                     </label>
                     <input
                         id="detail-url"
@@ -574,51 +565,15 @@ function DetailBody({
                 />
 
                 <div className="nb-field">
-                    <div className="flex items-center justify-between gap-2">
-                        <span className="nb-field__label" id="notes-label">
-                            Personal notes
-                        </span>
-                        <div
-                            className="nb-segmented"
-                            role="tablist"
-                            aria-label="Notes mode"
-                        >
-                            {(['write', 'preview'] as const).map((t) => (
-                                <button
-                                    key={t}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={notesTab === t}
-                                    className="nb-segmented__item !min-h-[30px]"
-                                    onClick={() => setNotesTab(t)}
-                                >
-                                    {t === 'write' ? 'Write' : 'Preview'}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-                    {notesTab === 'write' ? (
-                        <textarea
-                            aria-labelledby="notes-label"
-                            className="nb-textarea !min-h-[140px] font-[450]"
-                            placeholder="Markdown supported: **bold**, lists, links…"
-                            value={form.personal_notes}
-                            onChange={(e) =>
-                                set('personal_notes', e.target.value)
-                            }
-                        />
-                    ) : (
-                        <div
-                            className="min-h-[60px] rounded-[12px] border-2 border-dashed border-[#d9d0c2] bg-white p-3"
-                            aria-labelledby="notes-label"
-                        >
-                            {form.personal_notes.trim() ? (
-                                <Markdown>{form.personal_notes}</Markdown>
-                            ) : (
-                                <p className="nb-meta">No notes yet.</p>
-                            )}
-                        </div>
-                    )}
+                    <span className="nb-field__label" id="notes-label">
+                        {resource.type === 'note' ? 'Note' : 'Personal notes'}
+                    </span>
+                    <NoteEditor
+                        labelledBy="notes-label"
+                        value={form.personal_notes}
+                        onChange={(md) => set('personal_notes', md)}
+                        minHeight={resource.type === 'note' ? 280 : 140}
+                    />
                 </div>
 
                 <div
@@ -656,7 +611,7 @@ function DetailBody({
                 </div>
             </form>
 
-            {isArticle && !trashed && (
+            {resource.type === 'link' && !trashed && (
                 <SummaryPanel resource={resource} enabled={aiEnabled} />
             )}
 

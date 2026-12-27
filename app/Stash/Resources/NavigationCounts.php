@@ -19,9 +19,9 @@ final class NavigationCounts
                 count(*) FILTER (WHERE deleted_at IS NULL AND archived_at IS NULL) AS \"all\",
                 count(*) FILTER (WHERE deleted_at IS NULL AND archived_at IS NULL AND project_id IS NULL
                     AND NOT EXISTS (SELECT 1 FROM resource_tag rt WHERE rt.resource_id = resources.id)) AS inbox,
-                count(*) FILTER (WHERE deleted_at IS NULL AND archived_at IS NULL AND type IN ('link','article')) AS bookmarks,
+                count(*) FILTER (WHERE deleted_at IS NULL AND archived_at IS NULL AND type = 'link') AS bookmarks,
                 count(*) FILTER (WHERE deleted_at IS NULL AND archived_at IS NULL AND type = 'image') AS screenshots,
-                count(*) FILTER (WHERE deleted_at IS NULL AND archived_at IS NULL AND type = 'article' AND read_later = true) AS read_later,
+                count(*) FILTER (WHERE deleted_at IS NULL AND archived_at IS NULL AND reading_status = 'unread') AS unread,
                 count(*) FILTER (WHERE deleted_at IS NULL AND archived_at IS NOT NULL) AS archive,
                 count(*) FILTER (WHERE deleted_at IS NOT NULL) AS trash
              FROM resources WHERE user_id = ?",
@@ -33,7 +33,7 @@ final class NavigationCounts
             'inbox' => (int) $row->inbox,
             'bookmarks' => (int) $row->bookmarks,
             'screenshots' => (int) $row->screenshots,
-            'read-later' => (int) $row->read_later,
+            'unread' => (int) $row->unread,
             'archive' => (int) $row->archive,
             'trash' => (int) $row->trash,
         ];

@@ -57,7 +57,7 @@ function Shell({ children }: { children: ReactNode }) {
             );
             if (image) {
                 e.preventDefault();
-                openSave('upload', [image]);
+                openSave([image]);
 
                 return;
             }
@@ -67,21 +67,23 @@ function Shell({ children }: { children: ReactNode }) {
             e.preventDefault();
 
             if (/^https?:\/\/\S+$/i.test(text)) {
-                openSave('link', [], { url: text });
+                openSave([], { url: text });
 
                 return;
             }
 
-            const words = text.split(/\s+/);
+            // Pasted text becomes a note: the first line is the title.
             const firstLine = text.split(/\r?\n/)[0].trim();
-            openSave('link', [], {
+            openSave([], {
                 title:
                     firstLine.length > 100
                         ? `${firstLine.slice(0, 99).trimEnd()}…`
                         : firstLine,
-                description:
-                    words.slice(0, 10).join(' ') +
-                    (words.length > 10 ? '…' : ''),
+                // The rest goes in the body; keep everything if the title was cut short.
+                notes:
+                    firstLine.length > 100
+                        ? text
+                        : text.slice(firstLine.length).trim(),
             });
         };
         document.addEventListener('paste', onPaste);
@@ -102,11 +104,11 @@ function Shell({ children }: { children: ReactNode }) {
         { href: '/library', label: 'All saved', Icon: Layers },
         { href: '/library/bookmarks', label: 'Bookmarks', Icon: Bookmark },
         { href: '/library/screenshots', label: 'Screenshots', Icon: Images },
-        { href: '/library/read-later', label: 'Read later', Icon: BookOpen },
+        { href: '/library/unread', label: 'Unread', Icon: BookOpen },
     ];
 
     return (
-        <div className="min-h-dvh lg:grid lg:grid-cols-[var(--st-sidebar-w)_minmax(0,1fr)]">
+        <div className="min-h-dvh lg:grid lg:grid-cols-[var(--nb-sidebar-w)_minmax(0,1fr)]">
             <a
                 href="#main"
                 className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[12px] focus:border-2 focus:border-ink focus:bg-orange focus:px-4 focus:py-3 focus:font-extrabold"
@@ -143,7 +145,7 @@ function Shell({ children }: { children: ReactNode }) {
                     <button
                         type="button"
                         className="nb-btn nb-btn--primary nb-btn--sm"
-                        onClick={() => openSave('link')}
+                        onClick={() => openSave()}
                     >
                         <Plus />
                         Save

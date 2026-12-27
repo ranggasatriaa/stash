@@ -12,8 +12,8 @@ class BulkController extends Controller
 {
     private const LABELS = [
         'add_tags' => 'Tags added', 'remove_tags' => 'Tags removed', 'set_project' => 'Project updated',
-        'mark_read' => 'Marked read', 'mark_unread' => 'Marked unread', 'read_later_on' => 'Added to Read later',
-        'read_later_off' => 'Removed from Read later', 'archive' => 'Archived', 'unarchive' => 'Restored from Archive',
+        'mark_read' => 'Marked read', 'mark_unread' => 'Marked unread',
+        'archive' => 'Archived', 'unarchive' => 'Restored from Archive',
         'trash' => 'Moved to Trash', 'restore' => 'Restored from Trash', 'delete_permanently' => 'Deleted permanently',
     ];
 

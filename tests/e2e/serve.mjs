@@ -32,7 +32,7 @@ const env = {
     APP_DEBUG: 'true',
     APP_URL: `http://127.0.0.1:${port}`,
     DB_DATABASE: process.env.E2E_DB_DATABASE ?? 'stash_e2e',
-    QUEUE_CONNECTION: 'redis',
+    QUEUE_CONNECTION: process.env.E2E_QUEUE_CONNECTION ?? 'redis',
     REDIS_PREFIX: 'stash-e2e-',
     CACHE_STORE: 'file',
     SESSION_DRIVER: 'file',
@@ -72,15 +72,15 @@ artisan(
     '--timezone=Asia/Jakarta',
 );
 
-artisan('queue:clear', 'redis', '--queue=default', '--force');
-artisan('queue:clear', 'redis', '--queue=ai', '--force');
+artisan('queue:clear', env.QUEUE_CONNECTION, '--queue=default', '--force');
+artisan('queue:clear', env.QUEUE_CONNECTION, '--queue=ai', '--force');
 
 const worker = spawn(
     'php',
     [
         'artisan',
         'queue:work',
-        'redis',
+        env.QUEUE_CONNECTION,
         '--queue=default,ai',
         '--sleep=1',
         '--tries=3',

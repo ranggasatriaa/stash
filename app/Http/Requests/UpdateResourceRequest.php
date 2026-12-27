@@ -17,7 +17,7 @@ class UpdateResourceRequest extends FormRequest
     {
         return [
             'version' => ['nullable', 'integer', 'min:1'],
-            'type' => ['sometimes', 'string', 'in:link,article,image'],
+            'type' => ['sometimes', 'string', 'in:link,image,video,note'],
             'url' => ['sometimes', 'nullable', 'string', 'max:4096'],
             'title' => ['sometimes', 'string', 'max:500'],
             'description' => ['sometimes', 'nullable', 'string', 'max:5000'],
@@ -25,7 +25,6 @@ class UpdateResourceRequest extends FormRequest
             'tags' => ['sometimes', 'nullable', 'array', 'max:50'],
             'tags.*' => ['string', 'max:64'],
             'project_id' => ['sometimes', 'nullable', 'string', 'size:26'],
-            'read_later' => ['sometimes', 'boolean'],
             'reading_status' => ['sometimes', 'nullable', 'string', 'in:unread,read'],
         ];
     }

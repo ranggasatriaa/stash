@@ -5,6 +5,7 @@ namespace App\Stash\Ai;
 use App\Models\User;
 use App\Stash\Activity\ActivityLogger;
 use App\Stash\Enums\AiRunStatus;
+use App\Stash\Enums\ResourceType;
 use App\Stash\Exceptions\StashException;
 use App\Stash\Fetch\FetchFailedException;
 use App\Stash\Fetch\SafeFetcher;
@@ -68,7 +69,7 @@ final class SummaryService
     public function preview(User $user, Resource $resource, string $source, ?string $pasted = null): array
     {
         $this->assertAvailable();
-        $this->assertArticle($resource);
+        $this->assertSummarizable($resource);
 
         [$text, $truncated, $limitation] = $this->buildInput($resource, $source, $pasted);
         $max = (int) config('stash.ai.max_output_tokens', 800);
@@ -92,7 +93,7 @@ final class SummaryService
     public function start(User $user, Resource $resource, array $input, ?string $idempotencyKey = null): AiRun
     {
         $this->assertAvailable();
-        $this->assertArticle($resource);
+        $this->assertSummarizable($resource);
 
         $source = (string) $input['source'];
         if (! in_array($source, self::SOURCES, true)) {
@@ -286,10 +287,10 @@ final class SummaryService
         return [$text, false];
     }
 
-    private function assertArticle(Resource $resource): void
+    private function assertSummarizable(Resource $resource): void
     {
-        if (! $resource->isArticle()) {
-            throw new StashException('not_article', 'Summaries are available for articles only.', 422);
+        if ($resource->type !== ResourceType::Link) {
+            throw new StashException('not_link', 'Summaries are available for links only.', 422);
         }
         if ($resource->trashed()) {
             throw new StashException('in_trash', 'Restore this resource before summarizing it.', 409);

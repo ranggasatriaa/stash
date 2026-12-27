@@ -132,7 +132,7 @@ paths:
                                       inbox,
                                       bookmarks,
                                       screenshots,
-                                      read-later,
+                                      unread,
                                       archive,
                                       trash,
                                   ],
@@ -183,7 +183,7 @@ paths:
                       name: reading,
                       in: query,
                       schema: { type: string, enum: [unread, read] },
-                      description: Matches articles only.,
+                      description: Notes have no reading status.,
                   }
                 - {
                       name: from,
@@ -269,13 +269,17 @@ paths:
                         schema:
                             { $ref: '#/components/schemas/CreateUrlResource' }
                         examples:
-                            article:
+                            link:
                                 value:
                                     {
                                         url: 'https://example.com/post',
-                                        type: article,
                                         tags: [Research],
-                                        read_later: true,
+                                    }
+                            note:
+                                value:
+                                    {
+                                        title: Meeting,
+                                        personal_notes: '## Agenda',
                                     }
                     multipart/form-data:
                         schema:
@@ -1396,7 +1400,7 @@ components:
                         message: { type: string }
                         request_id: { type: string }
                         details: { type: object }
-        ResourceType: { type: string, enum: [link, image, article] }
+        ResourceType: { type: string, enum: [link, image, video, note] }
         File:
             type: object
             nullable: true
@@ -1445,7 +1449,6 @@ components:
                                     },
                             },
                     }
-                read_later: { type: boolean }
                 reading_status:
                     { type: string, nullable: true, enum: [unread, read, null] }
                 read_at: { type: string, format: date-time, nullable: true }
@@ -1501,10 +1504,10 @@ components:
                           }
         CreateUrlResource:
             type: object
-            required: [url]
+            description: 'Every field is optional but at least one must be filled. A URL saves a link; no URL saves a note.'
             properties:
                 url: { type: string, format: uri }
-                type: { type: string, enum: [link, article], default: link }
+                type: { type: string, enum: [link, note], description: 'Defaults to link with a URL, note without.' }
                 title:
                     {
                         type: string,
@@ -1515,7 +1518,6 @@ components:
                 personal_notes: { type: string }
                 tags: { type: array, items: { type: string }, maxItems: 50 }
                 project_id: { type: string, nullable: true }
-                read_later: { type: boolean, description: Articles only }
                 reading_status:
                     {
                         type: string,
@@ -1557,7 +1559,6 @@ components:
                         description: Full replacement by tag name,
                     }
                 project_id: { type: string, nullable: true }
-                read_later: { type: boolean }
                 reading_status: { type: string, enum: [unread, read] }
         OptionalVersion:
             { type: object, properties: { version: { type: integer } } }
@@ -1575,8 +1576,6 @@ components:
                                 set_project,
                                 mark_read,
                                 mark_unread,
-                                read_later_on,
-                                read_later_off,
                                 archive,
                                 unarchive,
                                 trash,
@@ -1624,7 +1623,7 @@ components:
                                                 examples:
                                                     [
                                                         not_found,
-                                                        not_article,
+                                                        not_readable,
                                                         unchanged,
                                                         in_trash,
                                                         not_in_trash,

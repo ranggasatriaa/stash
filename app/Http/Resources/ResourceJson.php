@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Stash\Enums\FileRole;
+use App\Stash\Enums\ResourceType;
 use App\Stash\Models\Resource;
 use App\Stash\Models\ResourceFile;
 use Illuminate\Http\Request;
@@ -47,7 +48,6 @@ class ResourceJson extends JsonResource
             'tags' => $r->relationLoaded('tags')
                 ? $r->tags->map(fn ($t) => ['id' => $t->id, 'name' => $t->name, 'color' => $t->color])->values()->all()
                 : [],
-            'read_later' => $r->read_later,
             'reading_status' => $r->reading_status?->value,
             'read_at' => $r->read_at?->toIso8601ZuluString(),
             'processing' => [
@@ -60,6 +60,7 @@ class ResourceJson extends JsonResource
             'updated_at' => $r->updated_at->toIso8601ZuluString(),
             'version' => $r->version,
             'thumbnail' => $this->file($r->cardImage(), $api),
+            'excerpt' => $r->type === ResourceType::Note ? self::plainExcerpt($r->getAttribute('note_excerpt') ?? $r->personal_notes) : null,
         ];
 
         if ($this->detail) {
@@ -117,5 +118,18 @@ class ResourceJson extends JsonResource
         }
 
         return $out;
+    }
+
+    /** First words of a Markdown note as plain text, for cards. */
+    public static function plainExcerpt(?string $markdown): ?string
+    {
+        if ($markdown === null) {
+            return null;
+        }
+        $text = preg_replace('/\[([^\]]*)\]\([^)]*\)/', '$1', $markdown) ?? '';
+        $text = preg_replace('/^\s*(#{1,6}\s+|>\s?|[-*+]\s+(\[[ xX]\]\s+)?|\d+\.\s+|`{3}.*$|\|)/m', '', $text) ?? '';
+        $text = trim(preg_replace('/\s+/', ' ', str_replace(['**', '__', '~~', '`', '|'], ['', '', '', '', ' '], $text)) ?? '');
+
+        return $text === '' ? null : mb_strimwidth($text, 0, 200, '…');
     }
 }

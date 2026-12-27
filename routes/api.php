@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\ResourceController;
 use App\Http\Controllers\Api\V1\TagController;
 use App\Http\Controllers\Web\FileController;
+use App\Http\Controllers\Api\TelegramWebhookController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -68,3 +69,6 @@ Route::prefix('v1')->name('api.v1.')->middleware(['auth:sanctum', 'throttle:api'
         Route::delete('imports/{import}', [ImportController::class, 'destroy'])->name('imports.destroy');
     });
 });
+
+// Telegram calls this; auth is the secret-token header + allowed chat id, not Sanctum.
+Route::post('telegram/webhook', TelegramWebhookController::class)->middleware('throttle:60,1')->name('telegram.webhook');

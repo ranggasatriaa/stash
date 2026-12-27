@@ -58,11 +58,11 @@ export function useNavItems() {
             count: counts.screenshots,
         },
         {
-            key: 'read-later',
-            label: 'Read later',
-            href: '/library/read-later',
+            key: 'unread',
+            label: 'Unread',
+            href: '/library/unread',
             Icon: BookOpen,
-            count: counts['read-later'],
+            count: counts.unread,
         },
         {
             key: 'projects',

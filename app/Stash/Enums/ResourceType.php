@@ -6,12 +6,13 @@ enum ResourceType: string
 {
     case Link = 'link';
     case Image = 'image';
-    case Article = 'article';
     case Video = 'video';
+    case Note = 'note';
 
+    /** A link is its URL; uploads and notes only carry an optional source URL. */
     public function requiresUrl(): bool
     {
-        return ! $this->isUpload();
+        return $this === self::Link;
     }
 
     /** Resources whose content is an uploaded file rather than a source URL. */

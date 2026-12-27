@@ -27,9 +27,9 @@ class BulkIdempotencyTest extends TestCase
     {
         $user = $this->owner();
         $other = $this->owner();
-        $link = $this->resource($user, ['title' => 'Link']);
-        $article = $this->resource($user, ['type' => 'article', 'reading_status' => 'unread']);
-        $foreign = $this->resource($other, ['type' => 'article', 'reading_status' => 'unread']);
+        $link = $this->resource($user, ['title' => 'Note', 'type' => 'note', 'original_url' => null, 'normalized_url' => null, 'normalized_url_hash' => null, 'reading_status' => null]);
+        $article = $this->resource($user, ['reading_status' => 'unread']);
+        $foreign = $this->resource($other, ['reading_status' => 'unread']);
 
         $token = $this->apiToken($user, ['resources:write']);
         $response = $this->withHeaders($this->bearer($token))->postJson('/api/v1/resources/bulk', [
@@ -38,7 +38,7 @@ class BulkIdempotencyTest extends TestCase
 
         $response->assertJsonPath('data.changed', [$article->id]);
         $skipped = collect($response->json('data.skipped'))->pluck('reason', 'id');
-        $this->assertSame('not_article', $skipped[$link->id]);
+        $this->assertSame('not_readable', $skipped[$link->id], 'notes have no read status');
         $this->assertSame('not_found', $skipped[$foreign->id], 'foreign ids are indistinguishable from missing ones');
         $this->assertSame('unread', $foreign->fresh()->reading_status->value);
         $this->assertSame(2, $article->fresh()->version);

@@ -334,7 +334,9 @@ final class ImportService
         if (! ResourceFilters::isId($id)) {
             $fail('invalid id.');
         }
-        $type = ResourceType::tryFrom((string) ($raw['type'] ?? ''));
+        // Older exports have 'article'; articles are links now.
+        $rawType = ($raw['type'] ?? '') === 'article' ? 'link' : (string) ($raw['type'] ?? '');
+        $type = ResourceType::tryFrom($rawType);
         if (! $type || $type === ResourceType::Video) {
             $fail('invalid type.');
         }
@@ -384,8 +386,8 @@ final class ImportService
             }
         };
 
-        $isArticle = $type === ResourceType::Article;
-        $reading = $isArticle ? (in_array($raw['reading_status'] ?? null, ['unread', 'read'], true) ? $raw['reading_status'] : 'unread') : null;
+        $readable = $type !== ResourceType::Note;
+        $reading = $readable ? (in_array($raw['reading_status'] ?? null, ['unread', 'read'], true) ? $raw['reading_status'] : 'unread') : null;
         $readAt = $reading === 'read' ? ($date($raw['read_at'] ?? null) ?? $date($raw['updated_at'] ?? null) ?? CarbonImmutable::now()) : null;
 
         return [
@@ -397,7 +399,6 @@ final class ImportService
             'url' => $url,
             'project_id' => is_string($raw['project_id'] ?? null) ? strtolower($raw['project_id']) : null,
             'tag_ids' => array_values(array_filter((array) ($raw['tag_ids'] ?? []), 'is_string')),
-            'read_later' => $isArticle && (bool) ($raw['read_later'] ?? false),
             'reading_status' => $reading,
             'read_at' => $readAt,
             'archived_at' => $date($raw['archived_at'] ?? null),
@@ -539,13 +540,12 @@ final class ImportService
                     $n = UrlNormalizer::normalize($item['url']);
                     $r->original_url = $item['url'];
                     $r->source_host = $n['host'];
-                    if ($item['type'] !== 'image') {
+                    if (ResourceType::from($item['type'])->requiresUrl()) {
                         $r->normalized_url = $n['normalized'];
                         $r->normalized_url_hash = $n['hash'];
                     }
                 }
                 $r->project_id = $item['project_id'] ? ($projectMap[$item['project_id']] ?? null) : null;
-                $r->read_later = $item['read_later'];
                 $r->reading_status = $item['reading_status'];
                 $r->read_at = $item['read_at'];
                 $r->archived_at = $item['archived_at'];

@@ -18,7 +18,7 @@ Route::middleware(['auth'])->group(function () {
     // Library views (overlapping sections over one resource table).
     Route::get('library', [LibraryController::class, 'index'])->name('library');
     Route::get('library/{section}', [LibraryController::class, 'section'])
-        ->whereIn('section', ['inbox', 'bookmarks', 'screenshots', 'read-later', 'archive', 'trash'])
+        ->whereIn('section', ['inbox', 'bookmarks', 'screenshots', 'unread', 'archive', 'trash'])
         ->name('library.section');
     Route::get('projects/{project}', [LibraryController::class, 'project'])->name('library.project');
     Route::get('tags/{tag}', [LibraryController::class, 'tag'])->name('library.tag');

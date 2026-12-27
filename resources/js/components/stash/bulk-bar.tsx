@@ -151,7 +151,7 @@ export function BulkBar({
                                 className="nb-btn nb-btn--secondary nb-btn--sm"
                                 onClick={() => run('mark_read')}
                                 disabled={busy}
-                                title="Applies to articles"
+                                title="Notes are skipped"
                             >
                                 <BookOpenCheck aria-hidden="true" />
                                 <span className="hidden md:inline">
@@ -163,7 +163,7 @@ export function BulkBar({
                                 className="nb-btn nb-btn--secondary nb-btn--sm"
                                 onClick={() => run('mark_unread')}
                                 disabled={busy}
-                                title="Applies to articles"
+                                title="Notes are skipped"
                             >
                                 <CircleDot aria-hidden="true" />
                                 <span className="hidden md:inline">

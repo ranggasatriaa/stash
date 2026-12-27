@@ -38,7 +38,6 @@ final class ObsidianWriter
                 'stash_tags' => $tagNames,
                 'project' => $project ? '[[Projects/'.$project['id'].'|'.self::wikiAlias($project['name']).']]' : null,
                 'project_id' => $r['project_id'],
-                'read_later' => (bool) $r['read_later'],
                 'reading_status' => $r['reading_status'],
                 'read_at' => $r['read_at'],
                 'archived' => $r['archived_at'] !== null,

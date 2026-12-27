@@ -12,7 +12,7 @@ enum Section: string
     case Inbox = 'inbox';
     case Bookmarks = 'bookmarks';
     case Screenshots = 'screenshots';
-    case ReadLater = 'read-later';
+    case Unread = 'unread';
     case Archive = 'archive';
     case Trash = 'trash';
 
@@ -23,7 +23,7 @@ enum Section: string
             self::Inbox => 'Inbox',
             self::Bookmarks => 'Bookmarks',
             self::Screenshots => 'Screenshots',
-            self::ReadLater => 'Read later',
+            self::Unread => 'Unread',
             self::Archive => 'Archive',
             self::Trash => 'Trash',
         };

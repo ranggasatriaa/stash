@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
 
 /**
  * Realistic development fixtures: every type, overlapping tags, projects,
- * unread/read articles, read-later, archive and Trash. Never runs in
+ * unread/read links, archive and Trash. Never runs in
  * production unless explicitly forced by the demo command.
  */
 class DemoLibrarySeeder
@@ -47,17 +47,17 @@ class DemoLibrarySeeder
 
         $items = [
             ['link', 'Checkout flow reference', 'https://flow.design/checkout-flow', 'Step-by-step checkout patterns with edge cases.', ['UI/UX', 'Inspiration'], 'Website Redesign', null, 2],
-            ['article', 'Designing calm interfaces', 'https://example.com/articles/calm-interfaces', 'Why quiet UI earns attention.', ['UI/UX', 'Productivity'], 'Website Redesign', ['unread', true], 3],
-            ['article', 'Focus habits for deep work', 'https://example.org/blog/focus-habits?utm_source=newsletter', 'Rituals that protect long focus blocks.', ['Productivity'], null, ['read', false], 5],
+            ['link', 'Designing calm interfaces', 'https://example.com/articles/calm-interfaces', 'Why quiet UI earns attention.', ['UI/UX', 'Productivity'], 'Website Redesign', 'unread', 3],
+            ['link', 'Focus habits for deep work', 'https://example.org/blog/focus-habits?utm_source=newsletter', 'Rituals that protect long focus blocks.', ['Productivity'], null, 'read', 5],
             ['link', 'Brand assets kit', 'https://example.net/brand/assets', 'Logo, color and type tokens.', ['Branding', 'Design'], 'Website Redesign', null, 6],
-            ['article', 'Metode penelitian kualitatif', 'https://example.id/riset/kualitatif', 'Panduan singkat wawancara dan observasi.', ['Riset', 'Bahasa Indonesia'], 'Thesis Research', ['unread', true], 8],
+            ['link', 'Metode penelitian kualitatif', 'https://example.id/riset/kualitatif', 'Panduan singkat wawancara dan observasi.', ['Riset', 'Bahasa Indonesia'], 'Thesis Research', 'unread', 8],
             ['link', 'Desk lamp comparison', 'https://example.com/reviews/desk-lamps', 'Color temperature and glare notes.', ['Home'], 'Home Office', null, 9],
-            ['article', 'Typography on the web', 'https://example.com/typography-web', 'Line length, rhythm and contrast.', ['Design', 'UI/UX'], null, ['unread', false], 12],
+            ['link', 'Typography on the web', 'https://example.com/typography-web', 'Line length, rhythm and contrast.', ['Design', 'UI/UX'], null, 'unread', 12],
             ['link', 'Café playlist ☕', 'https://example.com/music/cafe', 'Background music for writing.', ['Musik', 'Productivity'], null, null, 14],
-            ['article', 'Old research notes', 'https://example.org/notes/archive', 'Superseded literature review.', ['Riset'], 'Thesis Research', ['read', false], 40, 'archived'],
+            ['link', 'Old research notes', 'https://example.org/notes/archive', 'Superseded literature review.', ['Riset'], 'Thesis Research', 'read', 40, 'archived'],
             ['link', 'Deprecated design system', 'https://example.com/legacy-ds', 'Kept for reference.', ['Design'], null, null, 60, 'archived'],
             ['link', 'Broken link to remove', 'https://example.com/broken', 'Moved to trash.', ['Inspiration'], null, null, 20, 'trashed'],
-            ['article', 'Inbox: untagged article', 'https://example.com/untagged', null, [], null, ['unread', false], 1],
+            ['link', 'Inbox: untagged link', 'https://example.com/untagged', null, [], null, 'unread', 1],
         ];
 
         $count = 0;
@@ -76,14 +76,11 @@ class DemoLibrarySeeder
             $r->normalized_url_hash = $n['hash'];
             $r->source_host = $n['host'];
             $r->project_id = $projects[$project ?? ''] ?? null;
-            if ($type === 'article') {
-                $r->reading_status = ReadingStatus::from($reading[0]);
-                $r->read_at = $reading[0] === 'read' ? now()->subDays($daysAgo - 1) : null;
-                $r->read_later = $reading[1];
-            }
+            $r->reading_status = ReadingStatus::from($reading ?? 'unread');
+            $r->read_at = $reading === 'read' ? now()->subDays($daysAgo - 1) : null;
             $r->metadata_status = MetadataStatus::Ready;
             $r->metadata = ['site_name' => Str::of($n['host'])->replace('www.', '')->toString()];
-            $r->personal_notes = $type === 'article' ? "## Why I saved this\n\n- Useful for the **{$title}** topic\n- Revisit next week" : null;
+            $r->personal_notes = $reading !== null ? "## Why I saved this\n\n- Useful for the **{$title}** topic\n- Revisit next week" : null;
             $r->archived_at = $state === 'archived' ? now()->subDays(3) : null;
             $r->created_at = now()->subDays($daysAgo)->subMinutes($count);
             $r->updated_at = $r->created_at;
@@ -132,6 +129,7 @@ class DemoLibrarySeeder
         $r->type = ResourceType::Image;
         $r->title = $title;
         $r->project_id = $projectId;
+        $r->reading_status = ReadingStatus::Unread;
         $r->metadata_status = MetadataStatus::Ready;
         $r->created_at = now()->subDays($daysAgo);
         $r->updated_at = $r->created_at;

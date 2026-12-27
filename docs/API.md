@@ -46,7 +46,7 @@ Save an article (idempotent):
 curl -X POST $STASH/resources \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
-  -d '{"url":"https://example.com/post","type":"article","tags":["Research"],"read_later":true}'
+  -d '{"url":"https://example.com/post","tags":["Research"]}'
 # 201 {"data":{"id":"01j…","processing":{"status":"queued"},"version":1,…},"meta":{"duplicates":[]}}
 ```
 

@@ -34,17 +34,13 @@ class ResourceFactory extends Factory
             'metadata_status' => MetadataStatus::Ready,
             'metadata' => [],
             'manual_fields' => [],
+            'reading_status' => ReadingStatus::Unread,
         ];
     }
 
-    public function article(string $status = 'unread', bool $readLater = false): static
+    public function read(): static
     {
-        return $this->state(fn () => [
-            'type' => ResourceType::Article,
-            'reading_status' => ReadingStatus::from($status),
-            'read_at' => $status === 'read' ? now() : null,
-            'read_later' => $readLater,
-        ]);
+        return $this->state(fn () => ['reading_status' => ReadingStatus::Read, 'read_at' => now()]);
     }
 
     public function forUrl(string $url): static

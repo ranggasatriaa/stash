@@ -33,7 +33,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $normalized_url_hash
  * @property string|null $source_host
  * @property string|null $project_id
- * @property bool $read_later
  * @property ReadingStatus|null $reading_status
  * @property CarbonImmutable|null $read_at
  * @property MetadataStatus $metadata_status
@@ -55,7 +54,7 @@ class Resource extends Model
     /** Columns read for listings (excludes the large generated search columns). */
     public const LIST_COLUMNS = [
         'id', 'user_id', 'type', 'title', 'description', 'original_url', 'source_host',
-        'project_id', 'read_later', 'reading_status', 'read_at', 'metadata_status',
+        'project_id', 'reading_status', 'read_at', 'metadata_status',
         'metadata_error', 'metadata', 'manual_fields', 'tag_names', 'archived_at',
         'deleted_at', 'version', 'created_at', 'updated_at', 'normalized_url_hash',
     ];
@@ -67,7 +66,7 @@ class Resource extends Model
 
     protected $fillable = [
         'type', 'title', 'description', 'personal_notes', 'original_url', 'normalized_url',
-        'normalized_url_hash', 'source_host', 'project_id', 'read_later', 'reading_status',
+        'normalized_url_hash', 'source_host', 'project_id', 'reading_status',
         'read_at', 'metadata_status', 'metadata_error', 'metadata', 'manual_fields',
         'tag_names', 'archived_at',
     ];
@@ -78,7 +77,6 @@ class Resource extends Model
         'metadata' => '{}',
         'manual_fields' => '[]',
         'tag_names' => '',
-        'read_later' => false,
         'metadata_status' => 'none',
         'version' => 1,
     ];
@@ -96,7 +94,6 @@ class Resource extends Model
             'metadata_status' => MetadataStatus::class,
             'metadata' => 'array',
             'manual_fields' => 'array',
-            'read_later' => 'boolean',
             'read_at' => 'datetime',
             'archived_at' => 'datetime',
             'version' => 'integer',
@@ -153,9 +150,10 @@ class Resource extends Model
         return null;
     }
 
-    public function isArticle(): bool
+    /** Everything except notes has a read/unread status. */
+    public function tracksReading(): bool
     {
-        return $this->type === ResourceType::Article;
+        return $this->type !== ResourceType::Note;
     }
 
     public function isManual(string $field): bool

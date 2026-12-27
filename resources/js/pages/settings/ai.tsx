@@ -39,7 +39,7 @@ export default function AiSettings({ status, budget, limits, runs }: Props) {
                     <div>
                         <h2 className="nb-h3">AI summaries (optional)</h2>
                         <p className="mt-1 text-sm text-muted-text">
-                            Manually triggered article summaries via DeepSeek.
+                            Manually triggered link summaries via DeepSeek.
                             Stash works fully without AI. Keys live only in
                             server environment variables, never in the browser.
                         </p>

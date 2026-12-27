@@ -63,47 +63,128 @@
 }
 
 :root {
-    --background: var(--st-ivory);
-    --foreground: var(--st-ink);
-    --card: var(--st-white);
-    --card-foreground: var(--st-ink);
-    --popover: var(--st-white);
-    --popover-foreground: var(--st-ink);
-    --primary: var(--st-orange);
-    --primary-foreground: var(--st-ink);
-    --secondary: var(--st-white);
-    --secondary-foreground: var(--st-ink);
+    --background: var(--nb-ivory);
+    --foreground: var(--nb-ink);
+    --card: var(--nb-white);
+    --card-foreground: var(--nb-ink);
+    --popover: var(--nb-white);
+    --popover-foreground: var(--nb-ink);
+    --primary: var(--nb-orange);
+    --primary-foreground: var(--nb-ink);
+    --secondary: var(--nb-white);
+    --secondary-foreground: var(--nb-ink);
     --muted: #f3ede3;
-    --muted-foreground: var(--st-muted);
-    --accent: var(--st-yellow);
-    --accent-foreground: var(--st-ink);
-    --destructive: var(--st-danger);
-    --destructive-foreground: var(--st-danger);
-    --border: var(--st-ink);
-    --input: var(--st-ink);
-    --ring: var(--st-focus);
+    --muted-foreground: var(--nb-muted);
+    --accent: var(--nb-yellow);
+    --accent-foreground: var(--nb-ink);
+    --destructive: var(--nb-danger);
+    --destructive-foreground: var(--nb-danger);
+    --border: var(--nb-ink);
+    --input: var(--nb-ink);
+    --ring: var(--nb-focus);
     --radius: 12px;
-    --sidebar: var(--st-ink);
-    --sidebar-foreground: var(--st-white);
-    --sidebar-primary: var(--st-yellow);
-    --sidebar-primary-foreground: var(--st-ink);
-    --sidebar-accent: var(--st-ink-2);
-    --sidebar-accent-foreground: var(--st-white);
+    --sidebar: var(--nb-ink);
+    --sidebar-foreground: var(--nb-white);
+    --sidebar-primary: var(--nb-yellow);
+    --sidebar-primary-foreground: var(--nb-ink);
+    --sidebar-accent: var(--nb-ink-2);
+    --sidebar-accent-foreground: var(--nb-white);
     --sidebar-border: #34363c;
-    --sidebar-ring: var(--st-focus);
+    --sidebar-ring: var(--nb-focus);
 }
 
 @layer base {
     html {
-        background: var(--st-ivory);
+        background: var(--nb-ivory);
     }
 
     body {
-        font-family: var(--st-font-sans);
+        font-family: var(--nb-font-sans);
     }
 
     button:not(:disabled),
     [role='button']:not(:disabled) {
         cursor: pointer;
+    }
+}
+
+/* Rich notes editor (note-editor.tsx). Content reuses .nb-markdown. */
+@layer components {
+    .nb-note-editor {
+        border: 2px solid var(--color-ink);
+        border-radius: 12px;
+        background: #fff;
+        overflow: hidden;
+    }
+    .nb-note-editor:focus-within {
+        box-shadow: 0 0 0 3px var(--color-yellow);
+    }
+    .nb-note-editor__toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        padding: 4px;
+        border-bottom: 1.5px solid var(--color-line-soft);
+        background: var(--color-ivory);
+    }
+    .nb-note-editor__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+    }
+    .nb-note-editor__btn svg {
+        width: 16px;
+        height: 16px;
+    }
+    .nb-note-editor__btn:hover:not(:disabled),
+    .nb-note-editor__btn[aria-pressed='true'] {
+        background: var(--color-yellow-soft);
+    }
+    .nb-note-editor__btn:disabled {
+        opacity: 0.35;
+    }
+    .nb-note-editor__content {
+        padding: 12px;
+        outline: none;
+    }
+    .nb-note-editor__content p.is-editor-empty:first-child::before {
+        content: attr(data-placeholder);
+        float: left;
+        height: 0;
+        color: #8a8378;
+        pointer-events: none;
+    }
+    .nb-note-editor__content ul[data-type='taskList'] {
+        list-style: none;
+        padding-left: 0.25em;
+    }
+    .nb-note-editor__content ul[data-type='taskList'] li {
+        display: flex;
+        gap: 0.5em;
+    }
+    .nb-note-editor__content ul[data-type='taskList'] li > div {
+        flex: 1;
+    }
+}
+
+/* Note cards show the start of the note instead of "No preview".
+   Same layer as the UI kit's .nb-card__fallback so this can override it. */
+@layer nb-components {
+    .nb-card__note {
+        padding-top: 44px; /* clear the type badge overlay */
+        align-items: flex-start;
+        justify-content: flex-start;
+        text-align: left;
+    }
+    .nb-card__note p {
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.875rem;
+        line-height: 1.5;
     }
 }

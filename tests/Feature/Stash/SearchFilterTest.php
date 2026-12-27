@@ -83,17 +83,17 @@ class SearchFilterTest extends TestCase
 
     public function test_filters_are_anded_and_tag_any_all_modes(): void
     {
-        $a = $this->make(['title' => 'A', 'type' => 'article', 'tags' => ['ux', 'research']]);
-        $this->make(['title' => 'B', 'type' => 'link', 'tags' => ['ux']]);
-        $this->make(['title' => 'C', 'type' => 'article', 'tags' => ['research']]);
-        $this->make(['title' => 'D', 'type' => 'article']);
+        $a = $this->make(['title' => 'A', 'type' => 'link', 'tags' => ['ux', 'research']]);
+        $this->make(['title' => 'B', 'type' => 'note', 'tags' => ['ux']]);
+        $this->make(['title' => 'C', 'type' => 'link', 'tags' => ['research']]);
+        $this->make(['title' => 'D', 'type' => 'link']);
         $ux = Tag::query()->where('normalized_name', 'ux')->value('id');
         $research = Tag::query()->where('normalized_name', 'research')->value('id');
 
         $this->assertEqualsCanonicalizing(['A', 'B', 'C'], $this->titles(['tags' => [$ux, $research]]));
         $this->assertSame(['A'], $this->titles(['tags' => [$ux, $research], 'tag_mode' => 'all']));
-        $this->assertEqualsCanonicalizing(['A', 'C'], $this->titles(['tags' => [$ux, $research], 'type' => ['article']]));
-        $this->assertSame(['D'], $this->titles(['project' => 'none', 'type' => ['article'], 'q' => 'D']));
+        $this->assertEqualsCanonicalizing(['A', 'C'], $this->titles(['tags' => [$ux, $research], 'type' => ['link']]));
+        $this->assertSame(['D'], $this->titles(['project' => 'none', 'type' => ['link'], 'q' => 'D']));
 
         // A resource matching several tags appears once.
         $page = app(ResourceQuery::class)->paginate($this->user, ResourceFilters::fromArray(['tags' => [$ux, $research]]));
@@ -102,7 +102,7 @@ class SearchFilterTest extends TestCase
 
         app(ResourceService::class)->update($this->user, $a, ['reading_status' => 'read']);
         $this->assertSame(['A'], $this->titles(['reading' => 'read']));
-        $this->assertEqualsCanonicalizing(['C', 'D'], $this->titles(['reading' => 'unread']), 'reading filter matches articles only');
+        $this->assertEqualsCanonicalizing(['C', 'D'], $this->titles(['reading' => 'unread']), 'notes have no read status');
     }
 
     public function test_date_range_uses_the_user_timezone_with_inclusive_end(): void
@@ -146,8 +146,9 @@ class SearchFilterTest extends TestCase
     public function test_archived_and_trashed_resources_are_excluded_from_active_views_and_counts_match(): void
     {
         $service = app(ResourceService::class);
-        $this->make(['title' => 'Active link']);
-        $article = $this->make(['title' => 'Active article', 'type' => 'article', 'read_later' => true]);
+        $read = $this->make(['title' => 'Active link']);
+        $service->update($this->user, $read, ['reading_status' => 'read']);
+        $article = $this->make(['title' => 'Active article']);
         $archived = $this->make(['title' => 'Archived one']);
         $service->archive($this->user, $archived);
         $trashed = $this->make(['title' => 'Trashed one']);
@@ -160,10 +161,10 @@ class SearchFilterTest extends TestCase
         $this->assertSame([], $this->titles(['q' => 'archived']), 'search respects the section');
         $this->assertSame(['Archived one'], $this->titles([], Section::Archive), 'archive excludes trash');
         $this->assertEqualsCanonicalizing(['Trashed one', 'Archived then trashed'], $this->titles([], Section::Trash));
-        $this->assertSame(['Active article'], $this->titles([], Section::ReadLater));
+        $this->assertSame(['Active article'], $this->titles([], Section::Unread));
 
         $counts = app(NavigationCounts::class)->sections($this->user);
-        foreach ([Section::All, Section::Archive, Section::Trash, Section::ReadLater, Section::Bookmarks, Section::Inbox, Section::Screenshots] as $section) {
+        foreach ([Section::All, Section::Archive, Section::Trash, Section::Unread, Section::Bookmarks, Section::Inbox, Section::Screenshots] as $section) {
             $this->assertSame($counts[$section->value], count($this->titles(['per_page' => 100], $section)), "count for {$section->value}");
         }
 
@@ -173,13 +174,13 @@ class SearchFilterTest extends TestCase
 
     public function test_query_parameters_drive_the_web_view_and_relevance_default(): void
     {
-        $this->make(['title' => 'Alpha design', 'type' => 'article']);
+        $this->make(['title' => 'Alpha design', 'type' => 'note']);
         $this->make(['title' => 'Beta']);
 
-        $this->actingAs($this->user)->get('/library?q=design&type[]=article')
+        $this->actingAs($this->user)->get('/library?q=design&type[]=note')
             ->assertInertia(fn ($p) => $p->component('library/index')
                 ->where('filters.q', 'design')
-                ->where('filters.type', ['article'])
+                ->where('filters.type', ['note'])
                 ->where('filters.sort_effective', 'relevance')
                 ->where('resources.meta.total', 1));
 

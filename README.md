@@ -1,9 +1,9 @@
 # Stash
 
 **Good finds, kept close.** A private, responsive personal resource library:
-**Save → Tag → Organize → Search → Revisit**. Links, screenshots, read-later
-articles and project resources are one kind of thing (a _resource_); Bookmarks,
-Screenshots, Read later, Projects, Tags, Archive and Trash are overlapping views.
+**Save → Tag → Organize → Search → Revisit**. Links, notes, screenshots and
+videos are one kind of thing (a _resource_), saved from one form; Bookmarks,
+Screenshots, Unread, Projects, Tags, Archive and Trash are overlapping views.
 
 Laravel 13 · Inertia 3 · React 19 + TypeScript · Tailwind 4 + shadcn/ui · PostgreSQL 18
 (full-text + pg_trgm) · Redis queues · Sanctum API · Docker Compose for a VPS.

@@ -37,6 +37,7 @@ class ImageUploadTest extends TestCase
 
         $r = Resource::query()->firstOrFail();
         $this->assertSame(ResourceType::Image, $r->type);
+        $this->assertSame('unread', $r->reading_status->value);
         $this->assertSame('Dashboard idea', $r->title);
         $this->assertSame(MetadataStatus::Ready, $r->fresh()->metadata_status);
 

@@ -10,19 +10,14 @@ import type { ReactNode } from 'react';
 export type SavePrefill = {
     url?: string;
     title?: string;
-    description?: string;
+    notes?: string;
 };
 
 type SaveContextValue = {
     open: boolean;
-    mode: 'link' | 'upload';
     initialFiles: File[];
     prefill: SavePrefill;
-    openSave: (
-        mode?: 'link' | 'upload',
-        files?: File[],
-        prefill?: SavePrefill,
-    ) => void;
+    openSave: (files?: File[], prefill?: SavePrefill) => void;
     setOpen: (open: boolean) => void;
 };
 
@@ -30,18 +25,11 @@ const SaveContext = createContext<SaveContextValue | null>(null);
 
 export function SaveProvider({ children }: { children: ReactNode }) {
     const [open, setOpen] = useState(false);
-    const [mode, setMode] = useState<'link' | 'upload'>('link');
     const [initialFiles, setInitialFiles] = useState<File[]>([]);
-
     const [prefill, setPrefill] = useState<SavePrefill>({});
 
     const openSave = useCallback(
-        (
-            next: 'link' | 'upload' = 'link',
-            files: File[] = [],
-            data: SavePrefill = {},
-        ) => {
-            setMode(next);
+        (files: File[] = [], data: SavePrefill = {}) => {
             setInitialFiles(files);
             setPrefill(data);
             setOpen(true);
@@ -50,8 +38,8 @@ export function SaveProvider({ children }: { children: ReactNode }) {
     );
 
     const value = useMemo(
-        () => ({ open, mode, initialFiles, prefill, openSave, setOpen }),
-        [open, mode, initialFiles, prefill, openSave],
+        () => ({ open, initialFiles, prefill, openSave, setOpen }),
+        [open, initialFiles, prefill, openSave],
     );
 
     return (

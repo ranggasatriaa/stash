@@ -103,4 +103,4 @@ jobs:
           APP_PATH: ${{ steps.target.outputs.path }}
         run: |
           ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes "${SSH_USER}@${HOST}" \
-            "curl -fsS --retry 10 --retry-delay 3 --retry-connrefused -H 'Host: localhost' http://127.0.0.1/up >/dev/null && echo healthy && cat '${APP_PATH}/storage/app/version.txt'"
+            "curl -fsSk --retry 10 --retry-delay 3 --retry-connrefused --resolve stash.ranggasatria.com:443:127.0.0.1 https://stash.ranggasatria.com/up >/dev/null && echo healthy && cat '${APP_PATH}/storage/app/version.txt'"

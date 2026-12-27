@@ -62,6 +62,11 @@ main() {
   echo "==> composer install (${composer_flags[*]})"
   composer install "${composer_flags[@]}"
 
+  # package.json depends on file:../ui (shared CSS repo), a sibling of this checkout.
+  echo "==> Updating shared UI ($(dirname "$app_dir")/ui)"
+  if [ -d "$app_dir/../ui/.git" ]; then git -C "$app_dir/../ui" pull --ff-only -q
+  else git clone -q https://github.com/ranggasatriaa/neo-brutalism-ui.git "$app_dir/../ui"; fi
+
   echo "==> Building assets"
   npm ci --no-audit --no-fund
   npm run build

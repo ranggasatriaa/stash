@@ -13,6 +13,17 @@ use Illuminate\Support\Facades\Log;
 /** Saves every http(s) URL in a Telegram message to the owner's Inbox; metadata is fetched by the queued enricher. */
 class TelegramWebhookController extends Controller
 {
+    /** Short hashtags for the main categories; any other hashtag is saved as typed. */
+    private const TAG_ALIASES = [
+        'ref' => 'reference',
+        'read' => 'read-later',
+        'later' => 'read-later',
+        'idea' => 'content-idea',
+        'strategy' => 'marketing-strategy',
+        'tool' => 'tool-to-try',
+        'try' => 'tool-to-try',
+    ];
+
     public function __invoke(Request $request, ResourceService $service)
     {
         $cfg = config('stash.telegram');
@@ -42,14 +53,21 @@ class TelegramWebhookController extends Controller
         }
 
         $note = trim(str_replace($urls, '', $text)); // text around the link becomes personal notes
+        $hashtag = '/(?<!\S)#([\p{L}\p{N}_-]+)/u';
+        preg_match_all($hashtag, $note, $m);
+        $tags = array_values(array_unique(array_map(fn ($t) => self::TAG_ALIASES[mb_strtolower($t)] ?? $t, $m[1])));
+        $note = trim((string) preg_replace($hashtag, '', $note));
         $lines = [];
         foreach (array_slice($urls, 0, 10) as $url) {
             try {
-                $r = $service->createFromUrl($user, ['url' => $url, 'personal_notes' => $note ?: null]);
+                $r = $service->createFromUrl($user, ['url' => $url, 'personal_notes' => $note ?: null, 'tags' => $tags]);
                 $lines[] = ($r['duplicates'] ? '⚠️ Saved (already had a similar one): ' : '✅ Saved: ').$url;
             } catch (StashException $e) {
                 $lines[] = '❌ '.$e->getMessage().' '.$url;
             }
+        }
+        if ($tags) {
+            $lines[] = 'Tags: '.implode(', ', $tags);
         }
         $this->reply($chatId, implode("\n", $lines)."\nTitle and preview are being fetched.");
 

@@ -45,6 +45,26 @@ class ApiContractTest extends TestCase
         $this->assertNotContains('delete_resource_permanently', $tools);
     }
 
+    public function test_resource_text_needs_no_ai_but_needs_ownership_and_ability(): void
+    {
+        $this->setUpStash();
+        config(['stash.ai.enabled' => false]);
+        $user = $this->owner();
+        $link = $this->resource($user, ['type' => 'link', 'original_url' => 'https://example.com/a']);
+        $foreign = $this->resource($this->owner(), ['type' => 'link', 'original_url' => 'https://example.com/b']);
+        $this->fakeNetwork(responses: [$this->html('<article><p>'.str_repeat('Readable words. ', 20).'</p></article>')]);
+
+        $read = $this->bearer($this->apiToken($user, ['resources:read']));
+        $this->withHeaders($read)->getJson("/api/v1/resources/{$link->id}/text")->assertOk()
+            ->assertJsonPath('data.truncated', false)
+            ->assertJsonPath('data.text', trim(str_repeat('Readable words. ', 20)));
+        $this->assertContains($this->withHeaders($read)->getJson("/api/v1/resources/{$foreign->id}/text")->status(), [403, 404]);
+
+        $this->app['auth']->forgetGuards();
+        $write = $this->bearer($this->apiToken($user, ['resources:write']));
+        $this->withHeaders($write)->getJson("/api/v1/resources/{$link->id}/text")->assertForbidden();
+    }
+
     public function test_tags_and_projects_crud_over_the_api(): void
     {
         Queue::fake();

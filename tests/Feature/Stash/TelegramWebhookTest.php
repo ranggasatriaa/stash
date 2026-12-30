@@ -33,6 +33,16 @@ class TelegramWebhookTest extends TestCase
         $this->assertTrue(Resource::where('original_url', 'https://example.com/a?x=1')->exists());
     }
 
+    public function test_hashtags_become_tags_and_leave_the_note(): void
+    {
+        $this->tg(42, 'https://example.com/a#section good demo #Tool #try #kopi')->assertNoContent();
+
+        $resource = Resource::with('tags')->sole();
+        $this->assertSame('https://example.com/a#section', $resource->original_url);
+        $this->assertEqualsCanonicalizing(['tool-to-try', 'kopi'], $resource->tags->pluck('name')->all());
+        $this->assertSame('good demo', $resource->personal_notes);
+    }
+
     public function test_rejects_bad_secret_and_other_chats(): void
     {
         $this->tg(42, 'https://example.com', 'nope')->assertNotFound();

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreResourceRequest;
 use App\Http\Requests\UpdateResourceRequest;
 use App\Http\Resources\ResourceJson;
+use App\Stash\Ai\SummaryService;
 use App\Stash\Enums\Section;
 use App\Stash\Exceptions\StashException;
 use App\Stash\Models\Resource;
@@ -80,6 +81,13 @@ class ResourceController extends Controller
         Gate::authorize('view', $resource);
 
         return response()->json(['data' => (new ResourceJson($this->service->reload($resource)))->withDetail()->resolve($request)]);
+    }
+
+    public function text(Resource $resource, SummaryService $summaries): JsonResponse
+    {
+        Gate::authorize('view', $resource);
+
+        return response()->json(['data' => $summaries->articleText($resource)]);
     }
 
     public function update(UpdateResourceRequest $request, Resource $resource): JsonResponse

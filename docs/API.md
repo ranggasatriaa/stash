@@ -17,7 +17,7 @@ curl -H "Authorization: Bearer $TOKEN" $STASH/me
 
 | Ability                            | Grants                                                                    |
 | ---------------------------------- | ------------------------------------------------------------------------- |
-| `resources:read`                   | search/list, details, files, AI run status                                |
+| `resources:read`                   | search/list, details, article text, files, AI run status                  |
 | `resources:write`                  | create, update, archive/restore, trash/restore, refresh metadata, bulk    |
 | `resources:delete`                 | permanent deletion (with `resources:write`); not an agent tool by default |
 | `projects:read` / `projects:write` | project collection + item routes                                          |

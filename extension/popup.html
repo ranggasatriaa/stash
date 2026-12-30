@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Save to Stash</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <form id="form">
+            <label for="title">Title</label>
+            <input id="title" maxlength="500" />
+            <fieldset>
+                <legend>Category</legend>
+                <label
+                    ><input type="checkbox" name="category" value="reference" />
+                    Reference</label
+                >
+                <label
+                    ><input
+                        type="checkbox"
+                        name="category"
+                        value="read-later"
+                    />
+                    Read later</label
+                >
+                <label
+                    ><input
+                        type="checkbox"
+                        name="category"
+                        value="content-idea"
+                    />
+                    Content idea</label
+                >
+                <label
+                    ><input
+                        type="checkbox"
+                        name="category"
+                        value="marketing-strategy"
+                    />
+                    Strategy</label
+                >
+                <label
+                    ><input
+                        type="checkbox"
+                        name="category"
+                        value="tool-to-try"
+                    />
+                    Tool to try</label
+                >
+            </fieldset>
+            <label for="tags">Other tags (separate with commas)</label>
+            <input id="tags" autofocus />
+            <label for="notes">Note</label>
+            <textarea id="notes" rows="3"></textarea>
+            <button id="save">Save</button>
+        </form>
+        <p id="status" role="status"></p>
+        <script src="popup.js"></script>
+    </body>
+</html>

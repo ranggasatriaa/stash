@@ -1,0 +1,47 @@
+:root {
+    color-scheme: light dark;
+}
+body {
+    width: 320px;
+    margin: 0;
+    padding: 14px;
+    font:
+        14px/1.4 system-ui,
+        sans-serif;
+}
+label,
+legend {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+fieldset label {
+    display: inline-block;
+    margin: 4px 10px 0 0;
+    font-weight: 400;
+}
+input:not([type="checkbox"]),
+textarea {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 4px;
+    padding: 6px 8px;
+    font: inherit;
+}
+button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 8px;
+    font: inherit;
+    font-weight: 600;
+}
+#status {
+    min-height: 1.4em;
+    margin: 10px 0 0;
+    overflow-wrap: anywhere;
+}

@@ -23,6 +23,7 @@ Route::prefix('v1')->name('api.v1.')->middleware(['auth:sanctum', 'throttle:api'
         Route::get('resources', [ResourceController::class, 'index'])->name('resources.index');
         Route::get('resources/duplicates', [ResourceController::class, 'duplicates'])->name('resources.duplicates');
         Route::get('resources/{resource}', [ResourceController::class, 'show'])->withTrashed()->name('resources.show');
+        Route::get('resources/{resource}/text', [ResourceController::class, 'text'])->middleware('throttle:api-costly')->name('resources.text');
         Route::get('files/{file}', [FileController::class, 'show'])->name('files.show');
         Route::get('ai-runs/{aiRun}', [AiRunController::class, 'show'])->name('ai-runs.show');
     });

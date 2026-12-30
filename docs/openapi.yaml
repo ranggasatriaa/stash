@@ -570,6 +570,30 @@ paths:
                     }
                 '403': { $ref: '#/components/responses/Forbidden' }
                 '409': { $ref: '#/components/responses/Conflict' }
+    /resources/{id}/text:
+        parameters: [{ $ref: '#/components/parameters/ResourceId' }]
+        get:
+            tags: [Resources]
+            operationId: getResourceText
+            summary: Fetch the linked page now and return its readable text (no AI, nothing stored)
+            x-required-abilities: [resources:read]
+            responses:
+                '200':
+                    description: Readable article text
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    data:
+                                        type: object
+                                        required: [text, truncated]
+                                        properties:
+                                            text: { type: string }
+                                            truncated: { type: boolean }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '422':
+                    description: Not a link, or the page has no readable text (`article_unavailable`)
     /resources/{id}/refresh-metadata:
         parameters: [{ $ref: '#/components/parameters/ResourceId' }]
         post:

@@ -86,6 +86,19 @@ final class SummaryService
     }
 
     /**
+     * Readable text of the linked page. Needs no AI provider and spends nothing.
+     *
+     * @return array{text: string, truncated: bool}
+     */
+    public function articleText(Resource $resource): array
+    {
+        $this->assertSummarizable($resource);
+        [$text, $truncated] = $this->buildInput($resource, 'article', null);
+
+        return ['text' => $text, 'truncated' => $truncated];
+    }
+
+    /**
      * Reserve budget and queue a summary run (or serve it from cache).
      *
      * @param  array{source: string, text?: ?string, confirm_metadata_only?: bool}  $input
